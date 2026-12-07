@@ -23,7 +23,7 @@ Dirichlet factorization.
 ## What this paper is not
 
 It is **not** a proof of RH, of GRH, or of ERH, and it makes **no Clay claim**. RH and GRH for Dirichlet L-functions are
-theorems of others (Levent Alpöge, working with Claude, Lean, 2026-11-20; section 1). We did not prove them and did not rebuild
+theorems of others (Levent Alpoge, working with Claude, Lean, 2026-11-20; section 1). We did not prove them and did not rebuild
 their proof; they enter here only as a named hypothesis (`DirichletLZerosOnLine`), cited and never re-proved. Nothing here
 proves ERH for any `K ≠ ℚ`. The open step `ERHBeyond K` is **not** reduced by this paper: by `erh_all_iff` it is, taken over
 all `K` and given the external statement, equivalent to ERH itself. The paper names the open part; it does not shrink it.
@@ -71,7 +71,7 @@ only as a named hypothesis. **[classical]** textbook mathematics, not formalised
 
 ## 1. The status of RH and Dirichlet GRH, and what was checked here
 
-**What is cited.** Levent Alpöge, with Claude, released on 2026-11-20 a Lean 4 proof of RH and of GRH for Dirichlet
+**What is cited.** Levent Alpoge, with Claude, released on 2026-11-20 a Lean 4 proof of RH and of GRH for Dirichlet
 L-functions (note: `alpo.ge/remark.pdf`; the note says "I believe I have, working with Claude, discovered a proof"). Five headline
 theorems are stated in `src/Main.lean` of the community repository `leanprover-community/riemann-hypothesis`:
 `riemannHypothesis` (Mathlib's `RiemannHypothesis`), `riemannZeta_eq_zero_re`, `LFunction_ne_zero_of_half_lt_re`,
@@ -85,7 +85,7 @@ theorems: the published source compiles, the five theorems depend only on `prope
 independent kernels accept the export, and `lake comparator` confirms the five statements. Tao's 2026-11-20 blog post (Appendix B)
 describes the proof, on very initial analysis, as appearing "to use the full power of modern developments on the Langlands program
 and arithmetic geometry". Luke Sernau published a shorter version on 2026-11-25 (`lsernau/grh-lean`, commit `72fead102f66…`); the
-community repository's `main` is based on its readable edition. The Alpöge note expects the Extended Riemann Hypothesis "with more
+community repository's `main` is based on its readable edition. The Alpoge note expects the Extended Riemann Hypothesis "with more
 time"; that is an expectation of the author, not a result.
 
 **Checked locally, static.** The single-file edition `ManyLineRH.lean` (163,876 lines, SHA-256
@@ -269,7 +269,7 @@ This paper grew from GUID v8 D6 (Part IV, GRH) and from the IM repository (`Arse
 
 ## Appendix B. References (each checked against its source, 2026-12-07)
 
-* L. Alpöge, note announcing the Lean proof, 2026-11-20, `https://alpo.ge/remark.pdf` (read: author statement and "with more time" quote).
+* L. Alpoge, note announcing the Lean proof, 2026-11-20, `https://alpo.ge/remark.pdf` (read: author statement and "with more time" quote).
 * Lean FRO and Mathlib Initiative, "Lean verification of the Riemann Hypothesis", joint statement, 2026-11-21, `https://leanprover-community.github.io/blog/posts/riemann-hypothesis/` (read: certifies the Riemann Hypothesis; does not name Dirichlet GRH).
 * A. Sutherland, "Verification files for the Lean proof of the Riemann Hypothesis", `https://math.mit.edu/~drew/grh/` (read; page last updated 2026-11-27).
 * L. Sernau, `lsernau/grh-lean`, commit `72fead102f663d5c7a407964a13dc0cf9d977207` (2026-11-25; commit exists, author and date confirmed).
@@ -278,8 +278,8 @@ This paper grew from GUID v8 D6 (Part IV, GRH) and from the IM repository (`Arse
 * A. M. Masullo, *The Music of the Primes*, draft, 940 pp., 2026-11-20 (page count and status from `mccorvie/riemann-masullo` README; status as unrefereed draft).
 * `mccorvie/riemann-masullo`: pull requests #5853 and #7211 (merged 2026-11-23 and 2026-11-24), #7519 (open).
 * L. C. Washington, *Introduction to Cyclotomic Fields*, 2nd ed., Graduate Texts in Mathematics 83, Springer, New York, 1997, Chapter 4 (pp. 30 to 46), Theorem 4.3: for a group `X` of Dirichlet characters and `K` the associated field, `ζ_K(s) = ∏_{χ∈X} L(s,χ)` (theorem text read in a scan of the book; chapter pages from the Springer table of contents).
-* E. Landau, "Über einen Satz von Tschebyschef", *Math. Ann.* **61** (1906), 527 to 550 (journal volume year 1906; the roadmap cites 1905). Cited only for the non-negative-coefficients theorem named in the roadmap.
-* rh-lean-roadmap, "A Roadmap to the Alpöge–Claude Lean Proof of the Riemann Hypothesis", 2026-11-21, `https://rh-lean-roadmap.github.io/rh-lean-roadmap/`.
+* E. Landau, "Ueber einen Satz von Tschebyschef", *Math. Ann.* **61** (1906), 527 to 550 (journal volume year 1906; the roadmap cites 1905). Cited only for the non-negative-coefficients theorem named in the roadmap.
+* rh-lean-roadmap, "A Roadmap to the Alpoge–Claude Lean Proof of the Riemann Hypothesis", 2026-11-21, `https://rh-lean-roadmap.github.io/rh-lean-roadmap/`.
 * google-deepmind/formal-conjectures: `FormalConjectures/Millennium/RiemannHypothesis.lean` on `main` (`599cfdf`); PR #9593; issue #9628.
 
 [^ai]: Prepared with AI assistance, and reviewed by the author.

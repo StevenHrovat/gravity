@@ -34,7 +34,7 @@ second layer: the three external slots `MaximalSmooth`, `LPS`, `ESS`.
 *Nothing here solves Navier-Stokes.* It is not a proof of any of Fefferman's four statements (A) to (D), not a proof or a refutation of global
 regularity, no Clay claim, and not a check of anyone's blow-up claim. The flow `t e` is an elementary example; no priority is claimed for it. The floor
 says something about **the formal statement**: that two of its clauses carry weight. It says nothing about whether (A) to (D) are true. The open step
-`SerrinBound` is open; if the unforced Alpöge-Buckmaster claim (section 5) is correct it is false. The three PDE theorems used in section 4
+`SerrinBound` is open; if the unforced Alpoge-Buckmaster claim (section 5) is correct it is false. The three PDE theorems used in section 4
 (`MaximalSmooth`, `LPS`, `ESS`) are recalled, stated as hypotheses, and not formalised.
 
 ## 0. What closed, in one table
@@ -210,7 +210,7 @@ logarithmic divergence. This shows the detector cannot miss a blow-up that obeys
   Bastounis, Circelli and Hansen, arXiv:2610.08144 ("Navier-Stokes lost in translation - Why Lean verification of AI autoformalisation does not guarantee
   correct natural language proofs"; abstract read): the formalised Lean proof "does not correspond to the NL proof of blow-up". Not peer reviewed; I did not
   evaluate either side. The forced equations are a different problem from (A), (B); this paper concerns the unforced ones.
-* **Unforced (A), (B): open; one claim of blow-up, unverified.** Alpöge and Buckmaster, "Finite-time blow-up for the Navier-Stokes equations", 79 pages,
+* **Unforced (A), (B): open; one claim of blow-up, unverified.** Alpoge and Buckmaster, "Finite-time blow-up for the Navier-Stokes equations", 79 pages,
   version of 20 November 2026 (primary: the paper's abstract and the repository README, read 2026-12-07). The abstract claims smooth data on `R^3` and `T^3`
   whose unforced solutions blow up in finite time at rate `(T-t)^(-1/4)` in `Ḣ^1`, disproving (A), (B). The README says the certificate is not in the
   repository (only its hash), the 128-bit interval-arithmetic check is outside the Lean formalisation, and the Lean package (Lean `v4.33.1`) was patched on
@@ -219,7 +219,7 @@ logarithmic divergence. This shows the detector cannot miss a blow-up that obeys
 
 ## 6. What would close it
 
-A proof of `SerrinBound` from the equations, given the three slots, gives (A) by B7. A release and independent check of the Alpöge-Buckmaster certificate would
+A proof of `SerrinBound` from the equations, given the three slots, gives (A) by B7. A release and independent check of the Alpoge-Buckmaster certificate would
 falsify `SerrinBound` (B9) and give (C), (D) unforced. Either way this paper changes in one place: the status of the open step. The floor (Part A) does not
 change either way; it concerns the statement, not its truth. Formalising `MaximalSmooth`, `LPS` and `ESS` would remove the external slots and is the largest
 piece of work left.
@@ -239,7 +239,7 @@ piece of work left.
 
 Part B's project also contains a short check of two free-parameter problems in the GUID v8 "Draft 6" Part VI Navier-Stokes cards (module `V9NS/D6Tie.lean`):
 `ab_vacuous` shows that the interface `ABInterface`/`abProblem` holds with certificate `True` and both Clay statements `False` (the Clay statements there are free
-`Prop`s), and `regularity_vacuous` shows the `regularity` card holds for the zero chain; the pinned replacement `PinnedAB` ties the Alpöge-Buckmaster slots to
+`Prop`s), and `regularity_vacuous` shows the `regularity` card holds for the zero chain; the pinned replacement `PinnedAB` ties the Alpoge-Buckmaster slots to
 formal-conjectures' (A), (B) (`pinned_trips_detector`, `pinned_settles_CD`; their theorems enter as `External`). **[Lean]**. It is a statement about those v8 cards, not
 about Navier-Stokes, and it is why nine v8 modules are copied.
 
@@ -283,7 +283,7 @@ viscous decaying flow does and is not evidence for `SerrinBound`: the open step 
 * E. Ramírez and B. Protas, The Ladyzhenskaya-Prodi-Serrin conditions and the search for extreme behavior in 3D Navier-Stokes flows, arXiv:2604.13338 (abstract read).
 * OpenAI, On the Navier-Stokes Millennium Prize Problem, 8 September 2026, https://openai.com/index/navier-stokes-solution/ (page read).
 * A. Bastounis, F. Circelli and A. C. Hansen, Navier-Stokes lost in translation - Why Lean verification of AI autoformalisation does not guarantee correct natural language proofs, arXiv:2610.08144 (abstract read).
-* L. Alpöge and T. Buckmaster, Finite-time blow-up for the Navier-Stokes equations, preprint, version of 20 November 2026, https://github.com/tristanbuckmaster/navier-stokes (abstract and README read).
+* L. Alpoge and T. Buckmaster, Finite-time blow-up for the Navier-Stokes equations, preprint, version of 20 November 2026, https://github.com/tristanbuckmaster/navier-stokes (abstract and README read).
 
 ---
 
