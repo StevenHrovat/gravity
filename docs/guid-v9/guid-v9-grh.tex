@@ -44,7 +44,7 @@ factorization (Open step~\ref{os:beyond}).
 \usection{What this paper is not}
 
 It is \textbf{not} a proof of RH, of GRH, or of ERH, and it makes \textbf{no Clay claim}. RH and GRH for Dirichlet
-$L$-functions are theorems of others (Levent Alpoge, working with Claude, Lean, 2026-11-20~\cite{Alpoge2026};
+$L$-functions are theorems of others (Levent Alp\"oge, working with Claude, Lean, 2026-11-20~\cite{Alpoge2026};
 Section~\ref{sec:status}). We did not prove them and did not rebuild their proof; they enter here only as a named hypothesis
 (Hypothesis~\ref{hyp:D}, \lean{DirichletLZerosOnLine}), cited and never re-proved. Nothing here proves ERH for any
 $K\neq\Q$. The open step $\mathrm{ERHBeyond}\,K$ is \textbf{not} reduced by this paper: by Theorem~\ref{thm:erh-all-iff}
@@ -152,7 +152,7 @@ C2 & Hence, for abelian $K$: the factorization (C1) plus the external statement 
 %% =====================================================================================================================
 \section{The status of RH and Dirichlet GRH, and what was checked here}\label{sec:status}
 
-\textbf{What is cited.} Levent Alpoge, with Claude, released on 2026-11-20 a Lean~4 proof of RH and of GRH for Dirichlet
+\textbf{What is cited.} Levent Alp\"oge, with Claude, released on 2026-11-20 a Lean~4 proof of RH and of GRH for Dirichlet
 $L$-functions; the announcing note~\cite{Alpoge2026} says ``I believe I have, working with Claude, discovered a proof''.
 Five headline theorems are stated in \lean{src/Main.lean} of the community repository
 \lean{leanprover-community/riemann-hypothesis}~\cite{LCRH2026}: \lean{riemannHypothesis} (Mathlib's
@@ -168,7 +168,7 @@ only on the standard axioms, several independent kernels accept the export, and 
 statements. Tao's blog post of 2026-11-20~\cite{Tao2026} describes the proof, on very initial analysis, as appearing ``to use
 the full power of modern developments on the Langlands program and arithmetic geometry''. Luke Sernau published a shorter
 version on 2026-11-25~\cite{Sernau2026}; the community repository's \texttt{main} is based on its readable edition. The
-Alpoge note expects the Extended Riemann Hypothesis ``with more time''; that is an expectation of the author, not a result.
+Alp\"oge note expects the Extended Riemann Hypothesis ``with more time''; that is an expectation of the author, not a result.
 
 \textbf{Checked locally, static} \mChecked. The single-file edition \lean{ManyLineRH.lean} (163{,}876 lines, SHA-256
 \nolinkurl{6e63b95dab1862708caf18f077bc675a93e625af6218f2351be4b2cbd3db5add}, re-verified 2026-12-07), from
@@ -252,7 +252,13 @@ four proved companions (two lemmas, two tests) do not. On 2026-12-07 the \lean{V
 \lean{RiemannHypothesis.riemannHypothesis} and \lean{GRH.generalized_riemann_hypothesis} (primitive characters,
 \lean{trivialZeros} excluded) are \texttt{research solved}, linked to \lean{leanprover-community/riemann-hypothesis} at the
 pinned commit \texttt{d27f71347abceb76cd37dc8a5fccbe556ec2be90}, and \lean{ERH.extended_riemann_hypothesis} is
-\texttt{research open} for every number field.
+\texttt{research open} for every number field.\footnote{The Lean card (\lean{V9GRH/Statements.lean}) names
+formal-conjectures commit \texttt{590d934} for its copies, while this paper references \texttt{main} at \texttt{599cfdf}.
+Both commits exist: \texttt{590d934} (2026-12-05) is the last of three script-only commits by the author on a branch off
+\texttt{main} at \texttt{ea8e3e1} (2026-11-26), not a commit of \texttt{main}; \texttt{599cfdf} (2026-12-07) is on
+\texttt{main}. The two statement files copied here, \lean{FormalConjectures/Millennium/RiemannHypothesis.lean} and
+\lean{FormalConjecturesForMathlib/NumberTheory/DirichletCharacter/Basic.lean}, are byte-identical at both commits (checked
+2026-12-08).}
 
 %% =====================================================================================================================
 \section{The statements and relations}\label{sec:relations}
@@ -484,7 +490,7 @@ searching for the label. Neither is an axiom.
 
 \begin{definition}[The input; \lean{Card.Input}]\label{def:input}
 An input is a number field $K$ together with an inhabitant of
-\lean{External "Alpoge (with Claude) 2026, LFunction_eq_zero_re; ..." DirichletLZerosOnLine}, that is, a proof of
+\texttt{External "Alp\"oge (with Claude) 2026, LFunction\_eq\_zero\_re; \ldots" DirichletLZerosOnLine}, that is, a proof of
 $(\mathrm{H}_D)$ supplied from outside.
 \end{definition}
 
