@@ -1,0 +1,741 @@
+% GUID v9 / GRH-ERH, LaTeX edition of docs/guid-v9/guid-v9-grh.md (Revision 5, 2026-12-07). Hand-set; the Markdown stays
+% the editors' source of record. Shared preamble: guid-v9.sty. Build: latexmk -pdf guid-v9-grh.tex (pdflatex + bibtex).
+% Strictly ASCII (tools/scrub-scan.sh). Licence: Apache License 2.0.
+\documentclass[10pt,a4paper]{article}
+\usepackage{guid-v9}
+
+\title{GUID v9: The Critical-Strip Statement of GRH for All Dirichlet Characters, and ERH Beyond Dirichlet Factorization}
+\author{Steven Hrovat\thanks{Prepared with AI assistance, and reviewed by the author.}}
+\date{GUID v9 series, standalone paper. Revision 5, 2026-12-07 (Europe/Berlin)\\[0.6ex]
+\small Source: \url{https://github.com/StevenHrovat/gravity}, \texttt{docs/guid-v9/}}
+\hypersetup{pdftitle={GUID v9: The Critical-Strip Statement of GRH for All Dirichlet Characters, and ERH Beyond Dirichlet Factorization},
+  pdfauthor={Steven Hrovat}}
+
+\begin{document}
+\maketitle
+\disclaimer{This paper is not a proof of RH, of GRH or of ERH, and it makes no Clay claim.
+RH and Dirichlet GRH are theorems of others, used here only as named hypotheses.}
+
+\begin{abstract}
+\noindent
+We state, in one Lean file, the Riemann Hypothesis (RH) and the Generalized Riemann Hypothesis (GRH) for Dirichlet
+$L$-functions as accepted by Mathlib~\cite{Mathlib} and by google-deepmind/formal-conjectures~\cite{FormalConjectures},
+together with the external Lean proof of both~\cite{Alpoge2026,LCRH2026}, and we prove every provable relation between those
+statements. Against the formal-conjectures statement of the Extended Riemann Hypothesis (ERH, tagged \texttt{research open}
+there) we prove: ERH for $\Q$ is exactly RH, and is not vacuous; ERH for any number field $K$ whose Dedekind zeta function is
+a finite product of Dirichlet $L$-functions follows from the external Dirichlet statement; and GRH for primitive characters
+implies the critical-strip statement for \emph{all} characters, while the primitivity restriction cannot be dropped from the
+main statement. This is the \emph{proved floor}. The paper has exactly \emph{one named open step}, framed as a Lean
+\texttt{Prop}: $\mathrm{ERHBeyond}\,K$, ERH for number fields $K$ whose Dedekind zeta function has no Dirichlet
+factorization (Open step~\ref{os:beyond}).
+\end{abstract}
+
+\medskip
+\noindent\emph{Accompanying Lean project:} the directory \texttt{guid-v9/grh} (Lean \texttt{v4.34.0}, Mathlib
+\texttt{v4.34.0}). The formal-conjectures contributions are those of
+\href{https://github.com/google-deepmind/formal-conjectures/pull/9593}{PR \#9593} and of the branch offered in
+\href{https://github.com/google-deepmind/formal-conjectures/issues/9628}{issue \#9628}, built on that repository's toolchain
+(Lean \texttt{4.33.1}).
+
+\tableofcontents
+\clearpage
+
+%% =====================================================================================================================
+\usection{What this paper is not}
+
+It is \textbf{not} a proof of RH, of GRH, or of ERH, and it makes \textbf{no Clay claim}. RH and GRH for Dirichlet
+$L$-functions are theorems of others (Levent Alpoge, working with Claude, Lean, 2026-11-20~\cite{Alpoge2026};
+Section~\ref{sec:status}). We did not prove them and did not rebuild their proof; they enter here only as a named hypothesis
+(Hypothesis~\ref{hyp:D}, \lean{DirichletLZerosOnLine}), cited and never re-proved. Nothing here proves ERH for any
+$K\neq\Q$. The open step $\mathrm{ERHBeyond}\,K$ is \textbf{not} reduced by this paper: by Theorem~\ref{thm:erh-all-iff}
+(\lean{erh_all_iff}) it is, taken over all $K$ and given the external statement, equivalent to ERH itself. The paper names
+the open part; it does not shrink it.
+
+\textbf{Marks.} Every claim carries one or more of the following marks.
+\begin{description}[leftmargin=2.2em,style=nextline,itemsep=0pt]
+\item[\mLean] machine-checked in this project, standard axioms only.
+\item[\mLeanFC] machine-checked in the formal-conjectures contributions (Section~\ref{sec:fc}), standard axioms only unless
+  stated.
+\item[\mExternal] a theorem proved by others, used only as a named hypothesis.
+\item[\mClassical] textbook mathematics, not formalised here.
+\item[\mNumerical] computed, not a proof.
+\item[\mOpen] not proved by anyone.
+\item[\mChecked] verified on our machine.
+\end{description}
+
+\textbf{Conventions.} ``Standard axioms'' means exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+We write $s=\sigma+it$, $\Re s=\sigma$; $\zeta$ is Mathlib's \lean{riemannZeta}, and for a Dirichlet character $\chi$ modulo
+$N\ge1$, $L(\chi,s)$ is Mathlib's \lean{DirichletCharacter.LFunction}, an entire function except for a simple pole at $s=1$
+when $\chi$ is trivial. For a number field $K$, $\zeta_K$ denotes Mathlib's \lean{NumberField.dedekindZeta}, which is the
+Dirichlet series $\sum_{I}\Nm(I)^{-s}$ over the nonzero ideals of $\OK{K}$ and carries no analytic continuation
+(Remark~\ref{rem:vacuous}). Statements are given in mathematical form; each is followed by the Lean name under which it is
+checked. A theorem that uses the external statement says so in its hypotheses; no statement in this paper rests on an axiom
+beyond the standard three.
+
+%% =====================================================================================================================
+\setcounter{section}{-1}
+\section{Results at a glance}\label{sec:glance}
+
+\textbf{Proved floor.}
+{\small
+\begin{longtable}{@{}L{0.04\linewidth}L{0.48\linewidth}L{0.15\linewidth}L{0.23\linewidth}@{}}
+\toprule
+\# & Claim & Mark & Where \\
+\midrule\endhead
+F1 & Mathlib's \lean{RiemannHypothesis}, and GRH for every Dirichlet $L$-function in the strip (all moduli, primitive or not),
+  are proved in Lean by others & \mExternal & Section~\ref{sec:status} \\
+F2 & The single-file edition builds with Lean \texttt{4.35.0}, and \texttt{\#print axioms} of \lean{riemannHypothesis} and of
+  \lean{New.grh} (the core from which both \lean{riemannHypothesis} and \lean{LFunction_eq_zero_re} are derived) gives the
+  standard axioms only, no \lean{sorryAx} & \mChecked & Section~\ref{sec:status} \\
+F3 & The external \lean{RiemannZetaZerosOnLine} is Mathlib's \lean{RiemannHypothesis} (definitional) & \mLean &
+  Prop.~\ref{prop:F3} \\
+F4 & Off the strip the only zeros of $\zeta$ are the trivial ones; so RH $\Leftrightarrow$ RH on the open strip & \mLean &
+  Lemma~\ref{lem:trivial}, Prop.~\ref{prop:strip} \\
+F5 & The external Dirichlet statement, its nonvanishing form (by the functional-equation mirror), and formal-conjectures' GRH
+  each imply Mathlib's RH & \mLean & Prop.~\ref{prop:F5} \\
+F6 & formal-conjectures' test \lean{GRH.implies_riemannHypothesis} (GRH at $\chi=1$ mod $1$ $\Leftrightarrow$ RH), reproved &
+  \mLean & Prop.~\ref{prop:F6} \\
+F7 & \textbf{GRH for primitive characters $\Rightarrow$ the strip statement for every character} (imprimitive Euler factors do
+  not vanish for $\Re s>0$) & \mLean, \mLeanFC & Thm.~\ref{thm:F7} \\
+F8 & \textbf{Primitivity is load-bearing in the main statement:} for the trivial character mod $2$,
+  $L(\chi,s)=(1-2^{-s})\zeta(s)$ vanishes at $s=2\pi i/\log 2$, which is not in \lean{trivialZeros}~$\chi$ and has real part
+  $0$ & \mLeanFC & Prop.~\ref{prop:F8} \\
+F9 & A Dedekind zeta continuation in formal-conjectures' sense is unique on $\C\setminus\{1\}$ (the claim in its docstring) &
+  \mLean, \mLeanFC & Prop.~\ref{prop:unique} \\
+F10 & $\Q$ has exactly one ideal of each norm; $\zeta_\Q=\zeta$ on $\Re s>1$; $\zeta$ is a continuation, so ERH for $\Q$ is
+  not vacuous & \mLean, \mLeanFC & Lemma~\ref{lem:Q} \\
+F11 & \textbf{ERH for $\Q$ $\Leftrightarrow$ Mathlib's RH} & \mLean, \mLeanFC & Thm.~\ref{thm:erhQ} \\
+F12 & \textbf{Reduction:} if $\zeta_K$ is a finite product of Dirichlet $L$-functions on $\Re s>1$
+  (\lean{DirichletFactorization}~$K$), the external Dirichlet statement gives ERH for $K$; $\Q$ factorizes & \mLean{} from
+  the named hypothesis & Thm.~\ref{thm:reduction}, Lemma~\ref{lem:factQ} \\
+F13 & \textbf{The v9 card:} input $=$ a number field and the external Dirichlet statement; open step $=$
+  $\mathrm{ERHBeyond}\,K$; conclusion $=$ formal-conjectures' ERH for $K$; at $\Q$ the open step holds; ERH for all $K$
+  $\Leftrightarrow$ the open step at all $K$ & \mLean & Section~\ref{sec:card} \\
+F14 & Masullo's route restated: the gap at every width is the line; for $\zeta$ it is RH; for every Dirichlet $L$-function it
+  is the external statement; for every Dedekind continuation it is ERH($K$); when $\zeta_K$ has no Dirichlet factorization it
+  is exactly $\mathrm{ERHBeyond}\,K$ & \mLean & Section~\ref{sec:masullo} \\
+F15 & Dependency map of the project: standard axioms on every \lean{V9GRH} declaration, \lean{restsOn} empty, external and
+  open statements only as hypotheses & \mLean{} (checker output, recorded; key theorems re-checked 2026-12-07) &
+  \lean{depmap.log}, Section~\ref{sec:proved} \\
+F16 & 54 low zeros ($0<t<30$) of $\zeta$ and five Dirichlet $L$-functions found on $\Re s=\half$ to working precision;
+  $\Z[i]$ ideal counts match $1*\chi_{-4}$ up to $3000$ & \mNumerical & Section~\ref{sec:numerics} \\
+\bottomrule
+\end{longtable}}
+
+\textbf{Classical, not formalised} (a named formalisation target, not an open step).
+{\small
+\begin{longtable}{@{}L{0.04\linewidth}L{0.48\linewidth}L{0.23\linewidth}L{0.15\linewidth}@{}}
+\toprule
+\# & Claim & Mark & Where \\
+\midrule\endhead
+C1 & $\zeta_K=\prod_{\chi\in X}L(s,\chi)$ for $K$ the field of a group $X$ of Dirichlet characters; by Kronecker--Weber this
+  is every abelian $K$. For quadratic $K$: $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ & \mClassical{} (Washington, Thm.~4.3
+  \cite{Washington1997}), not in Mathlib & Sections~\ref{sec:fc}, \ref{sec:card} \\
+C2 & Hence, for abelian $K$: the factorization (C1) plus the external statement (F1) gives ERH for $K$ via F12. In
+  formal-conjectures this is stated, not proved (\lean{isAbelianGalois}, \texttt{research solved}, statement only) &
+  \mClassical{} $+$ \mExternal; no Lean proof here & Section~\ref{sec:fc} \\
+\bottomrule
+\end{longtable}}
+
+\textbf{The one open step.}
+{\small
+\begin{longtable}{@{}L{0.04\linewidth}L{0.60\linewidth}L{0.28\linewidth}@{}}
+\toprule
+\# & Claim & Mark \\
+\midrule\endhead
+\textbf{O1} & $\mathrm{ERHBeyond}\,K$: ERH for every number field $K$ where $\zeta_K$ is not a finite product of Dirichlet
+  $L$-functions (for non-abelian $K$, the product runs over Artin $L$-functions, whose holomorphy is itself open) & \mOpen,
+  framed as the \texttt{Prop} \lean{V9GRH.Card.ERHBeyond K} \\
+\bottomrule
+\end{longtable}}
+
+%% =====================================================================================================================
+\section{The status of RH and Dirichlet GRH, and what was checked here}\label{sec:status}
+
+\textbf{What is cited.} Levent Alpoge, with Claude, released on 2026-11-20 a Lean~4 proof of RH and of GRH for Dirichlet
+$L$-functions; the announcing note~\cite{Alpoge2026} says ``I believe I have, working with Claude, discovered a proof''.
+Five headline theorems are stated in \lean{src/Main.lean} of the community repository
+\lean{leanprover-community/riemann-hypothesis}~\cite{LCRH2026}: \lean{riemannHypothesis} (Mathlib's
+\lean{RiemannHypothesis}), \lean{riemannZeta_eq_zero_re}, \lean{LFunction_ne_zero_of_half_lt_re}, \lean{LFunction_eq_zero_re}
+(every zero of $L(\chi,s)$ with $0<\Re s<1$ has $\Re s=\half$, every modulus, primitive or not) and
+\lean{LFunction_eq_zero_re_of_isPrimitive}.
+
+\textbf{What was certified, and by whom.} The Lean FRO and Mathlib Initiative joint statement (2026-11-21)~\cite{LeanFRO2026}
+certifies \textbf{the statement and proof of the Riemann Hypothesis} (Mathlib's \lean{RiemannHypothesis}); it does
+\textbf{not} name, and does not certify, Dirichlet GRH. The verification report of Andrew Sutherland (MIT; last updated
+2026-11-27)~\cite{Sutherland2026} covers the five headline theorems: the published source compiles, the five theorems depend
+only on the standard axioms, several independent kernels accept the export, and \texttt{lake comparator} confirms the five
+statements. Tao's blog post of 2026-11-20~\cite{Tao2026} describes the proof, on very initial analysis, as appearing ``to use
+the full power of modern developments on the Langlands program and arithmetic geometry''. Luke Sernau published a shorter
+version on 2026-11-25~\cite{Sernau2026}; the community repository's \texttt{main} is based on its readable edition. The
+Alpoge note expects the Extended Riemann Hypothesis ``with more time''; that is an expectation of the author, not a result.
+
+\textbf{Checked locally, static} \mChecked. The single-file edition \lean{ManyLineRH.lean} (163{,}876 lines, SHA-256
+\nolinkurl{6e63b95dab1862708caf18f077bc675a93e625af6218f2351be4b2cbd3db5add}, re-verified 2026-12-07), from
+\texttt{riemann-hypothesis-minimal} at commit \texttt{f7c8579} (a fork of
+\lean{1337isnot1337/riemann-hypothesis-minimal}~\cite{RHMinimal}), is the compact edition concatenated into one file. Static
+read: no \texttt{sorry}, \texttt{axiom}, \texttt{opaque}, \texttt{implemented\_by}, \texttt{@[extern]},
+\texttt{native\_decide}, \texttt{unsafe}, \texttt{csimp}, \texttt{debug.*}, \texttt{addDecl},
+\texttt{macro\_rules}/\texttt{elab\_rules}/\texttt{syntax}. The only metaprogram is \lean{RHSingleFile.freshCaches} (clears
+two elaboration caches; adds no declaration). The four plain \texttt{Prop}s (lines 57 to 70) are explicit statements over
+Mathlib's \lean{riemannZeta} and \lean{DirichletCharacter.LFunction}; \lean{riemannHypothesis : RiemannHypothesis} (line
+163866) is Mathlib's own definition; no Mathlib name is shadowed.
+
+\textbf{Checked locally, built and axiom-checked, 2026-12-06} \mChecked. The file was built with Lean \texttt{4.35.0}
+(Mathlib \texttt{56a0058}): \texttt{Build completed successfully (9048 jobs)}, exit $0$, 43{,}028\,s wall-clock on a shared
+machine (started 06:11, finished about 18:09 Europe/Berlin), producing \lean{ManyLineRH.olean}. The axiom check at 18:14
+Europe/Berlin (\texttt{import ManyLineRH}, then \texttt{\#print axioms}) printed:
+\begin{leancode}
+'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'New.grh' depends on axioms: [propext, Classical.choice, Quot.sound]
+\end{leancode}
+Both theorems are one-line consequences of the same core: \lean{riemannHypothesis := New.zeta_zeros_on_line New.grh} and
+\lean{LFunction_eq_zero_re := New.zeros_on_line New.grh} (lines 163866 and 163872). \textbf{No \lean{sorryAx}.} The other
+four headline theorems were not printed individually in this run; they were printed for the compact edition on 2026-12-03
+with the same three axioms, and by Sutherland for the published source. The build directory was not retained; the log, the
+check file and its output are kept in \lean{evidence/} (\lean{moi28_outcome.txt}, \lean{moi28_print_axioms.lean},
+\lean{moi28_axioms.out}). This check says that the file \emph{as built} rests on the standard axioms only; it does not
+re-derive that the statements match Mathlib's, which is what the comparator checks above address.
+
+\textbf{Consequence for this paper.} RH and Dirichlet GRH enter only as named hypotheses (the \lean{External} slot of
+Section~\ref{sec:card}), never as axioms. Their statements are copied word for word (\lean{V9GRH/Statements.lean}, from
+\lean{ManyLineRH.lean} lines 57 to 70; Definition~\ref{def:external}), and every link between them and the accepted
+statements is proved here (F3 to F7).
+
+%% =====================================================================================================================
+\section{The formal-conjectures contributions that carry this content}\label{sec:fc}
+
+The Lean content of this paper that is offered to formal-conjectures~\cite{FormalConjectures} is in two packages, recorded as
+diffs alongside the project and not changed for this revision. \textbf{Status as checked 2026-12-07 (Europe/Berlin):}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{PR \href{https://github.com/google-deepmind/formal-conjectures/pull/9593}{\#9593}}, ``feat(Millennium/RiemannHypothesis):
+  prove ERH for $\Q$ is RH, and add the abelian case''. Open, mergeable, no review or comment yet; head \texttt{72c5d7c}; CLA
+  check passed.
+\item \textbf{Issue \href{https://github.com/google-deepmind/formal-conjectures/issues/9628}{\#9628}}, ``GRH: add the
+  critical-strip statement for all Dirichlet characters, and a test that primitivity is needed''. Open, no comments. It offers
+  a small PR, which has \textbf{not} been opened; the verified local branch is recorded with the project.
+\end{itemize}
+
+{\small
+\begin{longtable}{@{}L{0.46\linewidth}L{0.16\linewidth}L{0.30\linewidth}@{}}
+\toprule
+Lean declaration (formal-conjectures) & Source & Counterpart in \lean{V9GRH} \\
+\midrule\endhead
+\lean{ERH.extended_riemann_hypothesis.variants.rat_iff_riemannHypothesis} (\texttt{test}, proved) & \#9593 &
+  \lean{erh_rat_iff_rh} \\
+\lean{ERH.isDedekindZeta_riemannZeta} (\texttt{test}, proved): \lean{IsDedekindZeta} $\Q$ \lean{riemannZeta}, so ERH for $\Q$
+  is not vacuous & \#9593 & \lean{isDedekindZeta_rat} \\
+\lean{card_ideal_rat}, \lean{dedekindZeta_rat} (FormalConjecturesForMathlib) & \#9593 & same names \\
+\lean{eqOn_compl_one_of_eqOn_re_gt_one} (identity theorem on $\C\setminus\{1\}$) & \#9593 & \lean{isDedekindZeta_unique} \\
+\lean{riemannZeta_trivial_of_re_nonpos} & \#9593 & \lean{trivial_of_zero_of_re_nonpos} \\
+\lean{ERH.extended_riemann_hypothesis.variants.isAbelianGalois} (\texttt{research solved}, statement only; cites Washington,
+  GTM~83, Thm.~4.3~\cite{Washington1997}) & \#9593 & not proved here; \lean{erh_of_factorization} is the Lean half (C2) \\
+\lean{GRH.generalized_riemann_hypothesis.variants.strip} (\texttt{research solved}, statement only) & \#9628 (local branch) &
+  statement of \lean{DirichletLZerosOnLine} \\
+\lean{variants.strip_of_primitive} (\texttt{test}, proved), \lean{DirichletCharacter.LFunction_primitiveCharacter_eq_zero} &
+  \#9628 (local branch) & \lean{dirichlet_of_primitive}, \lean{dirichlet_of_fcgrh} \\
+\lean{variants.not_primitive} (\texttt{test}, proved), \lean{DirichletCharacter.LFunction_one_two_eq_zero} & \#9628 (local
+  branch) & none (F8 is \mLeanFC{} only) \\
+\bottomrule
+\end{longtable}}
+
+The two developments (the formal-conjectures files and \lean{V9GRH}) were written separately, on two toolchains, from the
+same mathematics; this paper claims that they state the same results, not that the proofs coincide. \textbf{Checks recorded
+for the packages:} \texttt{lake --wfail build} of the touched targets, the copyright-header script, and \texttt{\#print
+axioms} on every new declaration: standard axioms only, except \lean{isAbelianGalois}, which also has \lean{sorryAx}, as
+expected for a statement-only theorem. For the \#9628 package the \lean{strip} statement likewise has \lean{sorryAx}, and its
+four proved companions (two lemmas, two tests) do not. On 2026-12-07 the \lean{V9GRH} counterparts \lean{erh_rat_iff_rh},
+\lean{erh_of_factorization}, \lean{isDedekindZeta_rat}, \lean{isDedekindZeta_unique}, \lean{dirichlet_of_fcgrh},
+\lean{Card.erh_all_iff} and \lean{Card.openStep_rat} were re-checked: standard axioms only, each.
+
+\textbf{The statements as they stand upstream.} On formal-conjectures \texttt{main} (checked 2026-12-07, \texttt{599cfdf}),
+\lean{RiemannHypothesis.riemannHypothesis} and \lean{GRH.generalized_riemann_hypothesis} (primitive characters,
+\lean{trivialZeros} excluded) are \texttt{research solved}, linked to \lean{leanprover-community/riemann-hypothesis} at the
+pinned commit \texttt{d27f71347abceb76cd37dc8a5fccbe556ec2be90}, and \lean{ERH.extended_riemann_hypothesis} is
+\texttt{research open} for every number field.
+
+%% =====================================================================================================================
+\section{The statements and relations}\label{sec:relations}
+
+Lean sources: \lean{V9GRH/Statements.lean} (statements) and \lean{V9GRH/Relations.lean} (relations). Every definition in
+Section~\ref{ssec:statements} except Definition~\ref{def:rhstrip} is a copy of an accepted formalisation, with its source
+named; nothing there is new.
+
+\subsection{Statements}\label{ssec:statements}
+
+\begin{definition}[Mathlib's RH; \lean{RiemannHypothesis}, used as is]\label{def:rh}
+$\mathrm{RH}$: for every $s\in\C$ with $\zeta(s)=0$, $s\notin\{-2(n+1):n\in\N\}$ and $s\neq1$, one has $\Re s=\half$.
+\end{definition}
+
+\begin{definition}[Trivial zeros; formal-conjectures \lean{GRH.trivialZeros}, word for word]\label{def:tz}
+For a Dirichlet character $\chi$ modulo $q$, the set $\tz(\chi)\subset\Z$ is
+\[
+\tz(\chi)=\begin{cases}\{-2(n+1):n\in\N\}, & q=1,\\ \{-2n-1:n\in\N\}, & q\neq1,\ \chi\text{ odd},\\
+\{-2n:n\in\N\}, & q\neq1,\ \chi\text{ even}.\end{cases}
+\]
+Here $\chi$ is odd if $\chi(-1)=-1$; the decidability instance of formal-conjectures for this predicate is copied
+(\lean{instDecidableOdd}), so that $\tz$ elaborates exactly as upstream. Every element of $\tz(\chi)$ is $\le0$
+(\lean{trivialZeros_nonpos}) \mLean.
+\end{definition}
+
+\begin{definition}[formal-conjectures' GRH; \lean{FCGRH}]\label{def:fcgrh}
+$\mathrm{FCGRH}$: for every $q\ge1$, every \emph{primitive} Dirichlet character $\chi$ modulo $q$ and every $s\in\C$ with
+$L(\chi,s)=0$ and $s\notin\tz(\chi)$, one has $\Re s=\half$. This is the statement of
+\lean{GRH.generalized_riemann_hypothesis} (tagged \texttt{research solved}) with its binders turned into a \texttt{Prop}.
+\end{definition}
+
+\begin{definition}[Dedekind zeta continuation; formal-conjectures \lean{ERH.IsDedekindZeta}]\label{def:isdz}
+Let $K$ be a number field. A function $Z:\C\to\C$ is a \emph{Dedekind zeta continuation for $K$} if $Z$ is complex
+differentiable on $\C\setminus\{1\}$ and $Z(s)=\zeta_K(s)$ for every $s$ with $\Re s>1$.
+\end{definition}
+
+\begin{definition}[formal-conjectures' ERH; \lean{ERH.ExtendedRiemannHypothesis}]\label{def:erh}
+$\mathrm{ERH}(K)$: for every Dedekind zeta continuation $Z$ for $K$ and every $s$ with $0<\Re s<1$ and $Z(s)=0$, one has
+$\Re s=\half$. Tagged \texttt{research open} upstream, for every $K$.
+\end{definition}
+
+\begin{definition}[The external statements; \lean{ManyLineRH.lean}, lines 57--70]\label{def:external}
+\leavevmode
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item \lean{RiemannZetaZerosOnLine}: for every $s$ with $\zeta(s)=0$, $s\notin\{-2(n+1):n\in\N\}$ and $s\neq1$, $\Re s=\half$.
+\item \lean{DirichletLNonvanishingRightOfHalf}: for every $N\ge1$, every $\chi$ mod $N$ and every $s$ with $\Re s>\half$
+  and ($\chi\neq1$ or $s\neq1$), $L(\chi,s)\neq0$.
+\item \lean{DirichletLZerosOnLine}: for every $N\ge1$, every $\chi$ mod $N$ (primitive or not) and every $s$ with
+  $0<\Re s<1$ and $L(\chi,s)=0$, $\Re s=\half$.
+\item \lean{PrimitiveDirichletLZerosOnLine}: the same as (c) for primitive $\chi$ only.
+\end{enumerate}
+The external library proves all four (Lean \texttt{4.35.0}, Mathlib \texttt{56a0058}, standard axioms); it is not imported
+here (different toolchain, about five hours to build).
+\end{definition}
+
+\begin{hypothesis}[The external Dirichlet statement]\label{hyp:D}
+$(\mathrm{H}_D)$: \lean{DirichletLZerosOnLine} (Definition~\ref{def:external}(c)) \mExternal. Proved by others
+(Section~\ref{sec:status}); in this paper it is only ever a hypothesis of a theorem, never an axiom.
+\end{hypothesis}
+
+\begin{definition}[RH on the open strip; \lean{RHStrip}, new here]\label{def:rhstrip}
+$\mathrm{RHStrip}$: for every $s$ with $0<\Re s<1$ and $\zeta(s)=0$, $\Re s=\half$. A stepping stone, not a source
+statement.
+\end{definition}
+
+\begin{remark}[ERH is stated over continuations]\label{rem:vacuous}
+formal-conjectures' ERH quantifies over continuations $Z$, because Mathlib's $\zeta_K$ is only the series. Mathlib does not
+contain the analytic continuation of $\zeta_K$ for any $K$, so for $K\neq\Q$ no $Z$ is known to Lean, and
+Definition~\ref{def:erh} would be vacuously provable if none existed. Mathematically one exists, so this is not a loophole,
+but it means that a Lean proof of $\mathrm{ERH}(K)$ must in practice construct the continuation first. For $\Q$ we exhibit it
+(Lemma~\ref{lem:Q}).
+\end{remark}
+
+\subsection{Relations among RH, the external statements and formal-conjectures' GRH}\label{ssec:rh-relations}
+
+\begin{proposition}[F3; \lean{riemannZetaZerosOnLine_iff}]\label{prop:F3}
+\lean{RiemannZetaZerosOnLine} $\Leftrightarrow$ RH, by definitional unfolding. \status{\mLean}
+\end{proposition}
+
+\begin{lemma}[F4; \lean{trivial_of_zero_of_re_nonpos}]\label{lem:trivial}
+If $\zeta(s)=0$ and $\Re s\le0$, then $s=-2(n+1)$ for some $n\in\N$. \status{\mLean}
+\end{lemma}
+\begin{proof}
+Since $\zeta(0)=-\half$, $s\neq0$. Put $w=1-s$; then $\Re w\ge1$ and $w\ne1$, and $w\notin-\N$. Mathlib's functional
+equation (\lean{riemannZeta_one_sub}) gives
+\[
+0=\zeta(s)=\zeta(1-w)=2\,(2\pi)^{-w}\,\Gamma(w)\cos\!\big(\tfrac{\pi w}{2}\big)\,\zeta(w).
+\]
+Here $(2\pi)^{-w}\neq0$, $\Gamma(w)\neq0$, and $\zeta(w)\neq0$ because $\Re w\ge1$ and $w\neq1$
+(\lean{riemannZeta_ne_zero_of_one_le_re}). Hence $\cos(\pi w/2)=0$, so $w=2k+1$ with $k\in\Z$; $\Re w\ge1$ and $w\neq1$ force
+$k\ge1$, and $s=1-w=-2k=-2((k-1)+1)$.
+\end{proof}
+
+\begin{proposition}[F4; \lean{rh_iff_rhStrip}]\label{prop:strip}
+$\mathrm{RH}\Leftrightarrow\mathrm{RHStrip}$. \status{\mLean}
+\end{proposition}
+\begin{proof}
+($\Rightarrow$) A point of the open strip is neither $1$ nor of the form $-2(n+1)$, so RH applies to it. ($\Leftarrow$) Let
+$\zeta(s)=0$ with $s$ not trivial and $s\neq1$. If $\Re s\le0$, Lemma~\ref{lem:trivial} makes $s$ trivial, a contradiction.
+If $\Re s\ge1$, then $\zeta(s)\neq0$ (\lean{riemannZeta_ne_zero_of_one_le_re}), a contradiction. So $0<\Re s<1$ and
+RHStrip gives $\Re s=\half$.
+\end{proof}
+
+\begin{proposition}[F5; \lean{rh_of_dirichletLZerosOnLine}, \lean{rh_of_nonvanishingRightOfHalf}, \lean{rh_of_fcgrh}]\label{prop:F5}
+Each of \lean{DirichletLZerosOnLine}, \lean{DirichletLNonvanishingRightOfHalf} and FCGRH implies RH. \status{\mLean}
+\end{proposition}
+\begin{proof}
+For the trivial character $\chi=1$ modulo $1$, $L(\chi,s)=\zeta(s)$ (\lean{LFunction_modOne_eq}). (i) \lean{DirichletLZerosOnLine}
+at $\chi=1$ mod $1$ is RHStrip; conclude by Proposition~\ref{prop:strip}. (ii) Let $0<\Re s<1$ with $\zeta(s)=0$. The
+nonvanishing form at $\chi=1$ mod $1$ gives $\zeta(z)\neq0$ for $\Re z>\half$, $z\neq1$; hence $\Re s\le\half$. If
+$\Re s<\half$: since $s\notin-\N$ and $s\neq1$, the functional equation $\zeta(1-s)=2(2\pi)^{-s}\Gamma(s)\cos(\pi s/2)\zeta(s)$
+gives $\zeta(1-s)=0$ with $\half<\Re(1-s)<1$, so $1-s\neq1$, a contradiction (the mirror). Thus $\Re s=\half$, i.e.\ RHStrip,
+and Proposition~\ref{prop:strip} applies. (iii) Proposition~\ref{prop:F6} below, applied at $q=1$, $\chi=1$.
+\end{proof}
+
+\begin{proposition}[F6; \lean{fcgrh_one_iff_rh}, formal-conjectures' test \lean{GRH.implies_riemannHypothesis}]\label{prop:F6}
+The instance of FCGRH at $q=1$, $\chi=1$ is equivalent to RH. \status{\mLean}
+\end{proposition}
+\begin{proof}
+For $q=1$, $\tz(1)=\{-2(n+1):n\in\N\}$, which is the trivial-zero set excluded in RH; the character $1$ mod $1$ is primitive;
+and $L(1,s)=\zeta(s)$. The two statements then differ only by the side condition $s\neq1$ of RH, which is automatic at a zero
+because $\zeta(1)\neq0$ in Mathlib (\lean{riemannZeta_one_ne_zero}).
+\end{proof}
+
+\begin{theorem}[F7, primitive suffices; \lean{primitive_of_fcgrh}, \lean{dirichlet_of_primitive}, \lean{dirichlet_of_fcgrh}]\label{thm:F7}
+\leavevmode
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $\mathrm{FCGRH}\Rightarrow$ \lean{PrimitiveDirichletLZerosOnLine}.
+\item \lean{PrimitiveDirichletLZerosOnLine} $\Rightarrow$ \lean{DirichletLZerosOnLine}.
+\item Hence $\mathrm{FCGRH}\Rightarrow$ \lean{DirichletLZerosOnLine}: GRH for primitive characters implies the critical-strip
+  statement for every character.
+\end{enumerate}
+\status{\mLean; formal-conjectures counterpart \lean{variants.strip_of_primitive} \mLeanFC}
+\end{theorem}
+\begin{proof}
+(i) A point $s$ with $\Re s>0$ is not an element of $\tz(\chi)\subset\Z_{\le0}$, so FCGRH applies to every zero in the
+strip. (ii) Let $\chi$ have modulus $N$ and conductor $f$, and let $\chi^*$ be the primitive character modulo $f$ inducing
+$\chi$. For $s\neq1$ (in particular for $0<\Re s<1$), Mathlib's \lean{LFunction_changeLevel} gives
+\[
+L(\chi,s)=L(\chi^*,s)\prod_{p\mid N}\big(1-\chi^*(p)\,p^{-s}\big).
+\]
+If $L(\chi,s)=0$, either $L(\chi^*,s)=0$, and the primitive statement gives $\Re s=\half$; or $\chi^*(p)p^{-s}=1$ for some
+prime $p\mid N$, which is impossible for $\Re s>0$ because $|\chi^*(p)\,p^{-s}|\le p^{-\Re s}<1$. (iii) Compose (i) and (ii).
+\end{proof}
+
+\begin{proposition}[F8, primitivity is load-bearing; formal-conjectures \lean{variants.not_primitive}, \lean{DirichletCharacter.LFunction_one_two_eq_zero}]\label{prop:F8}
+Let $\chi_0$ be the trivial character modulo $2$ and $s_0=2\pi i/\log 2$. Then $L(\chi_0,s_0)=0$, $\Re s_0=0$ and
+$s_0\notin\tz(\chi_0)$. Consequently the statement obtained from FCGRH by deleting the hypothesis ``$\chi$ primitive'' is
+false; the restriction to $0<\Re s<1$ in \lean{DirichletLZerosOnLine} is what makes that statement true for imprimitive
+$\chi$. \status{\mLeanFC{} only; no \lean{V9GRH} counterpart}
+\end{proposition}
+\begin{proof}
+For $s\neq1$, $L(\chi_0,s)=(1-2^{-s})\zeta(s)$ (Mathlib, \lean{LFunctionTrivChar_eq_mul_riemannZeta}), and
+$2^{-s_0}=e^{-2\pi i}=1$, so $L(\chi_0,s_0)=0$. The point $s_0$ is not real, hence not in $\tz(\chi_0)\subset\Z$, and
+$\Re s_0=0\neq\half$. The character $\chi_0$ has conductor $1\neq2$, so it is imprimitive.
+\end{proof}
+
+\subsection{ERH: uniqueness of the continuation, and the field \texorpdfstring{$\Q$}{Q}}\label{ssec:erh}
+
+\begin{proposition}[F9; \lean{isDedekindZeta_unique}]\label{prop:unique}
+If $Z_1,Z_2$ are Dedekind zeta continuations for the same $K$, then $Z_1=Z_2$ on $\C\setminus\{1\}$.
+\status{\mLean; formal-conjectures \lean{eqOn_compl_one_of_eqOn_re_gt_one} \mLeanFC}
+\end{proposition}
+\begin{proof}
+Both are holomorphic, hence analytic, on the open set $\C\setminus\{1\}$, which is connected. They agree on the open set
+$\{\Re s>1\}$, a neighbourhood of $2$. By the identity theorem they agree on $\C\setminus\{1\}$.
+\end{proof}
+
+\begin{lemma}[F10; \lean{card_ideal_rat}, \lean{dedekindZeta_rat}, \lean{isDedekindZeta_rat}]\label{lem:Q}
+\leavevmode
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item For every $n\in\N$, $\OK{\Q}$ has exactly one ideal of absolute norm $n$.
+\item $\zeta_\Q(s)=\zeta(s)$ for $\Re s>1$.
+\item $\zeta$ is a Dedekind zeta continuation for $\Q$; in particular $\mathrm{ERH}(\Q)$ is not vacuous.
+\end{enumerate}
+\status{\mLean; formal-conjectures \lean{isDedekindZeta_riemannZeta} \mLeanFC}
+\end{lemma}
+\begin{proof}
+(i) Transport along the ring isomorphism $\OK{\Q}\cong\Z$, which preserves absolute norms; in $\Z$ the ideals of norm $n$
+are exactly $(n)$ (\lean{Int.ideal_span_absNorm_eq_self}). (ii) By (i) the coefficients of the series $\zeta_\Q$ are all $1$,
+so it is the series of $\zeta$ on $\Re s>1$. (iii) $\zeta$ is differentiable on $\C\setminus\{1\}$
+(\lean{differentiableOn_riemannZeta}), and (ii) gives the agreement on $\Re s>1$.
+\end{proof}
+
+\begin{theorem}[F11; \lean{erh_rat_iff_rh}]\label{thm:erhQ}
+$\mathrm{ERH}(\Q)\Leftrightarrow\mathrm{RH}$.
+\status{\mLean; formal-conjectures \lean{variants.rat_iff_riemannHypothesis} \mLeanFC}
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) Apply $\mathrm{ERH}(\Q)$ to the continuation $Z=\zeta$ of Lemma~\ref{lem:Q}(iii): this is RHStrip, and
+Proposition~\ref{prop:strip} gives RH. ($\Leftarrow$) Let $Z$ be a continuation for $\Q$ and $0<\Re s<1$, $Z(s)=0$. Then
+$s\neq1$, so $Z(s)=\zeta(s)$ by Proposition~\ref{prop:unique} and Lemma~\ref{lem:Q}(iii); RH, in the form RHStrip, gives
+$\Re s=\half$.
+\end{proof}
+
+\subsection{The reduction}\label{ssec:reduction}
+
+\begin{definition}[Dirichlet factorization; \lean{DirichletFactorization}]\label{def:fact}
+A number field $K$ has a \emph{Dirichlet factorization} if there are $m\in\N$, moduli $N_1,\dots,N_m\ge1$ and Dirichlet
+characters $\chi_i$ mod $N_i$ such that $\zeta_K(s)=\prod_{i=1}^m L(\chi_i,s)$ for every $s$ with $\Re s>1$. A named
+predicate, not an axiom. Classical for abelian $K$ (C1); not in Mathlib for any $K\neq\Q$.
+\end{definition}
+
+\begin{theorem}[F12, the reduction; \lean{erh_of_factorization}]\label{thm:reduction}
+Assume $(\mathrm{H}_D)$. If $K$ has a Dirichlet factorization, then $\mathrm{ERH}(K)$. \status{\mLean{} from the named
+hypothesis}
+\end{theorem}
+\begin{proof}
+Let $P(s)=\prod_i L(\chi_i,s)$. Each factor is differentiable at every $s\neq1$, so $P$ is differentiable on
+$\C\setminus\{1\}$, and $P=\zeta_K$ on $\Re s>1$: $P$ is a Dedekind zeta continuation for $K$. Let $Z$ be any continuation and
+$0<\Re s<1$, $Z(s)=0$. Then $s\neq1$, and $Z(s)=P(s)$ by Proposition~\ref{prop:unique}, so $L(\chi_i,s)=0$ for some $i$, and
+$(\mathrm{H}_D)$ gives $\Re s=\half$.
+\end{proof}
+
+\begin{lemma}[\lean{dirichletFactorization_rat}]\label{lem:factQ}
+$\Q$ has a Dirichlet factorization, with one factor, the character modulo $1$. \status{\mLean}
+\end{lemma}
+\begin{proof}
+$L(1,s)=\zeta(s)$ for $1$ mod $1$, and $\zeta_\Q=\zeta$ on $\Re s>1$ by Lemma~\ref{lem:Q}(ii).
+\end{proof}
+
+%% =====================================================================================================================
+\section{The card: proved floor, one open step}\label{sec:card}
+
+Lean source: \lean{V9GRH/Card.lean}. The card scaffolding comes from D6's \lean{ProofPhase} API, bundled unchanged:
+\lean{OpenStep name P} and \lean{External source P} are transparent labels (\texttt{abbrev}) for the proposition $P$, so a
+theorem takes them as ordinary hypotheses, and every open step and every external input of the project can be found by
+searching for the label. Neither is an axiom.
+
+\begin{definition}[The input; \lean{Card.Input}]\label{def:input}
+An input is a number field $K$ together with an inhabitant of
+\lean{External "Alpoge (with Claude) 2026, LFunction_eq_zero_re; ..." DirichletLZerosOnLine}, that is, a proof of
+$(\mathrm{H}_D)$ supplied from outside.
+\end{definition}
+
+\begin{definition}[The open step; \lean{Card.ERHBeyond}]\label{def:beyond}
+For a number field $K$,
+\begin{leancode}
+ERHBeyond K := OpenStep "ERH where zeta_K is not a finite product of Dirichlet L-functions"
+                 (\(\neg\) DirichletFactorization K \(\to\) ExtendedRiemannHypothesis K)
+\end{leancode}
+In words: $\mathrm{ERHBeyond}\,K$ is the proposition ``if $K$ has no Dirichlet factorization, then $\mathrm{ERH}(K)$''.
+\end{definition}
+
+\begin{openstep}[\lean{ERHBeyond K}]\label{os:beyond}
+$\mathrm{ERHBeyond}\,K$ for every number field $K$ such that $\zeta_K$ is not a finite product of Dirichlet $L$-functions.
+\status{\mOpen}
+This is the single open step of the paper. It is not proved here, and by Theorem~\ref{thm:erh-all-iff} it is not reduced
+here.
+\end{openstep}
+
+\begin{theorem}[F13, the card's proved structure; \lean{Card.problem}]\label{thm:card}
+For every input $(K,h)$ with $h:(\mathrm{H}_D)$: $\mathrm{ERHBeyond}\,K\Rightarrow\mathrm{ERH}(K)$. The card's conclusion is
+formal-conjectures' $\mathrm{ERH}(K)$. \status{\mLean}
+\end{theorem}
+\begin{proof}
+By cases on $\mathrm{DirichletFactorization}\,K$. If it holds, Theorem~\ref{thm:reduction} gives $\mathrm{ERH}(K)$ from $h$
+without the open step. If not, the open step applied to its negation gives $\mathrm{ERH}(K)$.
+\end{proof}
+
+\begin{corollary}[\lean{Card.openStep_rat}, \lean{Card.erh_rat_of_external}]\label{cor:Q}
+$\mathrm{ERHBeyond}\,\Q$ holds, and $(\mathrm{H}_D)\Rightarrow\mathrm{ERH}(\Q)$ (equivalently RH, Theorem~\ref{thm:erhQ}).
+\status{\mLean}
+\end{corollary}
+\begin{proof}
+The premise of $\mathrm{ERHBeyond}\,\Q$ contradicts Lemma~\ref{lem:factQ}. Then Theorem~\ref{thm:card} at the input $(\Q,h)$.
+\end{proof}
+
+\begin{theorem}[F13; \lean{Card.erh_all_iff}]\label{thm:erh-all-iff}
+Assume $(\mathrm{H}_D)$. Then
+\[
+\big(\forall K:\ \mathrm{ERH}(K)\big)\iff\big(\forall K:\ \mathrm{ERHBeyond}\,K\big),
+\]
+$K$ ranging over number fields. \status{\mLean}
+\end{theorem}
+\begin{proof}
+($\Rightarrow$) $\mathrm{ERH}(K)$ implies the implication $\mathrm{ERHBeyond}\,K$. ($\Leftarrow$) Theorem~\ref{thm:card} at
+each input $(K,h)$.
+\end{proof}
+
+\begin{remark}[What the card adds: the proved split]\label{rem:split}
+\leavevmode
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item \emph{$K$ with a Dirichlet factorization:} no open step; the external theorem suffices (Theorem~\ref{thm:reduction}).
+  Closed in Lean for $\Q$ (Corollary~\ref{cor:Q}).
+\item \emph{Abelian $K\neq\Q$:} the factorization is classical (C1), so the gap in Lean is a \textbf{formalisation} target,
+  not a conjecture. A concrete first target: quadratic $K$, $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ on $\Re s>1$, a
+  Mathlib-sized lemma; with it, Theorem~\ref{thm:reduction} would give ERH for every quadratic field from the external
+  theorem.
+\item \emph{The rest (non-abelian $K$):} the single open step $\mathrm{ERHBeyond}\,K$, \mOpen. $\zeta_K$ is then a product of
+  Artin $L$-functions, whose holomorphy (Artin's conjecture) is itself open in general. Whether the external method extends
+  there is not examined here.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Honest weaknesses of the card]\label{rem:weak}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),itemsep=1pt]
+\item $\mathrm{ERHBeyond}\,K$ is \emph{defined} as ``ERH for $K$ where there is no factorization'', so by
+  Theorem~\ref{thm:erh-all-iff} it is, at all $K$ at once, the whole of ERH; the card names the open part, it does not
+  reduce it.
+\item For abelian $K\neq\Q$, $\mathrm{DirichletFactorization}\,K$ is mathematically true, so $\mathrm{ERHBeyond}\,K$ is
+  mathematically a true implication with a false premise; the Lean gap there is a missing formalisation (class field
+  theory), not a conjecture. The genuinely open content is therefore non-abelian $K$.
+\item For $K\neq\Q$, Mathlib has no continuation of $\zeta_K$, so a Lean proof of $\mathrm{ERH}(K)$ must first construct
+  one (Remark~\ref{rem:vacuous}).
+\item The floor is small next to the open part: the proved split is real, but it is a split.
+\end{enumerate}
+\end{remark}
+
+%% =====================================================================================================================
+\section{A prior route: Masullo's trace-formula gap}\label{sec:masullo}
+
+This is not a second proof of GRH, and not equally valid as one. It is a prior route, restated against this paper's
+statements, whose one open step is equivalent to the conclusion.
+
+\textbf{The draft and the formalization.} Alessandro Maria Masullo, \emph{The Music of the Primes}~\cite{Masullo2026}
+(draft, 940~pp., released 2026-11-20; unrefereed, with the author's statement that it is unfinished), claims GRH for the
+Hecke $L$-functions of every number field via a trace formula. The open formalization
+\lean{mccorvie/riemann-masullo}~\cite{RiemannMasullo} (Apache~2.0) isolates the route's one unproved statement as
+\lean{traceFormula_exteriorZeros}: the zeros outside the band $|\Re s-\half|<\alpha$ cancel, for every width $\alpha>0$. That
+project proved the gap equivalent to GRH at the trace formula, over every number field
+(\lean{introTrace_exterior_cancellation_iff_all_zeros_in_window},
+\lean{introTrace_cofinal_exterior_cancellation_iff_critical_line}; its merged pull requests \#5853 and \#7211). Our
+Mathlib-only restatement was offered as \href{https://github.com/mccorvie/riemann-masullo/pull/7519}{mccorvie/riemann-masullo\#7519}
+(open; 18 theorems, standard axioms only, Lean/Mathlib \texttt{v4.36.0}), whose own description says that it ``adds no
+mathematics the project lacks''. This project does not import that PR and did not rebuild it.
+
+\textbf{The card is circular.} \lean{masullo_gap_iff_grh} says that the gap at every width is GRH. So the card ``open step
+gives conclusion'' is proved and empty: the named hypothesis carries the whole claim.
+
+\textbf{Restated here} (\lean{V9GRH/Masullo.lean}; F14). Let $f:\C\to\C$ and $\alpha\in\R$.
+
+\begin{definition}[\lean{OnLine}, \lean{Gap}]\label{def:gap}
+$\mathrm{OnLine}(f)$: every zero of $f$ with $0<\Re s<1$ has $\Re s=\half$. $\mathrm{Gap}(f,\alpha)$: every zero of $f$ with
+$0<\Re s<1$ has $|\Re s-\half|<\alpha$.
+\end{definition}
+
+\begin{lemma}[\lean{gap_of_half_le}, \lean{onLine_iff_gap}]\label{lem:gap}
+(i) If $\alpha\ge\half$, then $\mathrm{Gap}(f,\alpha)$ for every $f$. (ii)
+$\mathrm{OnLine}(f)\Leftrightarrow\forall\alpha>0:\ \mathrm{Gap}(f,\alpha)$. \status{\mLean}
+\end{lemma}
+\begin{proof}
+(i) $0<\Re s<1$ gives $|\Re s-\half|<\half\le\alpha$. (ii) ($\Rightarrow$) $|\Re s-\half|=0<\alpha$. ($\Leftarrow$) If a
+strip zero had $\Re s\neq\half$, the gap at $\alpha=|\Re s-\half|>0$ would fail at $s$.
+\end{proof}
+
+\begin{proposition}[F14; \lean{masullo_gap_iff_rh}, \lean{masullo_gap_iff_dirichlet}, \lean{masullo_gap_of_dirichlet}, \lean{masullo_gap_iff_erh}, \lean{masullo_gap_iff_erhBeyond}]\label{prop:masullo}
+\leavevmode
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $(\forall\alpha>0:\ \mathrm{Gap}(\zeta,\alpha))\Leftrightarrow\mathrm{RH}$.
+\item $(\forall N,\chi,\ \forall\alpha>0:\ \mathrm{Gap}(L(\chi,\cdot),\alpha))\Leftrightarrow(\mathrm{H}_D)$; in particular
+  the left side follows from the external proof.
+\item For every number field $K$: $(\forall Z$ continuation for $K$, $\forall\alpha>0:\ \mathrm{Gap}(Z,\alpha))
+  \Leftrightarrow\mathrm{ERH}(K)$; for $\Q$ this is RH (Theorem~\ref{thm:erhQ}).
+\item If $K$ has no Dirichlet factorization, the left side of (iii) is equivalent to $\mathrm{ERHBeyond}\,K$.
+\end{enumerate}
+\status{\mLean}
+\end{proposition}
+\begin{proof}
+Each item is Lemma~\ref{lem:gap}(ii) applied pointwise: (i) with Proposition~\ref{prop:strip}, since
+$\mathrm{OnLine}(\zeta)$ is RHStrip; (ii) since $(\mathrm{H}_D)$ is $\mathrm{OnLine}(L(\chi,\cdot))$ for all $\chi$;
+(iii) since $\mathrm{ERH}(K)$ is $\mathrm{OnLine}(Z)$ for all continuations $Z$; (iv) from (iii), because under
+$\neg\mathrm{DirichletFactorization}\,K$ the implication $\mathrm{ERHBeyond}\,K$ is equivalent to $\mathrm{ERH}(K)$.
+\end{proof}
+
+So this route closes, given the external Dirichlet theorem, the Dirichlet gap; what it leaves is the same open step that this
+paper already names, $\mathrm{ERHBeyond}$. Hecke characters are not in Mathlib \texttt{v4.34.0} and are not stated in Lean
+here.
+
+%% =====================================================================================================================
+\section{Numerics}\label{sec:numerics}
+
+Script: \lean{numerics/lfun_zeros.py} \mNumerical. Zeros of $L(s,\chi)$ for $\zeta$, $\chi_{-3}$, $\chi_{-4}$, the quadratic
+and a complex character mod $5$, and $\chi_8$, with $0<t<30$: local minima of $|L(\half+it)|$, refined by \texttt{findroot}
+from $\Re s=0.6$ (so that the line is not built in); 54 zeros, each with $\Re s-\half$ zero to 30 digits and $|L|<10^{-33}$.
+First zeros agree with the classical tables ($14.1347\ldots$, $8.0397\ldots$, $6.0209\ldots$). The scan is not a completeness
+check (no Turing method) and says nothing about zeros elsewhere: it checks conventions, not GRH. The $\Z[i]$ check confirms
+the coefficients of $\zeta_{\Q(i)}=\zeta\cdot L(\chi_{-4},\cdot)$ up to $3000$, the first case of C1, numerically only.
+Recorded output, not re-run for this revision.
+
+%% =====================================================================================================================
+\section{What is and is not proved}\label{sec:proved}
+
+\textbf{Proved in Lean, assuming only the named hypothesis $(\mathrm{H}_D)$ where indicated} (\lean{V9GRH/Relations.lean},
+\lean{Card.lean}, \lean{Masullo.lean}; line numbers as of this revision, Lean sources unchanged since revision 4).
+{\small
+\begin{longtable}{@{}L{0.60\linewidth}L{0.33\linewidth}@{}}
+\toprule
+What & Where \\
+\midrule\endhead
+\lean{RiemannZetaZerosOnLine} $\leftrightarrow$ \lean{RiemannHypothesis} (Prop.~\ref{prop:F3}) & \lean{Relations.lean:33} \\
+RH $\Leftrightarrow$ RH on the open strip (Prop.~\ref{prop:strip}) & \lean{Relations.lean:118} \\
+external Dirichlet statement $\Rightarrow$ RH; formal-conjectures' GRH $\Rightarrow$ RH, $\Rightarrow$ primitive external
+  statement $\Rightarrow$ all characters (Props.~\ref{prop:F5}, \ref{prop:F6}, Thm.~\ref{thm:F7}) &
+  \lean{Relations.lean:122,126,152,161,179,289,311} \\
+Dedekind-zeta continuation is unique; $\Q$'s continuation is $\zeta$; ERH($\Q$) $\Leftrightarrow$ RH
+  (Prop.~\ref{prop:unique}, Lemma~\ref{lem:Q}, Thm.~\ref{thm:erhQ}) & \lean{Relations.lean:189,235,241,245} \\
+\textbf{Reduction}: Dirichlet factorization of $\zeta_K$ $+$ $(\mathrm{H}_D)$ $\Rightarrow$ ERH($K$); $\Q$ factorizes
+  (Thm.~\ref{thm:reduction}, Lemma~\ref{lem:factQ}) & \lean{Relations.lean:258} (def), \lean{:264}, \lean{:278} \\
+\textbf{Card}: \lean{problem}, \lean{openStep_rat}, \lean{erh_rat_of_external}, \lean{erh_all_iff}
+  (Section~\ref{sec:card}) & \lean{Card.lean:49,62,65,75} \\
+Masullo gap $\Leftrightarrow$ RH / Dirichlet statement / ERH($K$) / $\mathrm{ERHBeyond}\,K$ (Prop.~\ref{prop:masullo}) &
+  \lean{Masullo.lean:72,76,99,111} \\
+\bottomrule
+\end{longtable}}
+
+\textbf{Dependency map.} \lean{depmap.log} (written 2026-12-06 05:40 Europe/Berlin by \lean{check.sh}): 69 entries (13 are
+compiler-generated structure machinery for \lean{Card.Input}), 68 on the standard axioms, and one
+(\lean{V9GRH.instDecidableOdd}) on \texttt{propext} and \texttt{Quot.sound} only; no \lean{sorryAx}; \lean{restsOn} empty
+everywhere; the external and open statements appear only as hypotheses (\lean{hypsOn}). Recorded, not re-run for revisions
+4--5 (no Lean file changed); the key theorems above were re-checked separately on 2026-12-07. Dependency DAG
+(\lean{dag/CHAIN.md}): 110 nodes, 272 direct edges, 114 implied by longer paths, 158 after reduction.
+
+\textbf{Not proved here:} RH; Dirichlet GRH (external, cited); ERH for any $K\neq\Q$; $\mathrm{DirichletFactorization}\,K$
+for any $K\neq\Q$ (classical, not in Mathlib); $\mathrm{ERHBeyond}\,K$ for any $K\neq\Q$ (for $\Q$ it holds, Corollary~\ref{cor:Q});
+any new zero-free region; any statement about Hecke or general automorphic $L$-functions; any Clay statement.
+
+\textbf{Positivity.} The card has no inner-product, reflection or intersection-form positivity in its hypotheses
+(\lean{Card.lean:34-59}; \lean{hypsOn} in \lean{depmap.log}). Weil's explicit-formula positivity~\cite{Weil1952} is a
+\emph{consequence of} RH (in the full criterion, equivalent to it), so using it to prove RH or ERH would be circular; it is
+not used here. We take no position on how the external proof works. One public roadmap~\cite{RHRoadmap2026} describes it as
+a Landau-type~\cite{Landau1906} positivity step reducing the theorem to a one-sided bound; we have not verified that
+description against the source.
+
+%% =====================================================================================================================
+\section{Reproduce}\label{sec:reproduce}
+
+\lean{./check.sh} (about 30\,s once built) rebuilds, writes \lean{depmap.log}, exports \lean{dag/}, writes
+\lean{dag/CHAIN.md}, and searches the sources for \texttt{sorry}, \texttt{axiom} and \texttt{native\_decide}. Numerics:
+\lean{python numerics/lfun_zeros.py} (mpmath 1.4.1, about 25\,s). The external proof: the single-file edition documented in
+Section~\ref{sec:status} (Lean \texttt{4.35.0}; the 2026-12-06 build took 43{,}028\,s on a shared machine), with the
+axiom-check receipt in \lean{evidence/}. The card scaffolding (\lean{Problem}, \lean{OpenStep}, \lean{External}) is in
+\lean{ProofPhase/}, bundled with the project and unchanged (Apache~2.0). The formal-conjectures packages are the diffs of
+\href{https://github.com/google-deepmind/formal-conjectures/pull/9593}{PR \#9593} and of the branch offered in
+\href{https://github.com/google-deepmind/formal-conjectures/issues/9628}{issue \#9628}; their recorded checks are described
+in Section~\ref{sec:fc}.
+
+%% =====================================================================================================================
+\section{Open questions and next formalisation targets}\label{sec:questions}
+
+\begin{itemize}[itemsep=1pt]
+\item \textbf{Q1.} Does the external method reach $\mathrm{ERHBeyond}\,K$ for non-abelian $K$? Which $L$-functions does that
+  proof cover? Not examined here.
+\item \textbf{Q2.} Artin holomorphy: for non-abelian $K$, $\zeta_K$ is a product of Artin $L$-functions, whose holomorphy is
+  itself open. Is $\mathrm{ERHBeyond}\,K$ stateable and checkable without it? Does the continuation $Z$ of
+  Definition~\ref{def:isdz} exist in Lean's world for $K\neq\Q$ at all? (Mathematically yes.)
+\item \textbf{Next formalisation target.} A formal-conjectures statement of $\mathrm{ERHBeyond}$ as it stands would add a
+  named split, not a smaller conjecture, because Theorem~\ref{thm:erh-all-iff} makes it equivalent to ERH given the
+  external statement. The first Mathlib-sized target is $\mathrm{DirichletFactorization}$ for quadratic $K$
+  ($\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ on $\Re s>1$); with it, Theorem~\ref{thm:reduction} would give ERH for every
+  quadratic field from the external theorem.
+\end{itemize}
+
+%% =====================================================================================================================
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{Provenance and notes on earlier GUID material (not needed to read this paper)}\label{app:provenance}
+
+This paper grew from GUID v8 D6~\cite{HrovatD6} (Part~IV, GRH) and from the IM repository (\lean{Arsenal/GRH.lean},
+adapted here, not imported). Two observations about D6, kept for the record; no D6 file is changed:
+\begin{itemize}[itemsep=1pt]
+\item D6's GRH card has the open step \lean{ScaleSign}; for finite models of zeta's strip zeros it follows from Mathlib's RH
+  (\lean{d6_open_step_of_rh}), and in the finite model with multiplicity weights it is equivalent to the card's conclusion
+  (\lean{d6_open_iff_concl}), so that card restates its conclusion.
+\item The labels ``(the statement; open)'' in D6's \lean{ProofPhase/API/GRH.lean} and \lean{ETM/CardBox.lean} are stale
+  since 2026-11-21: RH is a theorem of others. Likewise the source strings
+  ``\ldots certified by Lean FRO and Mathlib Initiative 2026-11-21'' in \lean{V9GRH/Card.lean} overstate the joint
+  statement for the Dirichlet GRH part (Section~\ref{sec:status}): the joint statement~\cite{LeanFRO2026} certifies RH only,
+  not Dirichlet GRH. formal-conjectures now pins the external library at commit \texttt{d27f71347abc\ldots}
+  (Section~\ref{sec:fc}), while \lean{V9GRH/Statements.lean} and those source strings still name the single-file edition
+  and Lean \texttt{4.35.0}. The Lean sources were deliberately not edited in this revision.
+\end{itemize}
+
+%% =====================================================================================================================
+\renewcommand{\refname}{Appendix B. References}
+\phantomsection\addcontentsline{toc}{section}{Appendix B. References}
+\begingroup\sloppy
+\small
+\noindent Entries without a note to the contrary were each checked against their source on 2026-12-07; entries noted
+``Added in the LaTeX edition'' name sources that the text names without a list entry in the Markdown edition.
+\bibliographystyle{plainurl}
+\bibliography{guid-v9-grh}
+\endgroup
+
+\end{document}

@@ -1,0 +1,82 @@
+% GUID v9 standalone-paper template. Copy to docs/guid-v9/guid-v9-<topic>.tex and fill in; see LATEX.md.
+% Uses the shared preamble guid-v9.sty (same folder). Keep the file strictly ASCII (tools/scrub-scan.sh): write accents as
+% \"o, \'e, \v{c}, ... ; Lean names go in \lean{...} (no escaping of _ needed); Unicode Lean in \begin{leancode} with $math$.
+% Build: latexmk -pdf guid-v9-<topic>.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{guid-v9}
+
+\title{GUID v9: <Title>}
+\author{Steven Hrovat\thanks{Prepared with AI assistance, and reviewed by the author.}}
+\date{GUID v9 series, standalone paper. Revision <n>, <YYYY-MM-DD> (Europe/Berlin)\\[0.6ex]
+\small Source: \url{https://github.com/StevenHrovat/gravity}, \texttt{docs/guid-v9/}}
+\hypersetup{pdftitle={GUID v9: <Title>}, pdfauthor={Steven Hrovat}}
+
+\begin{document}
+\maketitle
+\disclaimer{This paper is not a proof of <the problem>, and it makes no Clay claim.}
+
+\begin{abstract}
+\noindent <Proved floor in one paragraph; the one named open step, framed as a Lean \texttt{Prop}.>
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\usection{What this paper is not}
+<Explicit non-claims.>
+
+\textbf{Marks.}
+\begin{description}[leftmargin=2.2em,style=nextline,itemsep=0pt]
+\item[\mLean] machine-checked in this project, standard axioms only.
+\item[\mExternal] a theorem proved by others, used only as a named hypothesis.
+\item[\mClassical] textbook mathematics, not formalised here.
+\item[\mNumerical] computed, not a proof.
+\item[\mOpen] not proved by anyone.
+\item[\mChecked] verified on our machine.
+\end{description}
+
+\setcounter{section}{-1}
+\section{Results at a glance}\label{sec:glance}
+% Proved floor (F1, F2, ...), classical-not-formalised (C1, ...), the one open step (O1), as longtables with L{...} columns:
+{\small
+\begin{longtable}{@{}L{0.04\linewidth}L{0.48\linewidth}L{0.15\linewidth}L{0.23\linewidth}@{}}
+\toprule
+\# & Claim & Mark & Where \\
+\midrule\endhead
+F1 & <claim> & \mLean & Thm.~\ref{thm:example} \\
+\bottomrule
+\end{longtable}}
+
+\section{Statements}\label{sec:statements}
+\begin{definition}[<name>; \lean{Lean.Name}]\label{def:example}
+<precise statement>
+\end{definition}
+
+\begin{hypothesis}[<external statement>]\label{hyp:example}
+<statement> \mExternal. Only ever a hypothesis, never an axiom.
+\end{hypothesis}
+
+\begin{theorem}[F1; \lean{lean_name}]\label{thm:example}
+Assume Hypothesis~\ref{hyp:example}. Then <claim>. \status{\mLean}
+\end{theorem}
+\begin{proof}
+<mathematical proof, mirroring the Lean proof>
+\end{proof}
+
+\section{The card: proved floor, one open step}\label{sec:card}
+\begin{openstep}[\lean{OpenStepName}]\label{os:main}
+<the single open step> \status{\mOpen}
+\end{openstep}
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{Provenance}\label{app:provenance}
+<provenance and honest notes>
+
+\renewcommand{\refname}{Appendix B. References}
+\phantomsection\addcontentsline{toc}{section}{Appendix B. References}
+\begingroup\sloppy\small
+\bibliographystyle{plainurl}
+\bibliography{guid-v9-<topic>}
+\endgroup
+\end{document}
