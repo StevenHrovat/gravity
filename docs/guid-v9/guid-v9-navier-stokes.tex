@@ -61,14 +61,16 @@ exists in this project, and every result that uses them says so in its hypothese
 
 \textbf{Marks.} Every claim carries one or more of the following marks.
 \begin{description}[leftmargin=2.2em,style=nextline,itemsep=0pt]
-\item[\mLean] machine-checked in this project (Part~B), standard axioms only.
-\item[\mLeanFC] machine-checked in the formal-conjectures contribution (Part~A, Section~\ref{sec:catch}), standard axioms
+\item[\mLean] machine-checked in this paper's own Lean project (\texttt{guid-v9/navier-stokes}, Part~B), standard axioms
   only.
-\item[\mExternal] a theorem of the literature, recalled, used only as a named hypothesis; the fidelity of its Lean
-  statement to the source is not checked.
+\item[\mLeanFC] machine-checked in the formal-conjectures contribution (Part~A, Section~\ref{sec:catch}), standard axioms
+  only unless stated.
+\item[\mExternal] a result proved by others, not formalised or re-proved here, used only as a named hypothesis, never as an
+  axiom. Here: recalled PDE theorems of the literature; the fidelity of their Lean statements to the sources is not
+  checked.
 \item[\mClassical] textbook mathematics, not formalised here.
 \item[\mNumerical] computed, not a proof.
-\item[\mOpen] not known.
+\item[\mOpen] not proved, and not refuted, by anyone.
 \item[\mChecked] verified on our machine.
 \end{description}
 

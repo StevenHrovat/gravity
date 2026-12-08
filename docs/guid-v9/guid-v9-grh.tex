@@ -53,13 +53,14 @@ the open part; it does not shrink it.
 
 \textbf{Marks.} Every claim carries one or more of the following marks.
 \begin{description}[leftmargin=2.2em,style=nextline,itemsep=0pt]
-\item[\mLean] machine-checked in this project, standard axioms only.
+\item[\mLean] machine-checked in this paper's own Lean project (\texttt{guid-v9/grh}), standard axioms only.
 \item[\mLeanFC] machine-checked in the formal-conjectures contributions (Section~\ref{sec:fc}), standard axioms only unless
   stated.
-\item[\mExternal] a theorem proved by others, used only as a named hypothesis.
+\item[\mExternal] a result proved by others, not formalised or re-proved here, used only as a named hypothesis, never as an
+  axiom. Here: the external Lean proof of RH and Dirichlet GRH (Section~\ref{sec:status}).
 \item[\mClassical] textbook mathematics, not formalised here.
 \item[\mNumerical] computed, not a proof.
-\item[\mOpen] not proved by anyone.
+\item[\mOpen] not proved, and not refuted, by anyone.
 \item[\mChecked] verified on our machine.
 \end{description}
 
@@ -145,7 +146,7 @@ C2 & Hence, for abelian $K$: the factorization (C1) plus the external statement 
 \midrule\endhead
 \textbf{O1} & $\mathrm{ERHBeyond}\,K$: ERH for every number field $K$ where $\zeta_K$ is not a finite product of Dirichlet
   $L$-functions (for non-abelian $K$, the product runs over Artin $L$-functions, whose holomorphy is itself open) & \mOpen,
-  framed as the \texttt{Prop} \lean{V9GRH.Card.ERHBeyond K} \\
+  framed as the \texttt{Prop} \texttt{V9GRH.Card.ERHBeyond K} \\
 \bottomrule
 \end{longtable}}
 
@@ -178,7 +179,7 @@ read: no \texttt{sorry}, \texttt{axiom}, \texttt{opaque}, \texttt{implemented\_b
 \texttt{native\_decide}, \texttt{unsafe}, \texttt{csimp}, \texttt{debug.*}, \texttt{addDecl},
 \texttt{macro\_rules}/\texttt{elab\_rules}/\texttt{syntax}. The only metaprogram is \lean{RHSingleFile.freshCaches} (clears
 two elaboration caches; adds no declaration). The four plain \texttt{Prop}s (lines 57 to 70) are explicit statements over
-Mathlib's \lean{riemannZeta} and \lean{DirichletCharacter.LFunction}; \lean{riemannHypothesis : RiemannHypothesis} (line
+Mathlib's \lean{riemannZeta} and \lean{DirichletCharacter.LFunction}; \texttt{riemannHypothesis : RiemannHypothesis} (line
 163866) is Mathlib's own definition; no Mathlib name is shadowed.
 
 \textbf{Checked locally, built and axiom-checked, 2026-12-06} \mChecked. The file was built with Lean \texttt{4.35.0}
@@ -189,8 +190,8 @@ Europe/Berlin (\texttt{import ManyLineRH}, then \texttt{\#print axioms}) printed
 'riemannHypothesis' depends on axioms: [propext, Classical.choice, Quot.sound]
 'New.grh' depends on axioms: [propext, Classical.choice, Quot.sound]
 \end{leancode}
-Both theorems are one-line consequences of the same core: \lean{riemannHypothesis := New.zeta_zeros_on_line New.grh} and
-\lean{LFunction_eq_zero_re := New.zeros_on_line New.grh} (lines 163866 and 163872). \textbf{No \lean{sorryAx}.} The other
+Both theorems are one-line consequences of the same core: \texttt{riemannHypothesis :=} \lean{New.zeta_zeros_on_line} \lean{New.grh} and
+\texttt{LFunction\_eq\_zero\_re :=} \lean{New.zeros_on_line} \lean{New.grh} (lines 163866 and 163872). \textbf{No \lean{sorryAx}.} The other
 four headline theorems were not printed individually in this run; they were printed for the compact edition on 2026-12-03
 with the same three axioms, and by Sutherland for the published source. The build directory was not retained; the log, the
 check file and its output are kept in \lean{evidence/} (\lean{moi28_outcome.txt}, \lean{moi28_print_axioms.lean},
@@ -484,7 +485,7 @@ $L(1,s)=\zeta(s)$ for $1$ mod $1$, and $\zeta_\Q=\zeta$ on $\Re s>1$ by Lemma~\r
 \section{The card: proved floor, one open step}\label{sec:card}
 
 Lean source: \lean{V9GRH/Card.lean}. The card scaffolding comes from D6's \lean{ProofPhase} API, bundled unchanged:
-\lean{OpenStep name P} and \lean{External source P} are transparent labels (\texttt{abbrev}) for the proposition $P$, so a
+\texttt{OpenStep name P} and \texttt{External source P} are transparent labels (\texttt{abbrev}) for the proposition $P$, so a
 theorem takes them as ordinary hypotheses, and every open step and every external input of the project can be found by
 searching for the label. Neither is an axiom.
 
@@ -503,7 +504,7 @@ ERHBeyond K := OpenStep "ERH where zeta_K is not a finite product of Dirichlet L
 In words: $\mathrm{ERHBeyond}\,K$ is the proposition ``if $K$ has no Dirichlet factorization, then $\mathrm{ERH}(K)$''.
 \end{definition}
 
-\begin{openstep}[\lean{ERHBeyond K}]\label{os:beyond}
+\begin{openstep}[\texttt{ERHBeyond K}]\label{os:beyond}
 $\mathrm{ERHBeyond}\,K$ for every number field $K$ such that $\zeta_K$ is not a finite product of Dirichlet $L$-functions.
 \status{\mOpen}
 This is the single open step of the paper. It is not proved here, and by Theorem~\ref{thm:erh-all-iff} it is not reduced
@@ -689,7 +690,7 @@ description against the source.
 
 \lean{./check.sh} (about 30\,s once built) rebuilds, writes \lean{depmap.log}, exports \lean{dag/}, writes
 \lean{dag/CHAIN.md}, and searches the sources for \texttt{sorry}, \texttt{axiom} and \texttt{native\_decide}. Numerics:
-\lean{python numerics/lfun_zeros.py} (mpmath 1.4.1, about 25\,s). The external proof: the single-file edition documented in
+\texttt{python numerics/lfun\_zeros.py} (mpmath 1.4.1, about 25\,s). The external proof: the single-file edition documented in
 Section~\ref{sec:status} (Lean \texttt{4.35.0}; the 2026-12-06 build took 43{,}028\,s on a shared machine), with the
 axiom-check receipt in \lean{evidence/}. The card scaffolding (\lean{Problem}, \lean{OpenStep}, \lean{External}) is in
 \lean{ProofPhase/}, bundled with the project and unchanged (Apache~2.0). The formal-conjectures packages are the diffs of
