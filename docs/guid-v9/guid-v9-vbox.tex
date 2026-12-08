@@ -1,0 +1,238 @@
+% GUID v9 standalone paper: the vBox. Strictly ASCII (tools/scrub-scan.sh). Build: latexmk -pdf guid-v9-vbox.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage{guid-v9}
+
+\newcommand{\Th}{T}
+\newcommand{\Hy}{H}
+\newcommand{\vb}[3]{\mathrm{VBox}(#1,#2,#3)}
+\newcommand{\proves}{\vdash}
+\newcommand{\nproves}{\nvdash}
+\newcommand{\Con}{\mathrm{Con}(\mathsf{PA})}
+\newcommand{\PA}{\mathsf{PA}}
+
+\title{GUID v9: The vBox --- conditional certification via G\"odel completeness}
+\author{Steven Hrovat\thanks{Prepared with AI assistance, and reviewed by the author.}}
+\date{GUID v9 series, standalone paper. Revision 1, 2026-12-08 (Europe/Berlin)\\[0.6ex]
+\small Source: \url{https://github.com/StevenHrovat/gravity}, \texttt{docs/guid-v9/} (paper), \texttt{docs/vbox/lean/} (Lean)}
+\hypersetup{pdftitle={GUID v9: The vBox -- conditional certification via Goedel completeness}, pdfauthor={Steven Hrovat}}
+
+\begin{document}
+\maketitle
+\disclaimer{This paper does not certify any open statement. It proves what a box that carries an open step as a named
+hypothesis is worth, and what it is not worth.}
+
+\begin{abstract}
+\noindent A \emph{vBox} is a conditional box: a first-order theory $\Th$ together with a named hypothesis $\Hy$ (an open step,
+such as O1) yields a sentence $X$, that is $\Th\cup\{\Hy\}\proves X$. We prove three facts in Lean~4, on top of the
+G\"odel completeness theorem as formalised in the FormalizedFormalLogic/Foundation library~\cite{Foundation}, with no
+\texttt{sorry} and no new axiom. (1) \emph{Model guarantee}: the box exists exactly when $X$ holds in every model of
+$\Th\cup\{\Hy\}$, and if $\Th\cup\{\Hy\}$ is consistent such a model exists. (2) \emph{Collapse}: if $\Th\cup\{\Hy\}$ is
+inconsistent --- for instance $\Hy$ is $\bot$ (think $1=0$), or $\Th$ refutes $\Hy$ --- the box contains every sentence; it
+certifies everything and therefore nothing. (3) \emph{Independence}: $\Hy$ is independent of $\Th$ exactly when both
+$\Th\cup\{\Hy\}$ and $\Th\cup\{\neg\Hy\}$ are consistent; then models of $\Th$ disagree on $\Hy$, and the box keeps $\Hy$ as
+an open step that cannot be discharged. As a worked example we take $\Hy=\Con$, independent of Peano arithmetic by
+G\"odel's second incompleteness theorem (also from Foundation). The DMP rule ``name the open step, never assume it'' is
+exactly this conditional box; it is not, and cannot be, a way to certify an independent statement.
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\usection{What this paper is not}
+\begin{itemize}[itemsep=1pt]
+\item It does not prove, or make more likely, any open step (O1 or any other). A vBox certifies an implication
+  \emph{from} the open step, never the step itself.
+\item It does not re-formalise G\"odel. Completeness, soundness, the deduction theorem and the second incompleteness
+  theorem are used from Foundation~\cite{Foundation}, which proved them; this paper adds only the vBox layer on top.
+\item It does not claim that completeness ``fills in'' incompleteness. Completeness says provable = true in every model;
+  incompleteness says some sentences are true in some models and false in others. Together they say an independent
+  sentence can be carried as a hypothesis, never settled.
+\end{itemize}
+
+\textbf{Marks.}
+\begin{description}[leftmargin=2.2em,style=nextline,itemsep=0pt]
+\item[\mLean] machine-checked in this paper's own Lean project (\texttt{docs/vbox/lean}), standard axioms only.
+\item[\mExternal] proved by others and machine-checked in their own library (here: Foundation~\cite{Foundation}); we use the
+  theorem by name, we do not re-prove it.
+\item[\mClassical] textbook mathematics, not formalised here.
+\end{description}
+
+\setcounter{section}{-1}
+\section{Results at a glance}\label{sec:glance}
+{\small
+\begin{longtable}{@{}L{0.05\linewidth}L{0.50\linewidth}L{0.12\linewidth}L{0.25\linewidth}@{}}
+\toprule
+\# & Claim & Mark & Where \\
+\midrule\endhead
+E1 & G\"odel completeness and soundness for classical first-order logic & \mExternal & Foundation, Sec.~\ref{sec:setting} \\
+E2 & $\Con$ is independent of $\PA$ (second incompleteness) & \mExternal & Foundation, Sec.~\ref{sec:example} \\
+F1 & Model guarantee: box $\iff$ $X$ true in every model of $\Th\cup\{\Hy\}$; a model exists if consistent & \mLean & Thm.~\ref{thm:model} \\
+F2 & Collapse: inconsistent $\Th\cup\{\Hy\}$ $\iff$ box contains every sentence $\iff$ no model & \mLean & Thm.~\ref{thm:collapse} \\
+F3 & Independence: both sides consistent; models disagree; the open step stays open & \mLean & Thm.~\ref{thm:indep} \\
+F4 & Worked example: $\Hy=\Con$ over $\PA$ & \mLean & Thm.~\ref{thm:pa} \\
+\bottomrule
+\end{longtable}}
+
+\section{Setting}\label{sec:setting}
+We work in classical first-order logic over an arbitrary language $L$, as formalised in Foundation~\cite{Foundation}. A
+theory is a set of sentences; $\Th\proves\varphi$ means $\varphi$ is derivable from $\Th$ (Foundation uses a one-sided
+sequent calculus); a model of $\Th$ is a structure with a non-empty domain in which every sentence of $\Th$ is true. $\Th$ is
+\emph{inconsistent} if it proves every sentence (equivalently $\Th\proves\bot$), \emph{consistent} otherwise.
+
+\begin{hypothesis}[E1: G\"odel completeness and soundness~\cite{Goedel1930}]\label{hyp:complete}
+{\sloppy (Foundation: \lean{FFL.FirstOrder.Theory.Proof.complete}, \lean{FFL.FirstOrder.Theory.Proof.sound},
+\lean{FFL.FirstOrder.Theory.small_satisfiable_of_consistent}.)\par}
+For every theory $\Th$ and sentence $\varphi$: $\Th\proves\varphi$ iff $\varphi$ is true in every model of $\Th$; and every
+consistent theory has a model. \mExternal{} (machine-checked in Foundation; used by name, not re-proved, and not an axiom).
+\end{hypothesis}
+
+We also use Foundation's deduction theorem (\lean{FFL.Entailment.deduction_iff}): $\Th\cup\{\Hy\}\proves X$ iff
+$\Th\proves\Hy\to X$, and the classical fact (\lean{FFL.Entailment.unprovable_iff_consistent_adjoin}) that
+$\Th\nproves\varphi$ iff $\Th\cup\{\neg\varphi\}$ is consistent.
+
+\begin{definition}[vBox; \lean{GUIDv9.VBox.VBox}]\label{def:vbox}
+For a theory $\Th$ and sentences $\Hy,X$, the \emph{vBox} $\vb{\Th}{\Hy}{X}$ is the statement $\Th\cup\{\Hy\}\proves X$.
+We call $\Hy$ the box's \emph{named open step}. By the deduction theorem, $\vb{\Th}{\Hy}{X}$ iff $\Th\proves \Hy\to X$
+(\lean{vbox_iff_imply}): the open step is carried as an explicit antecedent. Trivially $\vb{\Th}{\Hy}{\Hy}$
+(\lean{vbox_self}).
+\end{definition}
+
+The definition is deliberately the weakest honest one: the box records exactly what was derived and from what. Nothing in
+it says $\Hy$ is true.
+
+\section{Theorem 1: the model guarantee}\label{sec:model}
+\begin{theorem}[F1]\label{thm:model}
+{\sloppy (Lean: \lean{vbox_sound}, \lean{model_guarantee}, \lean{vbox_of_models}, \lean{vbox_iff_models}.)\par}
+Let $\Th$ be a theory and $\Hy,X$ sentences.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item If $\vb{\Th}{\Hy}{X}$, then $X$ is true in every model of $\Th\cup\{\Hy\}$.
+\item If moreover $\Th\cup\{\Hy\}$ is consistent, there is a model of $\Th\cup\{\Hy\}$ --- hence a model of $\Th$ in which
+  $\Hy$ is true --- in which $X$ is true.
+\item Conversely, if $X$ is true in every model of $\Th\cup\{\Hy\}$, then $\vb{\Th}{\Hy}{X}$.
+\end{enumerate}
+In short, $\vb{\Th}{\Hy}{X}$ iff $X$ is true in every model of $\Th\cup\{\Hy\}$. \status{\mLean}
+\end{theorem}
+\begin{proof}
+(a) is soundness applied to the theory $\Th\cup\{\Hy\}$. (b): by E1 the consistent theory $\Th\cup\{\Hy\}$ has a model, and
+(a) makes $X$ true in it. (c) is completeness applied to $\Th\cup\{\Hy\}$.
+\end{proof}
+\noindent\emph{Plain terms.} A box is worth exactly as much as its premise: in every world where the axioms and the open step
+both hold, the conclusion holds too; and if the axioms and the open step can hold together at all, such a world exists.
+What (b) does \emph{not} say: that the open step holds in the world we care about (for example the standard numbers).
+
+\section{Theorem 2: the collapse}\label{sec:collapse}
+\begin{theorem}[F2]\label{thm:collapse}
+{\sloppy (Lean: \lean{collapse}, \lean{collapse_iff}, \lean{collapse_iff_no_model}, \lean{collapse_of_refutable},
+\lean{collapse_falsum}, \lean{informative_of_consistent}.)\par}
+Let $\Th$ be a theory and $\Hy$ a sentence. The following are equivalent:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $\vb{\Th}{\Hy}{X}$ for every sentence $X$;
+\item $\Th\cup\{\Hy\}$ is inconsistent;
+\item $\Th\cup\{\Hy\}$ has no model.
+\end{enumerate}
+In particular the box collapses when $\Hy=\bot$, and whenever $\Th\proves\neg\Hy$. Conversely, if $\Th\cup\{\Hy\}$ is
+consistent, some sentence $X$ lies outside the box. \status{\mLean}
+\end{theorem}
+\begin{proof}
+(i)$\iff$(ii) is the definition of inconsistency. (ii)$\iff$(iii) is E1 (a consistent theory has a model; a theory with a
+model is consistent, by soundness). If $\Th\proves\neg\Hy$ then $\Th\proves\Hy\to X$ for every $X$ by propositional logic,
+so the box holds for every $X$ by the deduction theorem; $\Hy=\bot$ is the case $\Th\proves\neg\bot$. The last sentence is
+(ii) negated.
+\end{proof}
+\noindent\emph{Plain terms.} This is the formal content of ``vacuous'': a premise that is true nowhere proves everything, so a
+box built on it certifies nothing. This is why a never-true premise is on the no list, and why a box is only informative
+when its premise is consistent with the axioms.
+
+\section{Theorem 3: independence keeps the open step open}\label{sec:indep}
+Call $\Hy$ \emph{independent} of $\Th$ if $\Th\nproves\Hy$ and $\Th\nproves\neg\Hy$ (Foundation's
+\lean{FFL.Entailment.Independent}).
+
+\begin{theorem}[F3]\label{thm:indep}
+{\sloppy (Lean: \lean{independent_iff_consistent_both}, \lean{independent_models_disagree},
+\lean{open_step_stays_open}.)\par}
+Let $\Th$ be a theory and $\Hy$ a sentence.
+\begin{enumerate}[label=(\alph*),itemsep=1pt]
+\item $\Hy$ is independent of $\Th$ iff both $\Th\cup\{\Hy\}$ and $\Th\cup\{\neg\Hy\}$ are consistent.
+\item If $\Hy$ is independent of $\Th$, there is a model of $\Th$ in which $\Hy$ is true and a model of $\Th$ in which $\Hy$
+  is false.
+\item If $\Hy$ is independent of $\Th$, then $\Th\nproves\Hy$, $\Th\nproves\neg\Hy$, the box $\vb{\Th}{\Hy}{\Hy}$
+  exists, and it is not collapsed: some sentence lies outside it.
+\end{enumerate}
+\status{\mLean}
+\end{theorem}
+\begin{proof}
+(a): $\Th\nproves\Hy$ iff $\Th\cup\{\neg\Hy\}$ is consistent, and $\Th\nproves\neg\Hy$ iff $\Th\cup\{\neg\neg\Hy\}$, that is
+$\Th\cup\{\Hy\}$, is consistent. (b): apply Theorem~\ref{thm:model}(b) to the boxes $\vb{\Th}{\Hy}{\Hy}$ and
+$\vb{\Th}{\neg\Hy}{\neg\Hy}$, both of whose premises are consistent by (a), and forget the extra sentence. (c): the first
+two parts are the definition, the third is Definition~\ref{def:vbox}, and the fourth is Theorem~\ref{thm:collapse} applied to
+the consistent theory $\Th\cup\{\Hy\}$.
+\end{proof}
+\noindent\emph{Plain terms.} If the axioms leave $\Hy$ open, there are honest worlds on both sides of it. No proof from the
+axioms can settle $\Hy$ (soundness would carry the proof into the world where $\Hy$ fails), and completeness does not help:
+completeness turns ``true in \emph{every} model'' into a proof, and $\Hy$ is not true in every model. What remains possible,
+and useful, is the box: everything derived \emph{from} $\Hy$ is valid in every world where $\Hy$ holds, with $\Hy$ printed on
+the label.
+
+\section{Worked example: the consistency of arithmetic}\label{sec:example}
+\begin{hypothesis}[E2: G\"odel's second incompleteness theorem~\cite{Goedel1931}]\label{hyp:second}
+{\sloppy (Foundation: \lean{FFL.FirstOrder.Arithmetic.inconsistent_independent}.)\par}
+For every arithmetic theory $\Th$ that is $\Delta_1$-definable, contains $\mathsf{I}\Sigma_1$, and is $\Sigma_1$-sound, the
+consistency sentence of $\Th$ is independent of $\Th$. In particular $\Con$ is independent of $\PA$. \mExternal{}
+(machine-checked in Foundation; used by name). In Foundation the unprovability half
+(\lean{consistent_unprovable}) needs only consistency; the unrefutability half (\lean{inconsistent_unprovable}) uses
+$\Sigma_1$-soundness.
+\end{hypothesis}
+
+\begin{theorem}[F4]\label{thm:pa}
+{\sloppy (Lean: \lean{pa_con_independent}, \lean{pa_con_models_disagree}, \lean{pa_con_stays_open}.)\par}
+$\Con$ is independent of $\PA$; there is a model of $\PA$ in which $\Con$ is true and one in which it is false; $\PA$
+proves neither $\Con$ nor its negation; and the box $\vb{\PA}{\Con}{\Con}$ exists and is not collapsed.
+\status{\mLean}
+\end{theorem}
+\begin{proof}
+E2 gives independence; Theorem~\ref{thm:indep}(b),(c) give the rest.
+\end{proof}
+\noindent The example is the template for every open step: $\Con$ is a perfectly meaningful hypothesis, believed true and
+true in the standard numbers, yet $\PA$ cannot certify it. A result ``$\PA+\Con\proves X$'' is a real theorem about every
+world of $\PA$ in which $\Con$ holds; it is not a theorem of $\PA$.
+
+\section{What this means for DMP}\label{sec:dmp}
+The question that started this paper was whether DMP is ``G\"odel's completeness theorem as a framework for an otherwise
+incomplete-theorem-like vacuous construction''. The theorems above give a precise answer, partly yes and partly no.
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Yes:} DMP's rule ``name the open step, never assume it'' is exactly the vBox. A DMP card with proved floor
+  $X$ and open step O1 is the statement $\vb{\Th}{\mathrm{O1}}{X}$, equivalently $\Th\proves\mathrm{O1}\to X$, and by
+  Theorem~\ref{thm:model} it means precisely: $X$ holds in every world of $\Th$ in which O1 holds.
+\item \textbf{No:} the box is not a support system that makes a vacuous or independent premise safe to assume. If the premise
+  is never true, the box collapses and certifies nothing (Theorem~\ref{thm:collapse}). If the premise is independent, the box
+  is informative but the premise stays open forever relative to $\Th$ (Theorem~\ref{thm:indep}); completeness cannot turn it
+  into a theorem, because it is false in some model.
+\item \textbf{The working rule:} a box is worth having when its premise is consistent with the axioms
+  (Theorem~\ref{thm:collapse}, last sentence), and it must always be read with its premise on the label. This is what the
+  \texttt{openstep} environment of the v9 papers does typographically, and what a hypothesis argument (never an axiom, never
+  \texttt{sorry}) does in Lean.
+\end{itemize}
+
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{Provenance and checks}\label{app:provenance}
+\textbf{Lean project.} \texttt{docs/vbox/lean/} is a separate Lake package (\texttt{VBox}) with its own toolchain
+(\texttt{leanprover/lean4:v4.36.0}), because Foundation requires Lean v4.36.0 and Mathlib v4.36.0 while the evidence chain of
+this repository is pinned to v4.34.0. It requires Foundation at commit
+\texttt{1a233b4f9b1ca44146563c55fa36c5567dd9fab9} (recorded in \texttt{lake-manifest.json}). Files: \texttt{VBox/Basic.lean}
+(F1--F3), \texttt{VBox/Example.lean} (F4), \texttt{Check.lean} (axiom report).
+
+\textbf{Build.} \texttt{lake exe cache get \&\& lake build \&\& lake env lean Check.lean}. On our machine the build succeeds
+with no \texttt{sorry}, and \texttt{\#print axioms} reports, for every theorem of this paper, only \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. \mChecked
+
+\textbf{What was not done.} The vBox layer is not part of the repository's CI build (the \texttt{lean-evidence} workflow
+builds \texttt{evidence/} only). No statement of this paper is submitted anywhere outside this repository.
+
+\renewcommand{\refname}{Appendix B. References}
+\phantomsection\addcontentsline{toc}{section}{Appendix B. References}
+\begingroup\sloppy\small
+\bibliographystyle{plainurl}
+\bibliography{guid-v9-vbox}
+\endgroup
+\end{document}

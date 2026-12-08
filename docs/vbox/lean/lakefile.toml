@@ -1,0 +1,14 @@
+name = "VBox"
+version = "0.1.0"
+defaultTargets = ["VBox"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "Foundation"
+git = "https://github.com/FormalizedFormalLogic/Foundation.git"
+rev = "1a233b4f9b1ca44146563c55fa36c5567dd9fab9"
+
+[[lean_lib]]
+name = "VBox"

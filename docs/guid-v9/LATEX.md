@@ -6,6 +6,7 @@
 | `guid-v9-template.tex` | Skeleton of a v9 standalone paper; copy it to `guid-v9-<topic>.tex`. |
 | `guid-v9-grh.tex`, `guid-v9-grh.bib`, `guid-v9-grh.pdf` | The GRH/ERH paper and its build. Revision 6 (2026-12-08): teaching rewrite, related-work note, the Mathlib-only proof of ERH for quadratic fields (V9Quad), every open question answered, linked or given a working hypothesis. `guid-v9-grh.md` is synced to Revision 6 (strictly ASCII, math as `$...$`). |
 | `guid-v9-navier-stokes.tex`, `guid-v9-navier-stokes.bib`, `guid-v9-navier-stokes.pdf` | The Navier-Stokes paper (LaTeX edition of `guid-v9-navier-stokes.md`, Revision 3) and its build. |
+| `guid-v9-vbox.tex`, `guid-v9-vbox.bib`, `guid-v9-vbox.pdf` | The vBox: conditional certification via Goedel completeness (Revision 1, 2026-12-08). Its Lean project is `docs/vbox/lean/` (own toolchain, on Foundation). |
 
 Build, from this folder: `latexmk -pdf guid-v9-grh.tex` (likewise `guid-v9-navier-stokes.tex`) (pdflatex and bibtex; `latexmk -c` removes the auxiliary files).
 Needs a TeX distribution with `lmodern`, `geometry`, `amsmath`, `amsthm`, `booktabs`, `longtable`, `enumitem`, `hyperref`,
