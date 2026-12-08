@@ -1,6 +1,7 @@
 % GUID v9 / GRH-ERH, LaTeX edition of docs/guid-v9/guid-v9-grh.md. Revision 6 (2026-12-08) is LaTeX first: it rewrites the
 % paper to teach (intuition sections, a worked example K = Q(i), a related-work note, every open question answered, linked or
-% given a working hypothesis); the Markdown (Revision 5) has not yet been brought up to Revision 6. Hand-set. Shared preamble: guid-v9.sty. Build: latexmk -pdf guid-v9-grh.tex (pdflatex + bibtex).
+% given a working hypothesis) and records the Mathlib-only proof of ERH for quadratic fields (V9Quad). The Markdown
+% guid-v9-grh.md is synced to Revision 6 and stays the editors' source of record. Hand-set. Shared preamble: guid-v9.sty. Build: latexmk -pdf guid-v9-grh.tex (pdflatex + bibtex).
 % Strictly ASCII (tools/scrub-scan.sh). Licence: Apache License 2.0.
 \documentclass[10pt,a4paper]{article}
 \usepackage{guid-v9}
@@ -30,7 +31,8 @@ $L$-functions as accepted by Mathlib~\cite{Mathlib} and by google-deepmind/forma
 together with the external Lean proof of both~\cite{Alpoge2026,LCRH2026}, and we prove every provable relation between those
 statements. Against the formal-conjectures statement of the Extended Riemann Hypothesis (ERH, tagged \texttt{research open}
 there) we prove: ERH for $\Q$ is exactly RH, and is not vacuous; ERH for any number field $K$ whose Dedekind zeta function is
-a finite product of Dirichlet $L$-functions follows from the external Dirichlet statement; and GRH for primitive characters
+a finite product of Dirichlet $L$-functions follows from the external Dirichlet statement; \emph{every quadratic field} has such a factorization, proved
+against Mathlib alone, so ERH holds for every quadratic field given the external statement; and GRH for primitive characters
 implies the critical-strip statement for \emph{all} characters, while the primitivity restriction cannot be dropped from the
 main statement. This is the \emph{proved floor}. The paper has exactly \emph{one named open step}, framed as a Lean
 \texttt{Prop}: $\mathrm{ERHBeyond}\,K$, ERH for number fields $K$ whose Dedekind zeta function has no Dirichlet
@@ -39,8 +41,8 @@ factorization (Open step~\ref{os:beyond}).
 The paper is written to teach, not for a journal. Section~\ref{sec:idea} tells the whole story without Lean, and
 Section~\ref{ssec:example} walks through the field $\Q(i)$, where $\zeta_{\Q(i)}=\zeta\cdot L(\chi_{-4},\cdot)$. A
 related-work note (Section~\ref{sec:related}) records what already exists in Lean outside Mathlib: the continuation of
-$\zeta_K$ for every number field, and ERH for quadratic (indeed abelian) fields. A Mathlib-native version would be the first
-in Mathlib, not the first in Lean, and not new to mathematics. Every open question (Section~\ref{sec:questions}) ends in an
+$\zeta_K$ for every number field, and ERH for quadratic (indeed abelian) fields. Our quadratic proof is therefore the first
+using Mathlib alone, not the first in Lean, and not new to mathematics; it is not upstreamed to Mathlib. Every open question (Section~\ref{sec:questions}) ends in an
 answer, a link to where the answer is established, or a stated working hypothesis.
 \end{abstract}
 
@@ -49,7 +51,8 @@ answer, a link to where the answer is established, or a stated working hypothesi
 \texttt{v4.34.0}). The formal-conjectures contributions are those of
 \href{https://github.com/google-deepmind/formal-conjectures/pull/9593}{PR \#9593} and of the branch offered in
 \href{https://github.com/google-deepmind/formal-conjectures/issues/9628}{issue \#9628}, built on that repository's toolchain
-(Lean \texttt{4.33.1}).
+(Lean \texttt{4.33.1}). The quadratic result (Theorem~\ref{thm:quad}) is the separate Lake project \texttt{v9-quadratic-erh}
+(Lean \texttt{v4.37.0-rc2}, Mathlib \texttt{master} at \texttt{9f5e3ee}; Section~\ref{sec:reproduce}).
 
 \tableofcontents
 \clearpage
@@ -60,8 +63,8 @@ answer, a link to where the answer is established, or a stated working hypothesi
 It is \textbf{not} a proof of RH, of GRH, or of ERH, and it makes \textbf{no Clay claim}. RH and GRH for Dirichlet
 $L$-functions are theorems of others (Levent Alp\"oge, working with Claude, Lean, 2026-11-20~\cite{Alpoge2026};
 Section~\ref{sec:status}). We did not prove them and did not rebuild their proof; they enter here only as a named hypothesis
-(Hypothesis~\ref{hyp:D}, \lean{DirichletLZerosOnLine}), cited and never re-proved. Nothing here proves ERH for any
-$K\neq\Q$. The open step $\mathrm{ERHBeyond}\,K$ is \textbf{not} reduced by this paper: by Theorem~\ref{thm:erh-all-iff}
+(Hypothesis~\ref{hyp:D}, \lean{DirichletLZerosOnLine}), cited and never re-proved. ERH for $K\neq\Q$ is proved here only for quadratic $K$, and only
+\emph{given} $(\mathrm{H}_D)$ (Theorem~\ref{thm:quad}). The open step $\mathrm{ERHBeyond}\,K$ is \textbf{not} reduced by this paper: by Theorem~\ref{thm:erh-all-iff}
 (\lean{erh_all_iff}) it is, taken over all $K$ and given the external statement, equivalent to ERH itself. The paper names
 the open part; it does not shrink it. Nor is this paper the first Lean treatment of ERH for any $K\neq\Q$: the
 continuation of $\zeta_K$ for every number field, and ERH for quadratic and abelian fields, already exist in Lean outside
@@ -146,6 +149,9 @@ F15 & Dependency map of the project: standard axioms on every \lean{V9GRH} decla
   \lean{depmap.log}, Section~\ref{sec:proved} \\
 F16 & 54 low zeros ($0<t<30$) of $\zeta$ and five Dirichlet $L$-functions found on $\Re s=\half$ to working precision;
   $\Z[i]$ ideal counts match $1*\chi_{-4}$ up to $3000$ & \mNumerical & Section~\ref{sec:numerics} \\
+F17 & \textbf{Every quadratic field:} $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ on $\Re s>1$, so
+  \lean{DirichletFactorization}~$K$, so $(\mathrm{H}_D)\Rightarrow\mathrm{ERH}(K)$; Mathlib alone, not upstreamed &
+  \mLean{} (\lean{V9Quad}) from the named hypothesis & Thm.~\ref{thm:quad} \\
 \bottomrule
 \end{longtable}}
 
@@ -157,7 +163,8 @@ F16 & 54 low zeros ($0<t<30$) of $\zeta$ and five Dirichlet $L$-functions found 
 \midrule\endhead
 C1 & $\zeta_K=\prod_{\chi\in X}L(s,\chi)$ for $K$ the field of a group $X$ of Dirichlet characters; by Kronecker--Weber this
   is every abelian $K$. For quadratic $K$: $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ & \mClassical{} (Washington, Thm.~4.3
-  \cite{Washington1997}), not in Mathlib; quadratic case in Lean outside Mathlib (R2) & Sections~\ref{sec:fc},
+  \cite{Washington1997}), not in Mathlib; quadratic case proved here Mathlib-only (F17), and in Lean outside Mathlib (R2) &
+  Sections~\ref{sec:fc},
   \ref{ssec:example}, \ref{sec:related} \\
 C2 & Hence, for abelian $K$: the factorization (C1) plus the external statement (F1) gives ERH for $K$ via F12. In
   formal-conjectures this is stated, not proved (\lean{isAbelianGalois}, \texttt{research solved}, statement only) &
@@ -194,8 +201,7 @@ R2 & For quadratic $K$: $\zeta_K=\zeta\cdot L(\chi_K,\cdot)$ on $\Re s>1$ and of
 R3 & ERH($K$), in formal-conjectures' wording, for every abelian $K$, from $(\mathrm{H}_D)$ and Kronecker--Weber
   (\lean{abelianERH_of_GRH}, \lean{extendedRiemannHypothesis_of_algHom}) & \mExternal{} \cite{AbelianERH} &
   Section~\ref{ssec:rel-quad} \\
-P1 & A Mathlib-native \lean{DirichletFactorization}~$K$ for quadratic $K$, hence ERH for quadratic $K$ from $(\mathrm{H}_D)$
-  & \textbf{[pending]}; not claimed & Section~\ref{ssec:rel-pending} \\
+P1 & Our own Mathlib-only counterpart of R2 and of the quadratic case of R3 & proved: F17 \mLean{} & Section~\ref{ssec:rel-quadproof} \\
 \bottomrule
 \end{longtable}}
 
@@ -301,7 +307,7 @@ Section & What it does \\
 \ref{sec:relations} & The statements, the relations RH $\leftrightarrow$ GRH $\leftrightarrow$ ERH($\Q$), the reduction,
   and the worked example $\Q(i)$. \\
 \ref{sec:card} & The card: the proved split into ``factorizes'' (closed) and ``does not'' (the open step). \\
-\ref{sec:related} & What others have already done in Lean, and what would be new. \\
+\ref{sec:related} & What others have already done in Lean, what is new, and the Mathlib-only quadratic proof. \\
 \ref{sec:masullo}, \ref{sec:numerics} & A prior route restated; numerical sanity checks. \\
 \ref{sec:proved}, \ref{sec:reproduce} & The ledger of what is and is not proved; how to reproduce. \\
 \ref{sec:questions} & Every open question, each answered, linked or given a working hypothesis. \\
@@ -629,8 +635,8 @@ $\Re s=\half$.
 \begin{definition}[Dirichlet factorization; \lean{DirichletFactorization}]\label{def:fact}
 A number field $K$ has a \emph{Dirichlet factorization} if there are $m\in\N$, moduli $N_1,\dots,N_m\ge1$ and Dirichlet
 characters $\chi_i$ mod $N_i$ such that $\zeta_K(s)=\prod_{i=1}^m L(\chi_i,s)$ for every $s$ with $\Re s>1$. A named
-predicate, not an axiom. Classical for abelian $K$ (C1); not in Mathlib for any $K\neq\Q$; in Lean outside Mathlib for
-every quadratic $K$ (R2, Section~\ref{ssec:rel-quad}).
+predicate, not an axiom. Classical for abelian $K$ (C1); not in Mathlib for any $K\neq\Q$; proved for every quadratic $K$
+from Mathlib alone (Theorem~\ref{thm:quad}), and in Lean outside Mathlib (R2).
 \end{definition}
 
 \begin{theorem}[F12, the reduction; \lean{erh_of_factorization}]\label{thm:reduction}
@@ -655,8 +661,8 @@ $L(1,s)=\zeta(s)$ for $1$ mod $1$, and $\zeta_\Q=\zeta$ on $\Re s>1$ by Lemma~\r
 
 This subsection walks the reduction through the first field beyond $\Q$, step by step. Steps 1--4 are \mClassical{}; the
 coefficient identity of Step~3 is also \mNumerical{} up to $3000$ (F16); Steps 5--7 are Theorem~\ref{thm:reduction}
-specialised, which is \mLean{} \emph{given} the factorization of Step~3, and the factorization itself is not in Mathlib (it is
-in Lean outside Mathlib, R2).
+specialised, which is \mLean{} \emph{given} the factorization of Step~3; that factorization is \mLean{} for every quadratic
+field from Mathlib alone (Theorem~\ref{thm:quad}), though not in Mathlib itself.
 
 \textbf{Step 1: the field.} $K=\Q(i)$, $\OK{K}=\Z[i]$, and the norm of $a+bi$ is $a^2+b^2$. $\Z[i]$ is a principal ideal
 domain, so an ideal of norm $n$ is $(a+bi)$ with $a^2+b^2=n$, counted up to the four units $\pm1,\pm i$.
@@ -698,7 +704,7 @@ $\C\setminus\{1\}$: $L(\chi_{-4},\cdot)$ is entire because $\chi_{-4}$ is not tr
 At $s=1$, $P$ has a simple pole with residue $L(\chi_{-4},1)=1-\tfrac13+\tfrac15-\cdots=\tfrac{\pi}{4}$ (Leibniz). The class
 number formula predicts the same number: for $\Q(i)$ (no real places, one complex place, class number $1$, regulator $1$,
 four roots of unity, discriminant $-4$) the residue is $2\pi\cdot1\cdot1/(4\cdot\sqrt4)=\pi/4$. Mathlib has this residue for
-every $K$ (\lean{dedekindZeta_residue}); what it lacks is $P$ as a continuation of $\zeta_K$.
+every $K$ (\lean{dedekindZeta_residue}); Mathlib itself does not contain $P$ as a continuation of $\zeta_K$.
 
 \textbf{Step 5: uniqueness.} Any continuation $Z$ of $\zeta_{\Q(i)}$ equals $P$ on $\C\setminus\{1\}$
 (Proposition~\ref{prop:unique}).
@@ -710,7 +716,9 @@ Section~\ref{sec:numerics} found, among them, $\half+6.0209\ldots i$ (from $L(\c
 (from $\zeta$), on the line, to working precision.
 
 \textbf{Step 7: what Lean has for $\Q(i)$.} In \lean{V9GRH}, Theorem~\ref{thm:reduction} performs Steps 4--6 for every $K$;
-the missing input for $\Q(i)$ is Step~3 \emph{in Mathlib}. Outside Mathlib, Step~3 is Alp\"oge's
+\lean{V9Quad.dedekindZeta_eq_mul} is Step~3 for every quadratic field (here $D=-4$, $\chi_D=\chi_{-4}$ at level $16$; see
+Theorem~\ref{thm:quad}), and \lean{V9Quad.erh_quadratic} is the whole walk-through, given $(\mathrm{H}_D)$. Outside
+Mathlib, Step~3 is Alp\"oge's
 \lean{dedekindZeta_eq_mul} (every quadratic field, R2), and the conclusion ERH($\Q(i)$) is a theorem of
 \lean{senamakel/abelian-erh}: $\Q(i)$ is the cyclotomic field $\Q(\zeta_4)$, so its
 \lean{cyclotomic_extendedRiemannHypothesis_of_GRH} applies with $N=4$ (R3). The general lesson: for a factorizing $K$ the
@@ -783,9 +791,8 @@ each input $(K,h)$.
   Closed in Lean for $\Q$ (Corollary~\ref{cor:Q}).
 \item \emph{Abelian $K\neq\Q$:} the factorization is classical (C1), so the gap is a \textbf{formalisation} target, not a
   conjecture, and it is a gap in \emph{Mathlib} only: the quadratic factorization and ERH for abelian $K$ are already in
-  Lean outside Mathlib (R2, R3; Section~\ref{sec:related}). The Mathlib-native first target is quadratic $K$,
-  $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ on $\Re s>1$; with it, Theorem~\ref{thm:reduction} gives ERH for every quadratic
-  field from the external theorem (P1, Section~\ref{ssec:rel-pending}).
+  Lean outside Mathlib (R2, R3; Section~\ref{sec:related}). For quadratic $K$ it is closed here from Mathlib alone:
+  $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$, and so ERH($K$) from the external theorem (Theorem~\ref{thm:quad}).
 \item \emph{The rest (non-abelian $K$):} the single open step $\mathrm{ERHBeyond}\,K$, \mOpen. Here $\zeta_K$ factors into
   Artin $L$-functions, some of dimension $>1$, and Artin's holomorphy conjecture is open for those individual factors. That
   does \emph{not} obstruct ERH($K$): ERH($K$) is about $\zeta_K$ alone, whose continuation is Hecke's (via Tate's thesis,
@@ -814,11 +821,12 @@ each input $(K,h)$.
 \end{remark}
 
 %% =====================================================================================================================
-\section{Related work: what already exists in Lean, and what would be new}\label{sec:related}
+\section{Related work: what already exists in Lean, and what is new}\label{sec:related}
 
 Earlier revisions of this paper said that the Dirichlet factorization, and ERH for any $K\neq\Q$, are ``not in Mathlib''.
 That is true, but it left out that both already exist \emph{in Lean, outside Mathlib}, and so it overstated what a Lean proof
-here would add. This section corrects that. The sources below were read on 2026-12-08 at the commits named; they were not
+here would add. This section corrects that, and then records our own Mathlib-only quadratic proof
+(Section~\ref{ssec:rel-quadproof}). The sources below were read on 2026-12-08 at the commits named; they were not
 built here, and they are not imported (different toolchains). \mExternal{} for their content; \mChecked{} only in the sense
 that the declarations quoted were read in the source.
 
@@ -879,7 +887,7 @@ factorization as $E$-twisted (a correction factor $E$, zero-free on $\Re s>0$, b
 repository calls itself ``in progress''. The same README names a third repository, \lean{TauCetiProject/TauCeti}, as
 proving the exact factorization for cyclotomic and quadratic fields; we have not read that repository.
 
-\subsection{What would be new, and what would not}
+\subsection{What is new, and what is not}
 
 {\small
 \begin{longtable}{@{}L{0.42\linewidth}L{0.12\linewidth}L{0.40\linewidth}@{}}
@@ -890,24 +898,63 @@ ERH for quadratic or abelian $K$, as mathematics & no & Classical from Dirichlet
   \cite{Washington1997}. \\
 The same in Lean & no & (a) and (b) above. \\
 The continuation of $\zeta_K$ in Lean & no & R1, every $K$. \\
-The same in \emph{Mathlib} & yes, if done & Mathlib has neither the continuation nor the factorization for any
-  $K\neq\Q$. \\
-This paper's contribution & --- & The match of every statement with the accepted ones (F3--F11), the explicit split
-  (Section~\ref{sec:card}), and the teaching. \\
+Quadratic ERH from Mathlib alone & yes: F17 & Before F17, no Lean proof used Mathlib alone; Mathlib itself has neither
+  the continuation nor the factorization for any $K\neq\Q$, and F17 is not upstreamed. \\
+This paper's contribution & --- & F17; the match of every statement with the accepted ones (F3--F11); the explicit split
+  (Section~\ref{sec:card}); and the teaching. \\
 \bottomrule
 \end{longtable}}
-In one line: a Mathlib-native quadratic ERH would be \textbf{first in Mathlib, not first in Lean, and not new to
-mathematics}.
+In one line: our quadratic ERH is \textbf{the first from Mathlib alone, not the first in Lean, and not new to
+mathematics}; it is conditional on $(\mathrm{H}_D)$, the external input, which is not proved here.
 
-\subsection{The Mathlib-native quadratic result (placeholder)}\label{ssec:rel-pending}
+\subsection{ERH for every quadratic field, from Mathlib alone}\label{ssec:rel-quadproof}
 
-%% MOI-RECONCILE: Mathlib-native quadratic ERH status pending MOI-51
-\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
-\textbf{[pending]} \emph{Placeholder, to be reconciled before the final merge.} A parallel formalisation effort is under
-way. Its target: for every number field $K$ with $[K:\Q]=2$, $\mathrm{DirichletFactorization}\,K$ (Definition~\ref{def:fact})
-proved against Mathlib alone, on this project's toolchain; with it, Theorem~\ref{thm:reduction} gives ERH($K$) for every
-quadratic $K$ from $(\mathrm{H}_D)$. Its status, Lean names, axiom check and figures will be filled in here once it lands.
-\textbf{Until then nothing in this paper claims that it is proved.}}}
+For a quadratic field $K$ with discriminant $D$, let $\chi_D$ be the Kronecker character: modulo $|D|$,
+$n\mapsto\bigl(\tfrac{n}{|D|}\bigr)$ (Jacobi symbol) if $D\equiv1\pmod 4$; modulo $4|D|$, $n\mapsto\bigl(\tfrac{D}{n}\bigr)$
+on odd $n$ and $0$ on even $n$ if $D\equiv0\pmod 4$.
+
+\begin{theorem}[F17; \lean{V9Quad.dedekindZeta_eq_mul}, \lean{V9Quad.dirichletFactorization_quadratic}, \lean{V9Quad.erh_quadratic}]\label{thm:quad}
+Let $K$ be a number field with \texttt{[Algebra.IsQuadraticExtension \(\Q\) K]}. Then
+(i) $\zeta_K(s)=\zeta(s)\,L(\chi_D,s)$ for $\Re s>1$; (ii) $\mathrm{DirichletFactorization}\,K$; (iii)
+$(\mathrm{H}_D)\Rightarrow\mathrm{ERH}(K)$, in formal-conjectures' wording. \status{\mLean{} (\lean{V9Quad}, Mathlib alone)
+from the named hypothesis}
+\end{theorem}
+\begin{proof}[Proof, as formalised]
+(i) Compare coefficients, $a_K=1*\chi_D$. Both sides are multiplicative: the ideal count because $(I,J)\mapsto IJ$ is a
+bijection from pairs of norms $(m,n)$, $\gcd(m,n)=1$, to ideals of norm $mn$ (\lean{card_absNorm_mul}). At a prime power,
+Mathlib's $\OK{K}\cong\Z[\omega]$ with $\omega^2=\lfloor D/4\rfloor+(D\bmod 4)\,\omega$ makes Kummer--Dedekind apply at every
+$p$; the factorisation of $X^2-(D\bmod4)X-\lfloor D/4\rfloor$ modulo $p$ gives inert, split or ramified, and in each case
+$a_K(p^k)=\sum_{i\le k}\chi_D(p)^i$ (\lean{card_absNorm_prime_pow}, \lean{kroneckerFun_prime}), exactly as in Step~3 of
+Section~\ref{ssec:example}. (ii) From (i), with $\chi_1=1$ modulo $1$. (iii) Theorem~\ref{thm:reduction}.
+\end{proof}
+
+\textbf{Checked.} Lean \texttt{v4.37.0-rc2}, Mathlib \texttt{master} at \texttt{9f5e3ee}; imports Mathlib only; seven files,
+877 lines (\lean{Kronecker}, \lean{IdealCount}, \lean{PrimePower}, \lean{Splitting}, \lean{LocalCount}, \lean{Reduction},
+\lean{Factorization}); no \texttt{sorry}, \texttt{axiom}, \texttt{admit} or \texttt{native\_decide}; \texttt{\#print axioms}
+of the three theorems above and of \lean{idealCount_eq}, \lean{card_absNorm_mul}, \lean{card_absNorm_prime_pow},
+\lean{kroneckerFun_prime}: \texttt{[propext, Classical.choice, Quot.sound]} (re-run 2026-12-08, \lean{Check.lean}).
+
+\textbf{Caveats.}
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item ``Mathlib alone'' describes the proof's imports. It is \textbf{not} in Mathlib: nothing has been upstreamed, no pull
+  request opened, nothing pushed.
+\item The reduction is \emph{copied}, not imported, because \lean{V9GRH} is pinned to Lean \texttt{v4.34.0} and cannot be
+  imported on Mathlib \texttt{master}: \lean{V9Quad/Reduction.lean} repeats the three statements, the uniqueness lemma,
+  \lean{DirichletFactorization} (\lean{Relations.lean:258-260}) and \lean{erh_of_factorization} (\lean{:264-275}). Statements
+  and proofs are identical to \lean{V9GRH/Statements.lean} and \lean{V9GRH/Relations.lean}; only docstrings are shortened.
+\item The level of $\chi_D$ is $|D|$ for $D\equiv1$ and $4|D|$ for $D\equiv0\pmod4$, a multiple of the conductor $|D|$ in the
+  second case; but $\chi_D$ takes the same value at every $n$ as the primitive character modulo $|D|$, so its $L$-function,
+  and the factorization, are unaffected.
+\item The one quadratic-field fact used beyond the ring-of-integers isomorphism is Mathlib's
+  \lean{QuadraticField.isFundamentalDiscr_discr} (\lean{Int.IsFundamentalDiscr}), and only its first part,
+  $D\bmod4\in\{0,1\}$; being a fundamental discriminant is not needed.
+\item Mathlib already supplies Kummer--Dedekind (\lean{Ideal.primesOverSpanEquivMonicFactorsMod}) and the quadratic
+  ring of integers, so Mathlib pull request
+  \href{https://github.com/leanprover-community/mathlib4/pull/44156}{\#44156} (the splitting of primes in quadratic fields)
+  was not used.
+\item Like every result here that uses $(\mathrm{H}_D)$, part (iii) of Theorem~\ref{thm:quad} is conditional on the external Alp\"oge theorem, which is
+  cited, not proved here.
+\end{enumerate}
 
 %% =====================================================================================================================
 \section{A prior route: Masullo's trace-formula gap}\label{sec:masullo}
@@ -1003,6 +1050,9 @@ Dedekind-zeta continuation is unique; $\Q$'s continuation is $\zeta$; ERH($\Q$) 
   (Section~\ref{sec:card}) & \lean{Card.lean:49,62,65,75} \\
 Masullo gap $\Leftrightarrow$ RH / Dirichlet statement / ERH($K$) / $\mathrm{ERHBeyond}\,K$ (Prop.~\ref{prop:masullo}) &
   \lean{Masullo.lean:72,76,99,111} \\
+\textbf{Quadratic $K$} (Mathlib alone, Lean \texttt{v4.37.0-rc2}; not upstreamed): $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$,
+  \lean{DirichletFactorization}~$K$, $(\mathrm{H}_D)\Rightarrow$ ERH($K$) (Thm.~\ref{thm:quad}) &
+  \lean{V9Quad/Factorization.lean:80,113,120} \\
 \bottomrule
 \end{longtable}}
 
@@ -1013,11 +1063,11 @@ everywhere; the external and open statements appear only as hypotheses (\lean{hy
 4--5 (no Lean file changed); the key theorems above were re-checked separately on 2026-12-07. Dependency DAG
 (\lean{dag/CHAIN.md}): 110 nodes, 272 direct edges, 114 implied by longer paths, 158 after reduction.
 
-\textbf{Not proved here:} RH; Dirichlet GRH (external, cited); ERH for any $K\neq\Q$; $\mathrm{DirichletFactorization}\,K$
-for any $K\neq\Q$ (classical, not in Mathlib); $\mathrm{ERHBeyond}\,K$ for any $K\neq\Q$ (for $\Q$ it holds, Corollary~\ref{cor:Q});
+\textbf{Not proved here:} RH; Dirichlet GRH (external, cited); ERH for any non-quadratic $K\neq\Q$, and ERH for quadratic
+$K$ without $(\mathrm{H}_D)$; $\mathrm{DirichletFactorization}\,K$ for any non-quadratic $K\neq\Q$ (classical for abelian
+$K$, not in Mathlib); $\mathrm{ERHBeyond}\,K$ for any $K\neq\Q$ (for $\Q$ it holds, Corollary~\ref{cor:Q});
 any new zero-free region; any statement about Hecke or general automorphic $L$-functions; any Clay statement. Each of these
-is either a theorem of others (cited, Sections~\ref{sec:status} and~\ref{sec:related}), classical (C1), the pending
-Mathlib-native target (P1), or the open step O1, which Section~\ref{sec:questions} resolves into answers, links and a
+is either a theorem of others (cited, Sections~\ref{sec:status} and~\ref{sec:related}), classical (C1), or the open step O1, which Section~\ref{sec:questions} resolves into answers, links and a
 working hypothesis.
 
 \textbf{Positivity.} The card has no inner-product, reflection or intersection-form positivity in its hypotheses
@@ -1039,7 +1089,10 @@ axiom-check receipt in \lean{evidence/}. The card scaffolding (\lean{Problem}, \
 \lean{ProofPhase/}, bundled with the project and unchanged (Apache~2.0). The formal-conjectures packages are the diffs of
 \href{https://github.com/google-deepmind/formal-conjectures/pull/9593}{PR \#9593} and of the branch offered in
 \href{https://github.com/google-deepmind/formal-conjectures/issues/9628}{issue \#9628}; their recorded checks are described
-in Section~\ref{sec:fc}.
+in Section~\ref{sec:fc}. The quadratic project \texttt{v9-quadratic-erh} (Lean \texttt{v4.37.0-rc2}; \lean{lake-manifest.json}
+pins Mathlib \texttt{9f5e3ee2890d150b4b0cd169c90365256c03287b}): \texttt{lake build} (about 14\,s with the Mathlib cache),
+then \texttt{lake env lean Check.lean} prints the axiom receipt of Section~\ref{ssec:rel-quadproof}; \lean{NOTES.md}
+summarises it. It is a standalone local project, not yet committed to the repository.
 
 %% =====================================================================================================================
 \section{Open questions: each answered, linked, or given a hypothesis}\label{sec:questions}
@@ -1109,7 +1162,8 @@ listed Artin holomorphy as an obstacle to the open step itself.
 \emph{Link.} For every abelian $K$, ERH($K$) is proved in Lean from $(\mathrm{H}_D)$ and Kronecker--Weber
 (\lean{abelianERH_of_GRH}, \lean{extendedRiemannHypothesis_of_algHom}~\cite{AbelianERH}); for every quadratic $K$ the exact
 factorization is in Lean (\lean{dedekindZeta_eq_mul}, \lean{continuedDedekindZeta_eq_mul}~\cite{AlpogeArchive}), from which
-Theorem~\ref{thm:reduction}'s argument gives ERH($K$). Section~\ref{ssec:rel-quad}. (For these $K$ the premise of
+Theorem~\ref{thm:reduction}'s argument gives ERH($K$) (Section~\ref{ssec:rel-quad}); and for every quadratic $K$ it is
+proved here from Mathlib alone, given $(\mathrm{H}_D)$ (Theorem~\ref{thm:quad}). (For these $K$ the premise of
 $\mathrm{ERHBeyond}\,K$ is false, so what is established is ERH($K$) itself.)
 
 \textbf{Q3c. Is $\mathrm{ERHBeyond}\,K$ true for every $K$?}\\
@@ -1125,11 +1179,12 @@ Hecke continuation, rather than through Artin factors, since that route needs no
 
 \subsection*{Q4. The next formalisation target}
 
-\textbf{Q4. What is the smallest Lean result that would be new?}\\
-\emph{Answer.} A Mathlib-native $\mathrm{DirichletFactorization}\,K$ for quadratic $K$
-($\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ on $\Re s>1$); with Theorem~\ref{thm:reduction} it gives ERH for every quadratic field
-from $(\mathrm{H}_D)$. New in Mathlib only (Section~\ref{sec:related}). Its status is recorded, when known, in the placeholder
-of Section~\ref{ssec:rel-pending} (P1, \textbf{[pending]}).
+\textbf{Q4a. Is ERH for quadratic fields provable from Mathlib alone?}\\
+\emph{Answer.} Yes, given $(\mathrm{H}_D)$: Theorem~\ref{thm:quad} (\lean{V9Quad.erh_quadratic}), not upstreamed.
+
+\textbf{Q4b. What next?}\\
+\emph{Answer.} Upstreaming the factorization $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ to Mathlib, which is unconditional and
+needs no $(\mathrm{H}_D)$; and, beyond it, the abelian case (C1), for which a non-Mathlib Lean proof exists (R3).
 
 \subsection*{Q5. A formal-conjectures statement of the open step}
 
