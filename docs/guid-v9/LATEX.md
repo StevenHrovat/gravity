@@ -4,7 +4,7 @@
 |---|---|
 | `guid-v9.sty` | Shared preamble of every v9 paper (D6 house style plus theorem environments, marks, `\lean{}`, notation). |
 | `guid-v9-template.tex` | Skeleton of a v9 standalone paper; copy it to `guid-v9-<topic>.tex`. |
-| `guid-v9-grh.tex`, `guid-v9-grh.bib`, `guid-v9-grh.pdf` | The GRH/ERH paper (LaTeX edition of `guid-v9-grh.md`, Revision 5) and its build. |
+| `guid-v9-grh.tex`, `guid-v9-grh.bib`, `guid-v9-grh.pdf` | The GRH/ERH paper and its build. Revision 6 (2026-12-08) is LaTeX first (teaching rewrite, related-work note, every open question answered, linked or given a working hypothesis); `guid-v9-grh.md` is still Revision 5. |
 | `guid-v9-navier-stokes.tex`, `guid-v9-navier-stokes.bib`, `guid-v9-navier-stokes.pdf` | The Navier-Stokes paper (LaTeX edition of `guid-v9-navier-stokes.md`, Revision 3) and its build. |
 
 Build, from this folder: `latexmk -pdf guid-v9-grh.tex` (likewise `guid-v9-navier-stokes.tex`) (pdflatex and bibtex; `latexmk -c` removes the auxiliary files).

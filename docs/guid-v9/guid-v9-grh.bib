@@ -2,6 +2,8 @@
 % Entries 1:1 with Appendix B of guid-v9-grh.md (each checked against its source, 2026-12-07); the entries whose note says
 % "Added in the LaTeX edition" name software, repositories or papers that the Markdown text names without a list entry
 % (Weil 1952 is copied from the GUID v8 D6 bibliography). Strictly ASCII (tools/scrub-scan.sh); accents as TeX macros, printed as in D6.
+% Revision 6 (2026-12-08, LaTeX first): the entries whose note says "Added in Revision 6" were each fetched and read on 2026-12-08;
+% they carry the related-work note and the answers of the open-questions section. The Markdown has no list entry for them yet.
 
 @misc{Alpoge2026,
   author       = {L. Alp{\"o}ge},
@@ -150,4 +152,84 @@
   url          = {https://link.springer.com/doi/10.1007/978-1-4757-1705-1_60},
   note         = {Zbl 0049.03205; Collected Papers II, Springer 1979, pp.~570--583. Added in the LaTeX edition, copied from the GUID
                   v8 D6 bibliography}
+}
+
+@misc{AlpogeArchive,
+  author       = {L. Alp{\"o}ge},
+  title        = {riemann-hypothesis-original (the {Lean} submission of 2026-11-20, preserved)},
+  howpublished = {GitHub repository \nolinkurl{homeowmorphism/riemann-hypothesis-original}, read at commit
+                  \nolinkurl{dfb571ff830b527224f1af09b00c7cccfc3b7ab3}; files
+                  \nolinkurl{src/GroundTheory/GlobalFields/TateThesis/DedekindZetaContinuation.lean} (lines 40, 47, 52) and
+                  \nolinkurl{src/GroundTheory/GlobalFields/AnalyticClassNumber/Quadratic.lean} (lines 76, 156, 165)},
+  url          = {https://github.com/homeowmorphism/riemann-hypothesis-original},
+  note         = {Added in Revision 6. Source read, not built here; Lean \nolinkurl{v4.33.1}}
+}
+
+@misc{AlpogeStatements,
+  author       = {L. Alp{\"o}ge},
+  title        = {statements\_only.tar.gz (forty-one {Lean} statement files)},
+  url          = {https://alpo.ge/statements_only.tar.gz},
+  note         = {Added in Revision 6. Downloaded 2026-12-08: 69{,}913 bytes, SHA-256 beginning \nolinkurl{8320c39d8c43ba74};
+                  file \nolinkurl{ExtendedRiemannHypothesis.lean} ends in \nolinkurl{theorem statement : Statement := sorry}}
+}
+
+@misc{RubinsteinStatements,
+  author       = {M. Rubinstein},
+  title        = {Alp{\"o}ge's 41 {Lean} files described},
+  howpublished = {Draft~0.5},
+  month        = "7~" # dec,
+  year         = {2026},
+  url          = {https://www.math.uwaterloo.ca/~mrubinst/alpoge_41_statements/},
+  note         = {Added in Revision 6. Hosted on Rubinstein's site; the page names its drafting tools. Agrees with our download on
+                  the archive's size and hash}
+}
+
+@misc{RubinsteinCheck,
+  author       = {M. Rubinstein},
+  title        = {{GRH Lean Check}: an independent check of the {Lean} proof of {RH} and {GRH}},
+  url          = {https://mrubinst.github.io/grh-lean-verification/},
+  note         = {Added in Revision 6. Quoted sentence read there}
+}
+
+@misc{Jaswal2026,
+  author       = {M. Jaswal},
+  title        = {The {Riemann} hypothesis for {Dirichlet} {$L$}-functions [after {Levent} {Alp{\"o}ge}]},
+  howpublished = {Version~2, 55~pp.},
+  month        = "21~" # nov,
+  year         = {2026},
+  url          = {https://manvirjaswal.github.io/papers/rh-dirichlet-after-alpoge/jaswal-rh-dirichlet-after-alpoge.pdf},
+  note         = {Added in Revision 6. Section~8, p.~50 read (the quadratic factorization and the sentence quoted)}
+}
+
+@misc{AbelianERH,
+  author       = {{senamakel}},
+  title        = {abelian-erh: the extended {Riemann} hypothesis for abelian number fields from {GRH} for {Dirichlet}
+                  {$L$}-functions, in {Lean}},
+  howpublished = {GitHub repository, read at commit \nolinkurl{b0ef73a} (2026-11-25); files \nolinkurl{README.md},
+                  \nolinkurl{AbelianERH/Subfield.lean} (lines 262, 272), \nolinkurl{Unconditional/AbelianERHUnconditional.lean}},
+  url          = {https://github.com/senamakel/abelian-erh},
+  note         = {Added in Revision 6. Source read, not built here; Lean \nolinkurl{v4.36.0}; the repository describes itself as
+                  ``in progress''}
+}
+
+@misc{Liu2026,
+  author       = {B. Liu},
+  title        = {On the {Extended} {Riemann} {Hypothesis} for Totally Real and {CM} Fields},
+  howpublished = {Preprint, \nolinkurl{arXiv:2612.00545v2}},
+  month        = "3~" # dec,
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2612.00545v2},
+  note         = {Added in Revision 6. Abstract read; v1 of 2026-11-30, v2 of 2026-12-03. Not refereed, not checked in Lean}
+}
+
+@misc{Marshall2026,
+  author       = {L. Marshall},
+  title        = {Extending {Alp{\"o}ge's} method to {Hecke} {$L$}-functions of real quadratic fields: a conditional
+                  reduction},
+  howpublished = {Preprint, Zenodo record 24662279 (resolves to version 24662280, DOI \nolinkurl{10.5281/zenodo.24662280})},
+  month        = "29~" # nov,
+  year         = {2026},
+  url          = {https://zenodo.org/records/24662279},
+  note         = {Added in Revision 6. Record metadata read through the Zenodo API; the record says ``Not peer reviewed and not
+                  checked in Lean''}
 }

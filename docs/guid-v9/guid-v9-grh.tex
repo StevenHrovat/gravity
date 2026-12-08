@@ -1,15 +1,22 @@
-% GUID v9 / GRH-ERH, LaTeX edition of docs/guid-v9/guid-v9-grh.md (Revision 5, 2026-12-07). Hand-set; the Markdown stays
-% the editors' source of record. Shared preamble: guid-v9.sty. Build: latexmk -pdf guid-v9-grh.tex (pdflatex + bibtex).
+% GUID v9 / GRH-ERH, LaTeX edition of docs/guid-v9/guid-v9-grh.md. Revision 6 (2026-12-08) is LaTeX first: it rewrites the
+% paper to teach (intuition sections, a worked example K = Q(i), a related-work note, every open question answered, linked or
+% given a working hypothesis); the Markdown (Revision 5) has not yet been brought up to Revision 6. Hand-set. Shared preamble: guid-v9.sty. Build: latexmk -pdf guid-v9-grh.tex (pdflatex + bibtex).
 % Strictly ASCII (tools/scrub-scan.sh). Licence: Apache License 2.0.
 \documentclass[10pt,a4paper]{article}
 \usepackage{guid-v9}
 
 \title{GUID v9: The Critical-Strip Statement of GRH for All Dirichlet Characters, and ERH Beyond Dirichlet Factorization}
 \author{Steven Hrovat\thanks{Prepared with AI assistance, and reviewed by the author.}}
-\date{GUID v9 series, standalone paper. Revision 5, 2026-12-07 (Europe/Berlin)\\[0.6ex]
+\date{GUID v9 series, standalone paper. Revision 6, 2026-12-08 (Europe/Berlin)\\[0.6ex]
 \small Source: \url{https://github.com/StevenHrovat/gravity}, \texttt{docs/guid-v9/}}
 \hypersetup{pdftitle={GUID v9: The Critical-Strip Statement of GRH for All Dirichlet Characters, and ERH Beyond Dirichlet Factorization},
   pdfauthor={Steven Hrovat}}
+
+% A working hypothesis is a guess, stated so that a question is not left bare. It is never a premise of any theorem here,
+% unlike Hypothesis (H_D), which is a theorem of others used as a named hypothesis. Numbered WH1, WH2, ...
+\theoremstyle{definition}
+\newtheorem{workhyp}{Working hypothesis}
+\renewcommand{\theworkhyp}{WH\arabic{workhyp}}
 
 \begin{document}
 \maketitle
@@ -28,6 +35,13 @@ implies the critical-strip statement for \emph{all} characters, while the primit
 main statement. This is the \emph{proved floor}. The paper has exactly \emph{one named open step}, framed as a Lean
 \texttt{Prop}: $\mathrm{ERHBeyond}\,K$, ERH for number fields $K$ whose Dedekind zeta function has no Dirichlet
 factorization (Open step~\ref{os:beyond}).
+
+The paper is written to teach, not for a journal. Section~\ref{sec:idea} tells the whole story without Lean, and
+Section~\ref{ssec:example} walks through the field $\Q(i)$, where $\zeta_{\Q(i)}=\zeta\cdot L(\chi_{-4},\cdot)$. A
+related-work note (Section~\ref{sec:related}) records what already exists in Lean outside Mathlib: the continuation of
+$\zeta_K$ for every number field, and ERH for quadratic (indeed abelian) fields. A Mathlib-native version would be the first
+in Mathlib, not the first in Lean, and not new to mathematics. Every open question (Section~\ref{sec:questions}) ends in an
+answer, a link to where the answer is established, or a stated working hypothesis.
 \end{abstract}
 
 \medskip
@@ -49,7 +63,16 @@ Section~\ref{sec:status}). We did not prove them and did not rebuild their proof
 (Hypothesis~\ref{hyp:D}, \lean{DirichletLZerosOnLine}), cited and never re-proved. Nothing here proves ERH for any
 $K\neq\Q$. The open step $\mathrm{ERHBeyond}\,K$ is \textbf{not} reduced by this paper: by Theorem~\ref{thm:erh-all-iff}
 (\lean{erh_all_iff}) it is, taken over all $K$ and given the external statement, equivalent to ERH itself. The paper names
-the open part; it does not shrink it.
+the open part; it does not shrink it. Nor is this paper the first Lean treatment of ERH for any $K\neq\Q$: the
+continuation of $\zeta_K$ for every number field, and ERH for quadratic and abelian fields, already exist in Lean outside
+Mathlib (Section~\ref{sec:related}).
+
+\textbf{How to read this paper.} It is meant to be read in one sitting. If you know what $\zeta$, a Dirichlet character and a
+number field are, Section~\ref{sec:idea} (no Lean, no proofs) and the worked example of Section~\ref{ssec:example} are
+enough to understand every result; Section~\ref{sec:glance} is the summary to come back to. Sections~\ref{sec:relations}
+and~\ref{sec:card} state and prove the results; Sections~\ref{sec:status}, \ref{sec:fc} and~\ref{sec:related} say what is
+cited, what was checked and what others have already done. Section~\ref{sec:questions} answers every question the paper
+raises, or points to where it is answered, or states a hypothesis. Nothing is left as a bare ``not examined here''.
 
 \textbf{Marks.} Every claim carries one or more of the following marks.
 \begin{description}[leftmargin=2.2em,style=nextline,itemsep=0pt]
@@ -57,10 +80,13 @@ the open part; it does not shrink it.
 \item[\mLeanFC] machine-checked in the formal-conjectures contributions (Section~\ref{sec:fc}), standard axioms only unless
   stated.
 \item[\mExternal] a result proved by others, not formalised or re-proved here, used only as a named hypothesis, never as an
-  axiom. Here: the external Lean proof of RH and Dirichlet GRH (Section~\ref{sec:status}).
+  axiom. Here: the external Lean proof of RH and Dirichlet GRH (Section~\ref{sec:status}). Lean results of others that are
+  only cited, and not used at all, carry the same mark (Section~\ref{sec:related}).
 \item[\mClassical] textbook mathematics, not formalised here.
 \item[\mNumerical] computed, not a proof.
-\item[\mOpen] not proved, and not refuted, by anyone.
+\item[\mOpen] not proved, and not refuted, by anyone. A proof that others claim but that is unrefereed and not
+  machine-checked keeps this mark, with the word ``claimed''. Working hypotheses (WH1, WH2, \ldots) are \mOpen{} and are
+  never used as premises.
 \item[\mChecked] verified on our machine.
 \end{description}
 
@@ -131,10 +157,12 @@ F16 & 54 low zeros ($0<t<30$) of $\zeta$ and five Dirichlet $L$-functions found 
 \midrule\endhead
 C1 & $\zeta_K=\prod_{\chi\in X}L(s,\chi)$ for $K$ the field of a group $X$ of Dirichlet characters; by Kronecker--Weber this
   is every abelian $K$. For quadratic $K$: $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ & \mClassical{} (Washington, Thm.~4.3
-  \cite{Washington1997}), not in Mathlib & Sections~\ref{sec:fc}, \ref{sec:card} \\
+  \cite{Washington1997}), not in Mathlib; quadratic case in Lean outside Mathlib (R2) & Sections~\ref{sec:fc},
+  \ref{ssec:example}, \ref{sec:related} \\
 C2 & Hence, for abelian $K$: the factorization (C1) plus the external statement (F1) gives ERH for $K$ via F12. In
   formal-conjectures this is stated, not proved (\lean{isAbelianGalois}, \texttt{research solved}, statement only) &
-  \mClassical{} $+$ \mExternal; no Lean proof here & Section~\ref{sec:fc} \\
+  \mClassical{} $+$ \mExternal; no Lean proof here; proved in Lean by others (R3) & Sections~\ref{sec:fc},
+  \ref{sec:related} \\
 \bottomrule
 \end{longtable}}
 
@@ -145,8 +173,138 @@ C2 & Hence, for abelian $K$: the factorization (C1) plus the external statement 
 \# & Claim & Mark \\
 \midrule\endhead
 \textbf{O1} & $\mathrm{ERHBeyond}\,K$: ERH for every number field $K$ where $\zeta_K$ is not a finite product of Dirichlet
-  $L$-functions (for non-abelian $K$, the product runs over Artin $L$-functions, whose holomorphy is itself open) & \mOpen,
-  framed as the \texttt{Prop} \texttt{V9GRH.Card.ERHBeyond K} \\
+  $L$-functions. Equivalent, given $(\mathrm{H}_D)$ and taken over all $K$, to ERH itself. Artin holomorphy is \emph{not}
+  needed to state or check it (Q2b) & \mOpen, framed as the \texttt{Prop} \texttt{V9GRH.Card.ERHBeyond K}; resolved into
+  answers, links and WH2 in Section~\ref{sec:questions} \\
+\bottomrule
+\end{longtable}}
+
+\textbf{Already in Lean elsewhere} (cited, not imported; source read here, not built).
+{\small
+\begin{longtable}{@{}L{0.04\linewidth}L{0.48\linewidth}L{0.15\linewidth}L{0.23\linewidth}@{}}
+\toprule
+\# & Claim & Mark & Where \\
+\midrule\endhead
+R1 & A Dedekind zeta continuation in the sense of Definition~\ref{def:isdz} exists for \emph{every} number field
+  (\lean{continuedDedekindZeta}, via Tate's thesis), so formal-conjectures' ERH is never vacuous; not in Mathlib &
+  \mExternal{} \cite{AlpogeArchive,AbelianERH} & Section~\ref{ssec:rel-cont} \\
+R2 & For quadratic $K$: $\zeta_K=\zeta\cdot L(\chi_K,\cdot)$ on $\Re s>1$ and off $s=1$ (\lean{dedekindZeta_eq_mul},
+  \lean{continuedDedekindZeta_eq_mul}), which is \lean{DirichletFactorization}~$K$ & \mExternal{} \cite{AlpogeArchive} &
+  Section~\ref{ssec:rel-quad} \\
+R3 & ERH($K$), in formal-conjectures' wording, for every abelian $K$, from $(\mathrm{H}_D)$ and Kronecker--Weber
+  (\lean{abelianERH_of_GRH}, \lean{extendedRiemannHypothesis_of_algHom}) & \mExternal{} \cite{AbelianERH} &
+  Section~\ref{ssec:rel-quad} \\
+P1 & A Mathlib-native \lean{DirichletFactorization}~$K$ for quadratic $K$, hence ERH for quadratic $K$ from $(\mathrm{H}_D)$
+  & \textbf{[pending]}; not claimed & Section~\ref{ssec:rel-pending} \\
+\bottomrule
+\end{longtable}}
+
+\textbf{Working hypotheses} (stated so that no question is left bare; never used as premises).
+{\small
+\begin{longtable}{@{}L{0.06\linewidth}L{0.58\linewidth}L{0.28\linewidth}@{}}
+\toprule
+\# & Hypothesis & Mark \\
+\midrule\endhead
+WH1 & The external method extends beyond Dirichlet $L$-functions, to ERH for number fields (Alp\"oge's stated expectation;
+  partial claims by others) & \mOpen; Hypothesis~\ref{wh:method} \\
+WH2 & $\mathrm{ERHBeyond}\,K$ holds for every number field $K$; equivalently (given $(\mathrm{H}_D)$) ERH holds for every $K$
+  & \mOpen; Hypothesis~\ref{wh:beyond} \\
+\bottomrule
+\end{longtable}}
+
+%% =====================================================================================================================
+\section{The idea in plain terms}\label{sec:idea}
+
+This section proves nothing and uses no Lean. It tells, in classical language, the story that the rest of the paper makes
+precise, so that every later definition arrives with its motivation. All of it is \mClassical{} unless marked otherwise.
+
+\subsection{Zeta, Dirichlet \texorpdfstring{$L$}{L}-functions and the critical line}
+
+For $\Re s>1$, $\zeta(s)=\sum_{n\ge1}n^{-s}=\prod_p(1-p^{-s})^{-1}$; the product over primes (Euler's product) is the reason
+$\zeta$ knows about primes. $\zeta$ continues to a holomorphic function on $\C\setminus\{1\}$. It vanishes at
+$-2,-4,-6,\ldots$ (the \emph{trivial zeros}); every other zero lies in the \emph{critical strip} $0<\Re s<1$, and RH says
+that all of those lie on the \emph{critical line} $\Re s=\half$.
+
+A \emph{Dirichlet character} modulo $N$ is a function $\chi:\Z\to\C$ that is periodic mod $N$, completely multiplicative, and
+zero exactly on the integers that share a factor with $N$. Its $L$-function is
+$L(\chi,s)=\sum_n\chi(n)n^{-s}=\prod_p(1-\chi(p)p^{-s})^{-1}$ for $\Re s>1$, again continued to $\C$ (with a pole at $s=1$
+only for the trivial character). The example to keep in mind is $\chi_{-4}$ modulo $4$:
+\[
+\chi_{-4}(n)=\begin{cases}0,& n \text{ even},\\ 1,& n\equiv1 \pmod 4,\\ -1,& n\equiv3\pmod 4,\end{cases}\qquad
+L(\chi_{-4},s)=1-3^{-s}+5^{-s}-7^{-s}+\cdots.
+\]
+GRH for Dirichlet $L$-functions says that every zero of every $L(\chi,s)$ in the strip lies on $\Re s=\half$. That is the
+theorem of others this paper starts from (Section~\ref{sec:status}).
+
+\emph{One subtlety, explained once.} A character modulo $N$ may be \emph{induced} from a character modulo a divisor of $N$
+(it is then \emph{imprimitive}). Its $L$-function differs from the primitive one by finitely many Euler factors
+$1-\chi^*(p)p^{-s}$, and these factors vanish on the line $\Re s=0$, outside the strip. So ``all zeros on the line'' is false
+for imprimitive characters, while ``all zeros \emph{in the strip} on the line'' is true for them as soon as it is true for
+primitive ones. Theorem~\ref{thm:F7} and Proposition~\ref{prop:F8} make this exact.
+
+\subsection{Number fields, and how a prime splits}
+
+A number field $K$ is a finite extension of $\Q$; its ring of integers $\OK{K}$ plays the role of $\Z$, and its nonzero ideals
+factor uniquely into prime ideals. The \emph{Dedekind zeta function} is
+\[
+\zeta_K(s)=\sum_{I\neq0}\Nm(I)^{-s}=\prod_{\mathfrak p}\bigl(1-\Nm(\mathfrak p)^{-s}\bigr)^{-1}\qquad(\Re s>1),
+\]
+the sum over nonzero ideals $I$ of $\OK{K}$ and the product over prime ideals $\mathfrak p$. Group the product by the rational
+prime $p$ below $\mathfrak p$: the factor at $p$ depends only on \emph{how $p$ splits} in $K$, that is, into how many prime
+ideals and of which norms. ERH($K$) says that every zero of (the continuation of) $\zeta_K$ in the strip lies on
+$\Re s=\half$; for $K=\Q$ it is RH.
+
+The whole paper rests on one observation. \emph{If the way $p$ splits in $K$ depends only on $p$ modulo some fixed $N$}, then
+the factor of $\zeta_K$ at $p$ can be written with the values $\chi(p)$ of characters modulo $N$, and $\zeta_K$ becomes a
+product of Dirichlet $L$-functions. For $K=\Q(i)$ the splitting of $p$ depends on $p$ modulo $4$, and
+$\zeta_{\Q(i)}=\zeta\cdot L(\chi_{-4},\cdot)$ (worked out in Section~\ref{ssec:example}). By class field theory this happens
+exactly for the \emph{abelian} fields (Galois over $\Q$ with abelian group); for them the product is over a group of
+characters, Washington's Theorem~4.3~\cite{Washington1997} (row C1 of Section~\ref{sec:glance}). For a non-abelian field,
+such as the splitting field of $x^3-2$ (Galois group $S_3$), the splitting of $p$ is not decided by any congruence on $p$, and
+no product of Dirichlet $L$-functions equals $\zeta_K$. That is where this paper's open step lives.
+
+\subsection{Why Lean needs a continuation, and why one exists}
+
+Mathlib's $\zeta_K$ (\lean{NumberField.dedekindZeta}) is only the Dirichlet series: outside $\Re s>1$ its value carries no
+meaning. So formal-conjectures states ERH($K$) for every function $Z$ that is holomorphic on $\C\setminus\{1\}$ and agrees
+with the series on $\Re s>1$ (Definitions~\ref{def:isdz} and~\ref{def:erh}). Two things could go wrong with such a statement,
+and both are settled:
+\begin{itemize}[itemsep=1pt]
+\item \emph{Ambiguity:} two different $Z$. Impossible, by the identity theorem (Proposition~\ref{prop:unique}).
+\item \emph{Vacuity:} no $Z$ at all, which would make ERH($K$) trivially true in Lean. For $\Q$, $Z=\zeta$
+  (Lemma~\ref{lem:Q}). For every number field, a $Z$ has been constructed in Lean outside Mathlib, through Tate's thesis
+  (Section~\ref{ssec:rel-cont}).
+\end{itemize}
+
+\subsection{The whole argument in four lines}
+
+Suppose $\zeta_K=L(\chi_1,\cdot)\cdots L(\chi_m,\cdot)$ on $\Re s>1$.
+\begin{enumerate}[label=(\arabic*),itemsep=1pt]
+\item The product $P=\prod_i L(\chi_i,\cdot)$ is holomorphic on $\C\setminus\{1\}$, so it is a continuation of $\zeta_K$.
+\item Every continuation $Z$ equals $P$ on $\C\setminus\{1\}$ (identity theorem).
+\item A zero of $Z$ in the strip is therefore a zero of some factor $L(\chi_i,\cdot)$.
+\item GRH for Dirichlet $L$-functions puts it on $\Re s=\half$.
+\end{enumerate}
+That is Theorem~\ref{thm:reduction}. The rest of the paper checks that every statement used is word for word an accepted
+one (RH in Mathlib, GRH and ERH in formal-conjectures, the external theorem), proves the links between them, and names
+precisely what is left: the fields with no such factorization (Open step~\ref{os:beyond}).
+
+\subsection{A map of the paper}
+
+{\small
+\begin{longtable}{@{}L{0.28\linewidth}L{0.66\linewidth}@{}}
+\toprule
+Section & What it does \\
+\midrule\endhead
+\ref{sec:status}, \ref{sec:fc} & What is cited (the external proof), what was checked on our machine, and the
+  formal-conjectures packages. \\
+\ref{sec:relations} & The statements, the relations RH $\leftrightarrow$ GRH $\leftrightarrow$ ERH($\Q$), the reduction,
+  and the worked example $\Q(i)$. \\
+\ref{sec:card} & The card: the proved split into ``factorizes'' (closed) and ``does not'' (the open step). \\
+\ref{sec:related} & What others have already done in Lean, and what would be new. \\
+\ref{sec:masullo}, \ref{sec:numerics} & A prior route restated; numerical sanity checks. \\
+\ref{sec:proved}, \ref{sec:reproduce} & The ledger of what is and is not proved; how to reproduce. \\
+\ref{sec:questions} & Every open question, each answered, linked or given a working hypothesis. \\
 \bottomrule
 \end{longtable}}
 
@@ -169,7 +327,16 @@ only on the standard axioms, several independent kernels accept the export, and 
 statements. Tao's blog post of 2026-11-20~\cite{Tao2026} describes the proof, on very initial analysis, as appearing ``to use
 the full power of modern developments on the Langlands program and arithmetic geometry''. Luke Sernau published a shorter
 version on 2026-11-25~\cite{Sernau2026}; the community repository's \texttt{main} is based on its readable edition. The
-Alp\"oge note expects the Extended Riemann Hypothesis ``with more time''; that is an expectation of the author, not a result.
+Alp\"oge note expects the Extended Riemann Hypothesis ``with more time''; that is an expectation of the author, not a result
+(it is Working hypothesis~\ref{wh:method}, Section~\ref{sec:questions}).
+
+\textbf{What the external proof covers.} Publicly, the method reaches \emph{Dirichlet} $L$-functions only (with $\zeta$ as the
+case $N=1$). The five theorems of \lean{src/Main.lean} are all about \lean{riemannZeta} and
+\lean{DirichletCharacter.LFunction} (read at commit \texttt{525d116} of \lean{leanprover-community/riemann-hypothesis},
+2026-12-08). Rubinstein's independent check says of the Dirichlet statement: ``It is not GRH for Dedekind zeta functions or
+for automorphic L-functions in general''~\cite{RubinsteinCheck}. Jaswal's guide to the archive says: ``Beyond Q the archive
+states no Riemann hypothesis for a Dedekind zeta function''~\cite[p.~50]{Jaswal2026}. This is the answer to Q1a of
+Section~\ref{sec:questions}.
 
 \textbf{Checked locally, static} \mChecked. The single-file edition \lean{ManyLineRH.lean} (163{,}876 lines, SHA-256
 \nolinkurl{6e63b95dab1862708caf18f077bc675a93e625af6218f2351be4b2cbd3db5add}, re-verified 2026-12-07), from
@@ -326,11 +493,13 @@ statement.
 \end{definition}
 
 \begin{remark}[ERH is stated over continuations]\label{rem:vacuous}
-formal-conjectures' ERH quantifies over continuations $Z$, because Mathlib's $\zeta_K$ is only the series. Mathlib does not
-contain the analytic continuation of $\zeta_K$ for any $K$, so for $K\neq\Q$ no $Z$ is known to Lean, and
-Definition~\ref{def:erh} would be vacuously provable if none existed. Mathematically one exists, so this is not a loophole,
-but it means that a Lean proof of $\mathrm{ERH}(K)$ must in practice construct the continuation first. For $\Q$ we exhibit it
-(Lemma~\ref{lem:Q}).
+formal-conjectures' ERH quantifies over continuations $Z$, because Mathlib's $\zeta_K$ is only the series.
+Definition~\ref{def:erh} would be vacuously provable if no $Z$ existed. Mathematically one exists, so this is not a
+loophole; in Lean the situation is as follows. \emph{Mathlib} (\texttt{v4.34.0}) has, for a general $K$, only the series,
+its residue at $s=1$ (\lean{dedekindZeta_residue}) and the limit \lean{tendsto_sub_one_mul_dedekindZeta_nhdsGT}; it
+contains no continuation of $\zeta_K$ for $K\neq\Q$. For $\Q$ we exhibit one, $\zeta$ itself (Lemma~\ref{lem:Q}).
+\emph{Outside Mathlib}, Alp\"oge's archive constructs one for every number field (\lean{continuedDedekindZeta}; R1,
+Section~\ref{ssec:rel-cont}), so in Lean's world ERH($K$) is not vacuous for any $K$.
 \end{remark}
 
 \subsection{Relations among RH, the external statements and formal-conjectures' GRH}\label{ssec:rh-relations}
@@ -460,7 +629,8 @@ $\Re s=\half$.
 \begin{definition}[Dirichlet factorization; \lean{DirichletFactorization}]\label{def:fact}
 A number field $K$ has a \emph{Dirichlet factorization} if there are $m\in\N$, moduli $N_1,\dots,N_m\ge1$ and Dirichlet
 characters $\chi_i$ mod $N_i$ such that $\zeta_K(s)=\prod_{i=1}^m L(\chi_i,s)$ for every $s$ with $\Re s>1$. A named
-predicate, not an axiom. Classical for abelian $K$ (C1); not in Mathlib for any $K\neq\Q$.
+predicate, not an axiom. Classical for abelian $K$ (C1); not in Mathlib for any $K\neq\Q$; in Lean outside Mathlib for
+every quadratic $K$ (R2, Section~\ref{ssec:rel-quad}).
 \end{definition}
 
 \begin{theorem}[F12, the reduction; \lean{erh_of_factorization}]\label{thm:reduction}
@@ -480,6 +650,71 @@ $\Q$ has a Dirichlet factorization, with one factor, the character modulo $1$. \
 \begin{proof}
 $L(1,s)=\zeta(s)$ for $1$ mod $1$, and $\zeta_\Q=\zeta$ on $\Re s>1$ by Lemma~\ref{lem:Q}(ii).
 \end{proof}
+
+\subsection{A worked example: \texorpdfstring{$K=\Q(i)$}{K = Q(i)}}\label{ssec:example}
+
+This subsection walks the reduction through the first field beyond $\Q$, step by step. Steps 1--4 are \mClassical{}; the
+coefficient identity of Step~3 is also \mNumerical{} up to $3000$ (F16); Steps 5--7 are Theorem~\ref{thm:reduction}
+specialised, which is \mLean{} \emph{given} the factorization of Step~3, and the factorization itself is not in Mathlib (it is
+in Lean outside Mathlib, R2).
+
+\textbf{Step 1: the field.} $K=\Q(i)$, $\OK{K}=\Z[i]$, and the norm of $a+bi$ is $a^2+b^2$. $\Z[i]$ is a principal ideal
+domain, so an ideal of norm $n$ is $(a+bi)$ with $a^2+b^2=n$, counted up to the four units $\pm1,\pm i$.
+
+\textbf{Step 2: count the ideals.} Let $a_K(n)$ be the number of ideals of norm $n$, so $\zeta_K(s)=\sum_n a_K(n)n^{-s}$.
+For small $n$:
+{\small
+\begin{longtable}{@{}lccccccccccc@{}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 25 \\
+\midrule
+$a_K(n)$ & 1 & 1 & 0 & 1 & 2 & 0 & 0 & 1 & 1 & 2 & 3 \\
+$\sum_{d\mid n}\chi_{-4}(d)$ & 1 & 1 & 0 & 1 & 2 & 0 & 0 & 1 & 1 & 2 & 3 \\
+\bottomrule
+\end{longtable}}
+For instance, norm $5$: $(2+i)$ and $(2-i)$; norm $9$: only $(3)$, since $3$ is not a sum of two squares; norm $25$:
+$(2+i)^2$, $(2-i)^2$ and $(5)$. Counting elements instead of ideals multiplies by the four units: $5=a^2+b^2$ has the
+$8=4\cdot2$ solutions $(\pm1,\pm2)$, $(\pm2,\pm1)$ (Jacobi's two-square formula, $r_2(n)=4\sum_{d\mid n}\chi_{-4}(d)$).
+
+\textbf{Step 3: why the two rows agree.} Split the Euler product by the rational prime $p$:
+\[
+\begin{array}{lll}
+p=2: & (2)=(1+i)^2 \text{ (ramified)}, & \text{factor } (1-2^{-s})^{-1}=(1-2^{-s})^{-1}(1-\chi_{-4}(2)2^{-s})^{-1},\\[2pt]
+p\equiv1\ (4): & (p)=\mathfrak p\,\bar{\mathfrak p} \text{ (split)}, & \text{factor } (1-p^{-s})^{-2}=(1-p^{-s})^{-1}(1-\chi_{-4}(p)p^{-s})^{-1},\\[2pt]
+p\equiv3\ (4): & (p) \text{ prime, norm } p^2 \text{ (inert)}, & \text{factor } (1-p^{-2s})^{-1}=(1-p^{-s})^{-1}(1-\chi_{-4}(p)p^{-s})^{-1}.
+\end{array}
+\]
+In every case the factor of $\zeta_K$ is the factor of $\zeta$ times the factor of $L(\chi_{-4},\cdot)$, because
+$\chi_{-4}(2)=0$, $\chi_{-4}(p)=1$ for $p\equiv1$ and $\chi_{-4}(p)=-1$ for $p\equiv3$. Multiplying over $p$:
+\[
+\zeta_{\Q(i)}(s)=\zeta(s)\,L(\chi_{-4},s)\qquad(\Re s>1),
+\]
+equivalently $a_K=1*\chi_{-4}$ (Dirichlet convolution), which is the second row of the table. This is
+$\mathrm{DirichletFactorization}\,\Q(i)$ (Definition~\ref{def:fact}) with $m=2$: $\chi_1$ the character $1$ modulo $1$
+(whose $L$-function is $\zeta$) and $\chi_2=\chi_{-4}$ modulo $4$.
+
+\textbf{Step 4: the continuation, and a consistency check.} $P(s)=\zeta(s)L(\chi_{-4},s)$ is holomorphic on
+$\C\setminus\{1\}$: $L(\chi_{-4},\cdot)$ is entire because $\chi_{-4}$ is not trivial, and $\zeta$ has its only pole at $1$.
+At $s=1$, $P$ has a simple pole with residue $L(\chi_{-4},1)=1-\tfrac13+\tfrac15-\cdots=\tfrac{\pi}{4}$ (Leibniz). The class
+number formula predicts the same number: for $\Q(i)$ (no real places, one complex place, class number $1$, regulator $1$,
+four roots of unity, discriminant $-4$) the residue is $2\pi\cdot1\cdot1/(4\cdot\sqrt4)=\pi/4$. Mathlib has this residue for
+every $K$ (\lean{dedekindZeta_residue}); what it lacks is $P$ as a continuation of $\zeta_K$.
+
+\textbf{Step 5: uniqueness.} Any continuation $Z$ of $\zeta_{\Q(i)}$ equals $P$ on $\C\setminus\{1\}$
+(Proposition~\ref{prop:unique}).
+
+\textbf{Step 6: the zeros.} If $0<\Re s<1$ and $Z(s)=0$, then $\zeta(s)=0$ or $L(\chi_{-4},s)=0$, and $(\mathrm{H}_D)$ at
+modulus $1$ or $4$ gives $\Re s=\half$. So ERH holds for $\Q(i)$, given the external theorem. The zeros of
+$\zeta_{\Q(i)}$ in the strip are those of $\zeta$ together with those of $L(\chi_{-4},\cdot)$; the scan of
+Section~\ref{sec:numerics} found, among them, $\half+6.0209\ldots i$ (from $L(\chi_{-4},\cdot)$) and $\half+14.1347\ldots i$
+(from $\zeta$), on the line, to working precision.
+
+\textbf{Step 7: what Lean has for $\Q(i)$.} In \lean{V9GRH}, Theorem~\ref{thm:reduction} performs Steps 4--6 for every $K$;
+the missing input for $\Q(i)$ is Step~3 \emph{in Mathlib}. Outside Mathlib, Step~3 is Alp\"oge's
+\lean{dedekindZeta_eq_mul} (every quadratic field, R2), and the conclusion ERH($\Q(i)$) is a theorem of
+\lean{senamakel/abelian-erh}: $\Q(i)$ is the cyclotomic field $\Q(\zeta_4)$, so its
+\lean{cyclotomic_extendedRiemannHypothesis_of_GRH} applies with $N=4$ (R3). The general lesson: for a factorizing $K$ the
+hard analytic input is entirely the Dirichlet theorem; the field contributes only bookkeeping of how primes split.
 
 %% =====================================================================================================================
 \section{The card: proved floor, one open step}\label{sec:card}
@@ -508,7 +743,8 @@ In words: $\mathrm{ERHBeyond}\,K$ is the proposition ``if $K$ has no Dirichlet f
 $\mathrm{ERHBeyond}\,K$ for every number field $K$ such that $\zeta_K$ is not a finite product of Dirichlet $L$-functions.
 \status{\mOpen}
 This is the single open step of the paper. It is not proved here, and by Theorem~\ref{thm:erh-all-iff} it is not reduced
-here.
+here. Section~\ref{sec:questions} (Q3) gives its resolution in the paper's sense: an answer (it is the frontier), links to the
+cases already established in Lean (quadratic and abelian $K$), and Working hypothesis~\ref{wh:beyond}.
 \end{openstep}
 
 \begin{theorem}[F13, the card's proved structure; \lean{Card.problem}]\label{thm:card}
@@ -545,13 +781,16 @@ each input $(K,h)$.
 \begin{enumerate}[label=(\roman*),itemsep=1pt]
 \item \emph{$K$ with a Dirichlet factorization:} no open step; the external theorem suffices (Theorem~\ref{thm:reduction}).
   Closed in Lean for $\Q$ (Corollary~\ref{cor:Q}).
-\item \emph{Abelian $K\neq\Q$:} the factorization is classical (C1), so the gap in Lean is a \textbf{formalisation} target,
-  not a conjecture. A concrete first target: quadratic $K$, $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ on $\Re s>1$, a
-  Mathlib-sized lemma; with it, Theorem~\ref{thm:reduction} would give ERH for every quadratic field from the external
-  theorem.
-\item \emph{The rest (non-abelian $K$):} the single open step $\mathrm{ERHBeyond}\,K$, \mOpen. $\zeta_K$ is then a product of
-  Artin $L$-functions, whose holomorphy (Artin's conjecture) is itself open in general. Whether the external method extends
-  there is not examined here.
+\item \emph{Abelian $K\neq\Q$:} the factorization is classical (C1), so the gap is a \textbf{formalisation} target, not a
+  conjecture, and it is a gap in \emph{Mathlib} only: the quadratic factorization and ERH for abelian $K$ are already in
+  Lean outside Mathlib (R2, R3; Section~\ref{sec:related}). The Mathlib-native first target is quadratic $K$,
+  $\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ on $\Re s>1$; with it, Theorem~\ref{thm:reduction} gives ERH for every quadratic
+  field from the external theorem (P1, Section~\ref{ssec:rel-pending}).
+\item \emph{The rest (non-abelian $K$):} the single open step $\mathrm{ERHBeyond}\,K$, \mOpen. Here $\zeta_K$ factors into
+  Artin $L$-functions, some of dimension $>1$, and Artin's holomorphy conjecture is open for those individual factors. That
+  does \emph{not} obstruct ERH($K$): ERH($K$) is about $\zeta_K$ alone, whose continuation is Hecke's (via Tate's thesis,
+  in Lean outside Mathlib, R1), not Artin's (Q2b). Whether the external method reaches these fields is Q1b, resolved by
+  Working hypothesis~\ref{wh:method}.
 \end{enumerate}
 \end{remark}
 
@@ -563,12 +802,112 @@ each input $(K,h)$.
   reduce it.
 \item For abelian $K\neq\Q$, $\mathrm{DirichletFactorization}\,K$ is mathematically true, so $\mathrm{ERHBeyond}\,K$ is
   mathematically a true implication with a false premise; the Lean gap there is a missing formalisation (class field
-  theory), not a conjecture. The genuinely open content is therefore non-abelian $K$.
-\item For $K\neq\Q$, Mathlib has no continuation of $\zeta_K$, so a Lean proof of $\mathrm{ERH}(K)$ must first construct
-  one (Remark~\ref{rem:vacuous}).
+  theory), not a conjecture, and outside Mathlib it is already closed (R3). The genuinely open content is therefore
+  non-abelian $K$.
+\item For $K\neq\Q$, Mathlib has no continuation of $\zeta_K$, so a Mathlib-only proof of $\mathrm{ERH}(K)$ must first
+  construct one; outside Mathlib one exists for every $K$ (Remark~\ref{rem:vacuous}, R1).
 \item The floor is small next to the open part: the proved split is real, but it is a split.
+\item The factorizing half of the split is not new in Lean: others have it for quadratic and abelian $K$
+  (Section~\ref{sec:related}). What this paper adds there is the match with the accepted statements and the explicit
+  split, not the first Lean proof.
 \end{enumerate}
 \end{remark}
+
+%% =====================================================================================================================
+\section{Related work: what already exists in Lean, and what would be new}\label{sec:related}
+
+Earlier revisions of this paper said that the Dirichlet factorization, and ERH for any $K\neq\Q$, are ``not in Mathlib''.
+That is true, but it left out that both already exist \emph{in Lean, outside Mathlib}, and so it overstated what a Lean proof
+here would add. This section corrects that. The sources below were read on 2026-12-08 at the commits named; they were not
+built here, and they are not imported (different toolchains). \mExternal{} for their content; \mChecked{} only in the sense
+that the declarations quoted were read in the source.
+
+\subsection{The continuation of \texorpdfstring{$\zeta_K$}{zeta\_K}, for every number field}\label{ssec:rel-cont}
+
+Alp\"oge's archive~\cite{AlpogeArchive} is the 2026-11-20 submission, preserved as the repository
+\lean{homeowmorphism/riemann-hypothesis-original}. Its file \lean{TateThesis/DedekindZetaContinuation.lean} (under
+\lean{src/GroundTheory/GlobalFields/}) proves, for an arbitrary \texttt{[NumberField K]} (lines 40, 47 and 52):
+\begin{leancode}
+def continuedDedekindZeta : \(\C\to\C\)
+theorem continuedDedekindZeta_eq \{s : \(\C\)\} (hs : 1 < s.re) :
+    continuedDedekindZeta K s = dedekindZeta K s
+theorem differentiableOn_continuedDedekindZeta :
+    DifferentiableOn \(\C\) (continuedDedekindZeta K) \(\{1\}\sp{c}\)
+\end{leancode}
+The two theorems are, conjunct for conjunct, formal-conjectures' predicate \lean{IsDedekindZeta} for $K$ and
+$Z=$~\lean{continuedDedekindZeta}~$K$ (Definition~\ref{def:isdz}), with \lean{dedekindZeta} Mathlib's series. The
+repository \lean{senamakel/abelian-erh}~\cite{AbelianERH} packages exactly this as the theorem
+\lean{isDedekindZeta_continuedDedekindZeta}. The construction goes through Tate's thesis (the
+completed and normalised Dedekind zeta functions of the same directory), that is, Hecke's continuation, not Artin's. It is
+\textbf{not} in Mathlib: Mathlib \texttt{v4.34.0}, \lean{NumberTheory/NumberField/DedekindZeta.lean}, has the series
+\lean{dedekindZeta}, the residue \lean{dedekindZeta_residue} and \lean{tendsto_sub_one_mul_dedekindZeta_nhdsGT}, and no
+continuation.
+
+\subsection{ERH for quadratic fields: already in Lean, twice}\label{ssec:rel-quad}
+
+\textbf{(a) Alp\"oge's archive: the factorization.} \lean{AnalyticClassNumber/Quadratic.lean}, namespace
+\lean{GroundTheory.Global.Quadratic}, for \texttt{K} with \texttt{[Algebra.IsQuadraticExtension \(\Q\) K]} (line 76), at lines 156 and 165:
+\begin{leancode}
+theorem dedekindZeta_eq_mul \{s : \(\C\)\} (hs : 1 < s.re) :
+    dedekindZeta K s =
+      riemannZeta s * DirichletCharacter.LFunction (kronecker K) s
+theorem continuedDedekindZeta_eq_mul \{s : \(\C\)\} (hs : s \(\neq\) 1) :
+    continuedDedekindZeta K s =
+      riemannZeta s * DirichletCharacter.LFunction (kronecker K) s
+\end{leancode}
+Writing $\zeta$ as $L(1\bmod 1,\cdot)$ (Mathlib's \lean{LFunction_modOne_eq}), the first is exactly
+$\mathrm{DirichletFactorization}\,K$ (Definition~\ref{def:fact}) with two factors. With the archive's own Dirichlet theorem,
+ERH($K$) for every quadratic $K$ is then the four-line argument of Theorem~\ref{thm:reduction}. Jaswal's guide draws exactly
+that conclusion and adds that the archive itself states no Riemann hypothesis for a Dedekind zeta function beyond $\Q$, and
+the factorization after continuation only for quadratic fields~\cite[p.~50]{Jaswal2026}.
+
+\textbf{(b) \lean{senamakel/abelian-erh}: the theorem, for every abelian field.} This repository~\cite{AbelianERH} copies
+formal-conjectures' \lean{ERH.ExtendedRiemannHypothesis} word for word (the same statement as Definition~\ref{def:erh}) and
+proves (\lean{AbelianERH/Subfield.lean}, lines 262 and 272):
+\begin{leancode}
+theorem extendedRiemannHypothesis_of_algHom
+    (hGRH : DirichletLZerosOnLine) (K : Type*) [Field K] [NumberField K]
+    \{N : \(\N\)\} [NeZero N] (\(\varphi\) : K \(\to\sb{a}\)[\(\Q\)] CyclotomicField N \(\Q\)) :
+    ERH.ExtendedRiemannHypothesis K
+theorem abelianERH_of_GRH (hGRH : DirichletLZerosOnLine)
+    (hKW : KroneckerWeberStatement) : AbelianERHStatement
+\end{leancode}
+so ERH($K$) for every subfield of a cyclotomic field from $(\mathrm{H}_D)$, and for every abelian $K$ with Kronecker--Weber
+as a second hypothesis; its \lean{Unconditional/} part discharges both from the archive. Every quadratic field is abelian, so
+this covers ERH for quadratic $K$. Its README reports standard axioms only and no \texttt{sorry}; it describes its own
+factorization as $E$-twisted (a correction factor $E$, zero-free on $\Re s>0$, built from the primes dividing the modulus), not the exact one of (a), and the
+repository calls itself ``in progress''. The same README names a third repository, \lean{TauCetiProject/TauCeti}, as
+proving the exact factorization for cyclotomic and quadratic fields; we have not read that repository.
+
+\subsection{What would be new, and what would not}
+
+{\small
+\begin{longtable}{@{}L{0.42\linewidth}L{0.12\linewidth}L{0.40\linewidth}@{}}
+\toprule
+Claim & New? & Why \\
+\midrule\endhead
+ERH for quadratic or abelian $K$, as mathematics & no & Classical from Dirichlet GRH: C1, Washington Thm.~4.3
+  \cite{Washington1997}. \\
+The same in Lean & no & (a) and (b) above. \\
+The continuation of $\zeta_K$ in Lean & no & R1, every $K$. \\
+The same in \emph{Mathlib} & yes, if done & Mathlib has neither the continuation nor the factorization for any
+  $K\neq\Q$. \\
+This paper's contribution & --- & The match of every statement with the accepted ones (F3--F11), the explicit split
+  (Section~\ref{sec:card}), and the teaching. \\
+\bottomrule
+\end{longtable}}
+In one line: a Mathlib-native quadratic ERH would be \textbf{first in Mathlib, not first in Lean, and not new to
+mathematics}.
+
+\subsection{The Mathlib-native quadratic result (placeholder)}\label{ssec:rel-pending}
+
+%% MOI-RECONCILE: Mathlib-native quadratic ERH status pending MOI-51
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\small
+\textbf{[pending]} \emph{Placeholder, to be reconciled before the final merge.} A parallel formalisation effort is under
+way. Its target: for every number field $K$ with $[K:\Q]=2$, $\mathrm{DirichletFactorization}\,K$ (Definition~\ref{def:fact})
+proved against Mathlib alone, on this project's toolchain; with it, Theorem~\ref{thm:reduction} gives ERH($K$) for every
+quadratic $K$ from $(\mathrm{H}_D)$. Its status, Lean names, axiom check and figures will be filled in here once it lands.
+\textbf{Until then nothing in this paper claims that it is proved.}}}
 
 %% =====================================================================================================================
 \section{A prior route: Masullo's trace-formula gap}\label{sec:masullo}
@@ -676,14 +1015,18 @@ everywhere; the external and open statements appear only as hypotheses (\lean{hy
 
 \textbf{Not proved here:} RH; Dirichlet GRH (external, cited); ERH for any $K\neq\Q$; $\mathrm{DirichletFactorization}\,K$
 for any $K\neq\Q$ (classical, not in Mathlib); $\mathrm{ERHBeyond}\,K$ for any $K\neq\Q$ (for $\Q$ it holds, Corollary~\ref{cor:Q});
-any new zero-free region; any statement about Hecke or general automorphic $L$-functions; any Clay statement.
+any new zero-free region; any statement about Hecke or general automorphic $L$-functions; any Clay statement. Each of these
+is either a theorem of others (cited, Sections~\ref{sec:status} and~\ref{sec:related}), classical (C1), the pending
+Mathlib-native target (P1), or the open step O1, which Section~\ref{sec:questions} resolves into answers, links and a
+working hypothesis.
 
 \textbf{Positivity.} The card has no inner-product, reflection or intersection-form positivity in its hypotheses
 (\lean{Card.lean:34-59}; \lean{hypsOn} in \lean{depmap.log}). Weil's explicit-formula positivity~\cite{Weil1952} is a
 \emph{consequence of} RH (in the full criterion, equivalent to it), so using it to prove RH or ERH would be circular; it is
 not used here. We take no position on how the external proof works. One public roadmap~\cite{RHRoadmap2026} describes it as
 a Landau-type~\cite{Landau1906} positivity step reducing the theorem to a one-sided bound; we have not verified that
-description against the source.
+description against the source. For a reading of the mechanism with files and lines, see Jaswal's guide~\cite{Jaswal2026}
+(Sections~2--4, read at the level of its table of contents and of p.~50; Q6 of Section~\ref{sec:questions}).
 
 %% =====================================================================================================================
 \section{Reproduce}\label{sec:reproduce}
@@ -699,20 +1042,115 @@ axiom-check receipt in \lean{evidence/}. The card scaffolding (\lean{Problem}, \
 in Section~\ref{sec:fc}.
 
 %% =====================================================================================================================
-\section{Open questions and next formalisation targets}\label{sec:questions}
+\section{Open questions: each answered, linked, or given a hypothesis}\label{sec:questions}
 
+\textbf{The rule.} Every question this paper raises ends in exactly one of three resolutions:
+\textbf{Answer} (settled here, or by the cited sources, with the reason given), \textbf{Link} (settled elsewhere; we point to
+where), or \textbf{Hypothesis} (a numbered working hypothesis, marked \mOpen, with the evidence for it, and never used as a
+premise). A question that would need more than one resolution is split into sub-questions, so that each part gets exactly
+one.
+
+\subsection*{Q1. The reach of the external method}
+
+\textbf{Q1a. Which $L$-functions does the external (Alp\"oge) method reach, as published?}\\
+\emph{Answer.} Dirichlet $L$-functions only, $\zeta$ being the case $N=1$. The five theorems of \lean{src/Main.lean}
+in \lean{leanprover-community/riemann-hypothesis}~\cite{LCRH2026} are all statements about \lean{riemannZeta} and
+\lean{DirichletCharacter.LFunction}. Rubinstein: ``It is not GRH for Dedekind zeta functions or for automorphic L-functions
+in general''~\cite{RubinsteinCheck}. Jaswal: ``Beyond Q the archive states no Riemann hypothesis for a Dedekind zeta
+function''~\cite[p.~50]{Jaswal2026}. (The archive's quadratic factorization, R2, gives ERH for quadratic $K$ by a short
+deduction that the archive does not itself state; Q3b.)
+
+\textbf{Q1b. Does the method reach ERH for fields with no Dirichlet factorization?}\\
+\emph{Hypothesis.}
+\begin{workhyp}[the method extends]\label{wh:method}
+The external method extends beyond Dirichlet $L$-functions to ERH for number fields, at least for some fields with no
+Dirichlet factorization. \status{\mOpen; not a premise of anything here}
+\end{workhyp}
+\emph{Evidence, all of it claims, none of it a result here and none of it machine-checked:}
 \begin{itemize}[itemsep=1pt]
-\item \textbf{Q1.} Does the external method reach $\mathrm{ERHBeyond}\,K$ for non-abelian $K$? Which $L$-functions does that
-  proof cover? Not examined here.
-\item \textbf{Q2.} Artin holomorphy: for non-abelian $K$, $\zeta_K$ is a product of Artin $L$-functions, whose holomorphy is
-  itself open. Is $\mathrm{ERHBeyond}\,K$ stateable and checkable without it? Does the continuation $Z$ of
-  Definition~\ref{def:isdz} exist in Lean's world for $K\neq\Q$ at all? (Mathematically yes.)
-\item \textbf{Next formalisation target.} A formal-conjectures statement of $\mathrm{ERHBeyond}$ as it stands would add a
-  named split, not a smaller conjecture, because Theorem~\ref{thm:erh-all-iff} makes it equivalent to ERH given the
-  external statement. The first Mathlib-sized target is $\mathrm{DirichletFactorization}$ for quadratic $K$
-  ($\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ on $\Re s>1$); with it, Theorem~\ref{thm:reduction} would give ERH for every
-  quadratic field from the external theorem.
+\item Alp\"oge's announcement: ``I expect, with more time, the Extended Riemann Hypothesis too''~\cite{Alpoge2026}.
+\item His archive of statements without proofs~\cite{AlpogeStatements} (described file by file
+  in~\cite{RubinsteinStatements}) contains the file \lean{ExtendedRiemannHypothesis.lean}, which states, for every number field $F$, that
+  some differentiable $Z$ equals $(s-1)\zeta_F(s)$ on $\Re s>1$ and has all its zeros with $\Re s>0$ on $\Re s=\half$.
+  The file ends in the line \texttt{theorem statement : Statement := sorry}: a statement, not a proof.
+\item Baiying Liu, arXiv:2612.00545v2~\cite{Liu2026}, \emph{claims} ERH for the Dedekind zeta function of every totally
+  real or CM field; the abstract says the comparison of covolume bounds ``gives a one-sided bound for a centered prime
+  remainder''. A preprint, not refereed here, not checked in Lean. Such fields include non-abelian ones, so the claim, if
+  correct, would reach beyond Dirichlet factorization.
+\item Lee Marshall, Zenodo record 24662279~\cite{Marshall2026}: a \emph{conditional}, paper-only reduction extending the
+  method to Hecke $L$-functions of real quadratic fields (``Not peer reviewed and not checked in Lean'').
 \end{itemize}
+\emph{What would confirm WH1:} a closed Lean term of formal-conjectures' \lean{ERH.ExtendedRiemannHypothesis}~$K$, on the
+standard axioms, for one $K$ with no Dirichlet factorization.
+
+\subsection*{Q2. Continuations and Artin holomorphy}
+
+\textbf{Q2a. Does the continuation $Z$ of Definition~\ref{def:isdz} exist in Lean for $K\neq\Q$?}\\
+\emph{Link.} Yes, for every number field, outside Mathlib: Alp\"oge's \lean{continuedDedekindZeta} with
+\lean{continuedDedekindZeta_eq} and \lean{differentiableOn_continuedDedekindZeta}~\cite{AlpogeArchive}, packaged as
+\lean{isDedekindZeta_continuedDedekindZeta} in~\cite{AbelianERH} (Section~\ref{ssec:rel-cont}). Not in Mathlib, which has
+the series and its residue only (Remark~\ref{rem:vacuous}).
+
+\textbf{Q2b. Is Artin's holomorphy conjecture needed to state or to check $\mathrm{ERHBeyond}\,K$?}\\
+\emph{Answer.} No. $\mathrm{ERH}(K)$, and hence $\mathrm{ERHBeyond}\,K$, is a statement about $\zeta_K$ alone; both are
+already stated as Lean \texttt{Prop}s in \lean{V9GRH} against Mathlib only (Definitions~\ref{def:erh} and~\ref{def:beyond}),
+and the continuation that keeps them non-vacuous is built through Hecke and Tate's thesis, not through Artin $L$-functions
+(Q2a). Artin's conjecture is open only for the \emph{individual} Artin factors $L(\rho,s)$ of $\zeta_K$ when $K$ is
+non-abelian; it would matter only for a proof that goes factor by factor. This narrows the framing of earlier revisions, which
+listed Artin holomorphy as an obstacle to the open step itself.
+
+\subsection*{Q3. The open step \texorpdfstring{$\mathrm{ERHBeyond}\,K$}{ERHBeyond K}}
+
+\textbf{Q3a. Does this paper reduce $\mathrm{ERHBeyond}$?}\\
+\emph{Answer.} No. Given $(\mathrm{H}_D)$, $\mathrm{ERHBeyond}\,K$ for all $K$ is equivalent to ERH for all number fields
+(Theorem~\ref{thm:erh-all-iff}, \lean{erh_all_iff}). It is the frontier, named, not shrunk.
+
+\textbf{Q3b. Where are cases of it already established?}\\
+\emph{Link.} For every abelian $K$, ERH($K$) is proved in Lean from $(\mathrm{H}_D)$ and Kronecker--Weber
+(\lean{abelianERH_of_GRH}, \lean{extendedRiemannHypothesis_of_algHom}~\cite{AbelianERH}); for every quadratic $K$ the exact
+factorization is in Lean (\lean{dedekindZeta_eq_mul}, \lean{continuedDedekindZeta_eq_mul}~\cite{AlpogeArchive}), from which
+Theorem~\ref{thm:reduction}'s argument gives ERH($K$). Section~\ref{ssec:rel-quad}. (For these $K$ the premise of
+$\mathrm{ERHBeyond}\,K$ is false, so what is established is ERH($K$) itself.)
+
+\textbf{Q3c. Is $\mathrm{ERHBeyond}\,K$ true for every $K$?}\\
+\emph{Hypothesis.}
+\begin{workhyp}[the open step holds]\label{wh:beyond}
+$\mathrm{ERHBeyond}\,K$ holds for every number field $K$; equivalently, given $(\mathrm{H}_D)$, ERH holds for every number
+field. \status{\mOpen; not a premise of anything here}
+\end{workhyp}
+\emph{Evidence:} it is the classical expectation that ERH is true; it holds, in Lean, for every abelian $K$ (Q3b); and it is
+the shape of Alp\"oge's stated (unproved) \lean{ExtendedRiemannHypothesis} file and the content of Liu's claim for totally
+real and CM fields (Q1b). We add the guess that a proof for non-abelian $K$ will treat $\zeta_K$ as a whole, through its
+Hecke continuation, rather than through Artin factors, since that route needs no case of Artin's conjecture (Q2b).
+
+\subsection*{Q4. The next formalisation target}
+
+\textbf{Q4. What is the smallest Lean result that would be new?}\\
+\emph{Answer.} A Mathlib-native $\mathrm{DirichletFactorization}\,K$ for quadratic $K$
+($\zeta_K=\zeta\cdot L(\chi_D,\cdot)$ on $\Re s>1$); with Theorem~\ref{thm:reduction} it gives ERH for every quadratic field
+from $(\mathrm{H}_D)$. New in Mathlib only (Section~\ref{sec:related}). Its status is recorded, when known, in the placeholder
+of Section~\ref{ssec:rel-pending} (P1, \textbf{[pending]}).
+
+\subsection*{Q5. A formal-conjectures statement of the open step}
+
+\textbf{Q5. Should $\mathrm{ERHBeyond}$ be offered to formal-conjectures as a statement?}\\
+\emph{Answer.} Not as it stands: by Theorem~\ref{thm:erh-all-iff} it would add a named split, not a smaller conjecture. The
+upstream gap that is real is the abelian variant \lean{isAbelianGalois}, today \texttt{research solved} and statement only
+(Section~\ref{sec:fc}); a proof of it exists in Lean outside formal-conjectures (R3).
+
+\subsection*{Q6. How the external proof works}
+
+\textbf{Q6. What is the mechanism of the external proof?}\\
+\emph{Link.} This paper takes no position and uses only the statement. Readings of the mechanism: Jaswal's
+guide~\cite{Jaswal2026} (from the five theorems back to their inputs, with files and lines), the public
+roadmap~\cite{RHRoadmap2026}, and Tao's first analysis~\cite{Tao2026}; Alp\"oge's own description is in~\cite{Alpoge2026}.
+None of these descriptions was checked here against the Lean source.
+
+\subsection*{Q7. Masullo's route}
+
+\textbf{Q7. Does Masullo's trace-formula gap give anything beyond the Dirichlet case?}\\
+\emph{Answer.} Not in this paper's sense: for a field with no Dirichlet factorization, the gap at every width is exactly
+$\mathrm{ERHBeyond}\,K$ (Proposition~\ref{prop:masullo}(iv)), the same open step.
 
 %% =====================================================================================================================
 \appendix
@@ -739,8 +1177,9 @@ adapted here, not imported). Two observations about D6, kept for the record; no 
 \phantomsection\addcontentsline{toc}{section}{Appendix B. References}
 \begingroup\sloppy
 \small
-\noindent Entries without a note to the contrary were each checked against their source on 2026-12-07; entries noted
-``Added in the LaTeX edition'' name sources that the text names without a list entry in the Markdown edition.
+\noindent Entries without a note to the contrary were each checked against their source on 2026-12-07, and their links
+were re-checked on 2026-12-08; entries noted ``Added in the LaTeX edition'' name sources that the text names without a list
+entry in the Markdown edition; entries noted ``Added in Revision 6'' were fetched and read on 2026-12-08.
 \bibliographystyle{plainurl}
 \bibliography{guid-v9-grh}
 \endgroup
