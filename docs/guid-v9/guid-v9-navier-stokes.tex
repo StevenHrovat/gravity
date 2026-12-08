@@ -1,0 +1,772 @@
+% GUID v9 / Navier-Stokes, LaTeX edition of docs/guid-v9/guid-v9-navier-stokes.md (Revision 3, 2026-12-07). Hand-set; the
+% Markdown stays the editors' source of record. Shared preamble: guid-v9.sty. Build: latexmk -pdf guid-v9-navier-stokes.tex
+% (pdflatex + bibtex). Strictly ASCII (tools/scrub-scan.sh). Licence: Apache License 2.0.
+\documentclass[10pt,a4paper]{article}
+\usepackage{guid-v9}
+
+% Notation local to this paper (kept out of the shared preamble).
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ee}{\mathbf{e}}
+\newcommand{\Dom}{\mathrm{Dom}}
+\newcommand{\Ici}{[0,\infty)}
+
+\title{GUID v9: Load-Bearing Clauses in the Formal Navier-Stokes Statement}
+\author{Steven Hrovat\thanks{Authored by Steven Hrovat. Prepared with AI assistance.}}
+\date{GUID v9 series, standalone paper. Revision 3, 2026-12-07 (Europe/Berlin)\\[0.6ex]
+\small Source: \url{https://github.com/StevenHrovat/gravity}, \texttt{docs/guid-v9/}}
+\hypersetup{pdftitle={GUID v9: Load-Bearing Clauses in the Formal Navier-Stokes Statement},
+  pdfauthor={Steven Hrovat}}
+
+\begin{document}
+\maketitle
+\disclaimer{This paper is not a proof of Navier-Stokes regularity or of any of Fefferman's statements (A) to (D), and it
+makes no Clay claim. Its single open step, SerrinBound, is false if the Alp\"oge--Buckmaster blow-up claim is correct.}
+
+\begin{abstract}
+\noindent
+The formal-conjectures~\cite{FormalConjectures} statement of Fefferman's Navier-Stokes problem~\cite{Fefferman} carries two
+clauses beyond the bare equations: the $L^2$ energy condition~(7) on $\R^3$, and the pressure periodicity of the Clay errata
+on the torus. We prove, in Lean, that both are load-bearing. The uniformly accelerated flow $v(x,t)=t\,e$,
+$p(x,t)=-\ip{e}{x}$ solves the bare equations from zero data and zero force. For $e\neq0$ it is excluded from the $\R^n$
+class by the $L^2$ field coming from condition~(7) (that this is the only failing field of that class is not proved). It
+satisfies every clause of the periodic class except the errata's pressure periodicity, which alone excludes it. That is the
+\emph{proved floor}; it is unconditional, and it is exactly the content of formal-conjectures pull request \#9623. A second,
+\emph{conditional} layer re-proves the $\R^3$ case inside a separate Lean project and adds a continuation card whose three
+PDE inputs are hypotheses, not theorems of this paper. The paper has exactly \emph{one named open step}, framed as a Lean
+\texttt{Prop}: \lean{SerrinBound} (Open step~\ref{os:serrin}).
+\end{abstract}
+
+\medskip
+\noindent\emph{Accompanying Lean.} Part~A is the formal-conjectures contribution of
+\href{https://github.com/google-deepmind/formal-conjectures/pull/9623}{PR \#9623} (branch
+\texttt{feat/navier-stokes-solution-class-tests}, commit \texttt{b6a99086}, on upstream \texttt{28503fd}; Lean
+\texttt{4.33.1}). Part~B is the directory \texttt{guid-v9/navier-stokes} (Lean \texttt{v4.34.0}, Mathlib
+\texttt{v4.34.0}~\cite{Mathlib}); paths are relative to it unless they name another repository. This paper does not depend
+on GUID v8; the one tie is in Appendix~\ref{app:v8}.
+
+\tableofcontents
+\clearpage
+
+%% =====================================================================================================================
+\usection{What this paper is not}
+
+\textbf{Nothing here solves Navier-Stokes.} It is \textbf{not} a proof of any of Fefferman's four statements (A) to (D),
+not a proof or a refutation of global regularity, it makes \textbf{no Clay claim}, and it is not a check of anyone's
+blow-up claim. The flow $t\,e$ is an elementary example; no priority is claimed for it. The floor says something about
+\emph{the formal statement}: that two of its clauses carry weight. It says nothing about whether (A) to (D) are true. The
+open step \lean{SerrinBound} is open; if the unforced Alp\"oge--Buckmaster claim~\cite{AlpogeBuckmaster2026}
+(Section~\ref{sec:status}) is correct, it is false (Theorem~\ref{thm:B9}). The three PDE theorems used in Part~B
+(\lean{MaximalSmooth}, \lean{LPS}, \lean{ESS}) are recalled, stated as hypotheses, and not formalised; no Lean proof of them
+exists in this project, and every result that uses them says so in its hypotheses.
+
+\textbf{Marks.} Every claim carries one or more of the following marks.
+\begin{description}[leftmargin=2.2em,style=nextline,itemsep=0pt]
+\item[\mLean] machine-checked in this project (Part~B), standard axioms only.
+\item[\mLeanFC] machine-checked in the formal-conjectures contribution (Part~A, Section~\ref{sec:catch}), standard axioms
+  only.
+\item[\mExternal] a theorem of the literature, recalled, used only as a named hypothesis; the fidelity of its Lean
+  statement to the source is not checked.
+\item[\mClassical] textbook mathematics, not formalised here.
+\item[\mNumerical] computed, not a proof.
+\item[\mOpen] not known.
+\item[\mChecked] verified on our machine.
+\end{description}
+
+\textbf{Conventions.} ``Standard axioms'' means exactly \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+$\R^n$ is Mathlib's \lean{EuclideanSpace} $\R$ \texttt{(Fin n)} with inner product $\ip{\cdot}{\cdot}$ and Lebesgue measure;
+$\ee_j$ is the $j$-th unit vector. Velocities are curried as $v:\R^n\to\R\to\R^n$, written $v(x,t)$, as in the
+formal-conjectures file. The time derivative at $t\ge0$ is taken within $\Ici$ (\lean{derivWithin}), the spatial
+derivatives are Fr\'echet derivatives, $\Delta$ is Mathlib's Laplacian, and $\nabla p$ is Mathlib's \lean{gradient}.
+Statements are given in mathematical form; each is followed by the Lean name under which it is checked. A theorem that uses
+an external slot says so in its hypotheses; no statement in this paper rests on an axiom beyond the standard three.
+
+%% =====================================================================================================================
+\setcounter{section}{-1}
+\section{Results at a glance}\label{sec:glance}
+
+\textbf{Part A: the catch. Unconditional.} One row per Lean declaration of
+\href{https://github.com/google-deepmind/formal-conjectures/pull/9623}{PR \#9623}: three gradient lemmas, one $L^p$ lemma,
+four tests and four variants. A3 to A6 hold in every dimension $n$ and cover the $\R^n$ class and the periodic class; A7
+to A10 are the $\R^3$ and periodic instances next to the main statements. Rows A1a to A1c are row A1 of the Markdown
+edition.
+{\small
+\begin{longtable}{@{}L{0.05\linewidth}L{0.60\linewidth}L{0.11\linewidth}L{0.14\linewidth}@{}}
+\toprule
+\# & Claim; Lean declaration (formal-conjectures) & Mark & Where \\
+\midrule\endhead
+A1a & $y\mapsto\ip{e}{y}$ has gradient $e$ at every point\newline \lean{hasGradientAt_inner_const_left} & \mLeanFC & Lemma~\ref{lem:grad} \\
+A1b & $\nabla\ip{e}{\cdot}=e$\newline \lean{gradient_inner_const_left} & \mLeanFC & Lemma~\ref{lem:grad} \\
+A1c & $\nabla(-\ip{e}{\cdot})=-e$\newline \lean{gradient_neg_inner_const_left} & \mLeanFC & Lemma~\ref{lem:grad} \\
+A2 & For $0<p<\infty$, a nonzero constant is not in $L^p(\mu)$ if $\mu$ has infinite mass\newline \lean{MeasureTheory.not_memLp_const} & \mLeanFC & Lemma~\ref{lem:notlp} \\
+A3 & The zero flow solves the bare equations from zero data, zero force\newline \lean{navierStokesExistenceAndSmoothness_zero} & \mLeanFC & Thm.~\ref{thm:A3} \\
+A4 & \textbf{The accelerated flow $v=t\,e$, $p=-\ip{e}{x}$ solves the bare equations from zero data, zero force, for every $e$ and every viscosity} (any dimension $n$)\newline \lean{navierStokesExistenceAndSmoothness_accel} & \mLeanFC & Thm.~\ref{thm:A4} \\
+A5 & For $e\neq0$ it is not a solution of the $\R^n$ class: the \lean{integrable} field (condition (7)) fails\newline \lean{not_navierStokesExistenceAndSmoothnessRn_accel} & \mLeanFC & Thm.~\ref{thm:A5} \\
+A6 & Its velocity is $1$-periodic, and for $e\neq0$ it is not a solution of the periodic class; the failing clause is the pressure periodicity of the Clay errata\newline \lean{not_navierStokesExistenceAndSmoothnessPeriodic_accel} & \mLeanFC & Thm.~\ref{thm:A6}, Cor.~\ref{cor:onlyclause} \\
+A7 & (A) at zero data: the hypothesis on $u_0=0$ holds and the zero flow is a solution of the $\R^3$ class\newline \lean{navier_stokes_existence_and_smoothness_R3.variants.zero} & \mLeanFC & Prop.~\ref{prop:variants} \\
+A8 & Without condition (7), zero data has two different smooth solutions (zero flow, accelerated flow)\newline \lean{navier_stokes_existence_and_smoothness_R3.variants.not_unique_without_energy} & \mLeanFC & Prop.~\ref{prop:variants} \\
+A9 & (B) at zero data: the same for the periodic class\newline \lean{navier_stokes_existence_and_smoothness_periodic.variants.zero} & \mLeanFC & Prop.~\ref{prop:variants} \\
+A10 & Without the errata pressure clause, zero data has two different smooth solutions with periodic velocity\newline \lean{navier_stokes_existence_and_smoothness_periodic.variants.not_unique_without_pressure} & \mLeanFC & Prop.~\ref{prop:variants} \\
+\bottomrule
+\end{longtable}}
+
+\textbf{Part B: where the catch sits in a larger structure. Conditional.} Separate Lean project, Lean \texttt{v4.34.0}. Rows
+B6, B7 and B8 (as a route to (A)) are conditional on the external slots of Section~\ref{ssec:slots}, which enter as
+hypotheses.
+{\small
+\begin{longtable}{@{}L{0.05\linewidth}L{0.49\linewidth}L{0.14\linewidth}L{0.22\linewidth}@{}}
+\toprule
+\# & Claim & Mark & Where \\
+\midrule\endhead
+B1 & The $\R^3$ case of A4, A5 and A8, re-proved here: $v=t\,e$ solves the base structure; not $L^2$ at any $t>0$; excluded by
+  \lean{NSOn} & \mLean & \lean{V9NS/Spurious.lean}, Prop.~\ref{prop:B1} \\
+B2 & formal-conjectures' definitions copied unchanged (attributes dropped); (A) to (D) as propositions
+  \lean{ClayA}..\lean{ClayD} instead of \texttt{sorry}'d theorems & \mLean & \lean{V9NS/FC.lean}, Def.~\ref{def:clay} \\
+B3 & (A) fails at $\nu$ $\Rightarrow$ (C) at $\nu$ with zero force; (B) fails $\Rightarrow$ (D) & \mLean &
+  Prop.~\ref{prop:B3} \\
+B4 & \lean{NSOn} at $T=\infty$ is the base structure with $f=0$ plus its \lean{integrable} field & \mLean &
+  Prop.~\ref{prop:B4} \\
+B5 & The detectors are functionals of the actual solution, in $[0,\infty]$; a finite sup of the $L^q$ norm gives a finite
+  Serrin integral on a finite interval & \mLean & Def.~\ref{def:detectors}, Lemma~\ref{lem:B5} \\
+B6 & \textbf{Dichotomy.} Given \lean{MaximalSmooth} and \lean{LPS}: for every decaying datum, either a global solution as
+  in (A) exists, or the maximal time is finite and the Serrin integral is $\infty$ there & \mLean{} from the named
+  hypotheses & \lean{dichotomy}, Thm.~\ref{thm:B6} \\
+B7 & \textbf{The card.} \lean{SerrinBound} $+$ \lean{MaximalSmooth} $+$ \lean{LPS} give (A) at that viscosity & \mLean{}
+  from the named hypotheses & \lean{card}, \lean{card_holds}, Thm.~\ref{thm:B7} \\
+B8 & \lean{SupBound} ($q>3$) implies \lean{SerrinBound}; so, with the slots, it also gives (A) & \mLean &
+  Prop.~\ref{prop:B8} \\
+B9 & Direction of falsifiability: if (A) fails, \lean{SerrinBound} fails and (C) holds unforced & \mLean{} (given an input)
+  & Thm.~\ref{thm:B9} \\
+B10 & Norm scaling: $\int\|\lambda^a u(\lambda x)\|^q\,dx=\lambda^{aq-d}\int\|u\|^q$ for $\lambda>0$ & \mLean &
+  \lean{lqPow_rescale}, Prop.~\ref{prop:scaling} \\
+B11 & Under $u_\lambda(t,x)=\lambda u(\lambda^2t,\lambda x)$ the Serrin functional is multiplied by
+  $\lambda^{p(1-2/p-d/q)}$; at $d=3$ the exponent is $0$ iff $2/p+3/q=1$; the $L^3$ norm is invariant & \mLean &
+  Prop.~\ref{prop:scaling} \\
+B12 & Hyperdissipative energy scaling: invariant iff $\alpha=(d+2)/4$ ($5/4$ at $d=3$, $1$ at $d=2$); plain Navier-Stokes
+  at $d=3$ has exponent $-1$ & \mLean & Prop.~\ref{prop:hyper} \\
+B13 & A rate $N(t)\ge c(T-t)^{-e}$ with $ep=1$ makes $N^p$ non-integrable on $(0,T)$; with Leray's exponent
+  $(q-3)/(2q)$, \textbf{a Leray-rate blow-up forces the Serrin integral to be infinite for every Serrin pair} (borderline
+  logarithmic divergence); likewise a rate $c/(T-t)$ for the BKM-type integral and $(T-t)^{-1/4}$ for
+  $\int\|\nabla u\|_2^4$ & \mLean{} (the rates are hypotheses) & \lean{V9NS/Leray.lean}, Prop.~\ref{prop:leray} \\
+\bottomrule
+\end{longtable}}
+
+\textbf{The one open step.}
+{\small
+\begin{longtable}{@{}L{0.05\linewidth}L{0.58\linewidth}L{0.27\linewidth}@{}}
+\toprule
+\# & Claim & Mark \\
+\midrule\endhead
+\textbf{O1} & \texttt{SerrinBound nu p q}: for every decaying smooth datum and every finite $T$, every \lean{NSOn} solution on
+  $[0,T)$ has a finite Serrin integral $\int_{[0,T)}\|v(\cdot,t)\|_q^p\,dt$ & \mOpen, framed as the \texttt{Prop}
+  \lean{V9NS.Detector.SerrinBound} \\
+\bottomrule
+\end{longtable}}
+
+%% =====================================================================================================================
+\section{The statement and its two clauses}\label{sec:statement}
+
+Fefferman's problem description~\cite{Fefferman} asks for a smooth solution $(u,p)$ of
+\begin{equation}\label{eq:ns}
+\partial_t u_i+\sum_j u_j\,\partial_j u_i=\nu\,\Delta u_i-\partial_i p+f_i,\qquad \operatorname{div}u=0,\qquad
+u(x,0)=u^\circ(x)
+\end{equation}
+on $\R^n\times\Ici$, $n=3$, and states four alternatives: (A) unforced global existence on $\R^3$ with smooth decaying
+data; (B) the same on the torus $\R^3/\Z^3$; (C) a smooth decaying datum and a smooth decaying force with no solution on
+$\R^3$; (D) the same on the torus. For $\R^3$ the solution must also satisfy condition~(7), bounded energy
+$\int_{\R^3}|u(x,t)|^2\,dx<C$ for all $t\ge0$. For the torus, condition~(8) asks for periodicity of data and force, and the
+\textbf{errata} (last page of the same document) say: ``The further condition $p(x+e_j,t)=p(x,t)$ should be made explicit in
+Eqn~(8)'' \mClassical{} (quoted from a local copy of that PDF).
+
+formal-conjectures encodes this in \lean{FormalConjectures/Millennium/NavierStokes.lean} as follows (quoted in mathematical
+form from the file at \texttt{28503fd}).
+
+\begin{definition}[Base structure; \lean{NavierStokesExistenceAndSmoothness}]\label{def:base}
+Let $n\in\N$, $\nu\in\R$, $u_0:\R^n\to\R^n$, $f:\R^n\to\R\to\R^n$, $v:\R^n\to\R\to\R^n$ and $p:\R^n\to\R\to\R$. The
+pair $(v,p)$ \emph{solves the bare equations} with data $u_0$ and force $f$ if
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item (equation (1)) for all $x$ and all $t\ge0$:
+  $\partial_t v(x,t)+Dv(\cdot,t)(x)\,[v(x,t)]=\nu\,\Delta v(\cdot,t)(x)-\nabla p(\cdot,t)(x)+f(x,t)$, with $\partial_t$ taken
+  within $\Ici$;
+\item (equation (2)) $\operatorname{div}v(\cdot,t)(x)=0$ for all $x$ and $t\ge0$, the divergence being the trace of the
+  Fr\'echet derivative;
+\item (equation (3)) $v(x,0)=u_0(x)$ for all $x$;
+\item (condition (6)) $v$ and $p$ are $C^\infty$ on $\R^n\times\Ici$ (as functions of $(x,t)$).
+\end{enumerate}
+No growth, energy or periodicity condition is part of this structure.
+\end{definition}
+
+\begin{definition}[The $\R^n$ class; \lean{NavierStokesExistenceAndSmoothnessRn}]\label{def:rn}
+$(v,p)$ is in the $\R^n$ class if it solves the bare equations and in addition, both from condition (7):
+\lean{integrable}: $\|v(\cdot,t)\|\in L^2(\R^n)$ for every $t\ge0$; and \lean{globally_bounded_energy}: there is $E$ with
+$\int_{\R^n}\|v(x,t)\|^2\,dx<E$ for every $t\ge0$ (Lebesgue integral).
+\end{definition}
+
+\begin{definition}[$1$-periodicity and the periodic class; \lean{IsOnePeriodic}]\label{def:per}
+A function $g$ on $\R^n$ is \emph{$1$-periodic} if $g(x+\ee_i)=g(x)$ for all $x$ and every unit vector $\ee_i$. $(v,p)$ is
+in the periodic class if it solves the bare equations and in addition \lean{isOnePeriodic_velocity}: $v(\cdot,t)$ is
+$1$-periodic for every $t\ge0$ (condition (10)); and \lean{isOnePeriodic_pressure}: $p(\cdot,t)$ is $1$-periodic for every
+$t\ge0$ (the errata). Lean: \lean{NavierStokesExistenceAndSmoothnessPeriodic}.
+\end{definition}
+
+This paper asks one question of the formalisation: \textbf{do the extra clauses change which flows are admitted, in a way a
+proof could not ignore?} The answer for the accelerated flow is yes, in both classes.
+
+%% =====================================================================================================================
+\section{The catch (Part A)}\label{sec:catch}
+
+\subsection{The contribution and its status}\label{ssec:pr}
+
+\textbf{Status as checked 2026-12-08 (Europe/Berlin), through the GitHub API:}
+\begin{itemize}[itemsep=1pt]
+\item \textbf{PR \href{https://github.com/google-deepmind/formal-conjectures/pull/9623}{\#9623}},
+  ``feat(Millennium/NavierStokes): show the energy and pressure-periodicity clauses are load-bearing''. Open, not merged, not
+  a draft; no review and no comment; one commit, head \texttt{b6a9908698e3c4d2030451e7de56c9dc66a35382} of branch
+  \texttt{feat/navier-stokes-solution-class-tests} (fork \texttt{StevenHrovat/formal-conjectures}), base \texttt{main} at
+  \texttt{28503fd}. Opened 2026-12-07 09:06 Europe/Berlin. The PR text says it closes \#9622 and is related to \#5470.
+\item \textbf{Issue \href{https://github.com/google-deepmind/formal-conjectures/issues/9622}{\#9622}}, ``Navier--Stokes: test
+  that the energy and pressure-periodicity clauses are load-bearing''. Open, no comments.
+\item \textbf{Issue \href{https://github.com/google-deepmind/formal-conjectures/issues/5470}{\#5470}}, ``Independent check of
+  Millenium/NavierStokes.lean against the Clay problem statement'' (the title spelling is the issue's own). Open, no
+  comments.
+\end{itemize}
+The PR changes four files: \lean{FormalConjectures/Millennium/NavierStokes.lean} (the tests and variants, added after the
+statements of (A) to (D), which are unchanged),
+\lean{FormalConjecturesForMathlib/Analysis/Calculus/Gradient/Basic.lean} (new; A1a to A1c),
+\lean{FormalConjecturesForMathlib/MeasureTheory/Function/LpSeminorm/Basic.lean} (new; A2), and
+\lean{FormalConjecturesForMathlib.lean} (import lines). The statement file \lean{NavierStokes.lean} is byte-identical at
+\texttt{28503fd}, at \texttt{590d934} (from which Part~B copies its definitions) and at the current \texttt{main},
+\texttt{599cfdf} (SHA-256 compared, 2026-12-08).
+
+\textbf{Checks recorded for the contribution} (from the PR text and the Markdown edition; \textbf{not re-run} for the LaTeX
+edition). \texttt{lake --wfail build} of the touched targets and \texttt{lake --wfail test} passed on Lean \texttt{4.33.1};
+the copyright-header script exited $0$. \texttt{\#print axioms} on the twelve new declarations A1a to A10 gives
+\texttt{[propext, Classical.choice, Quot.sound]} (thirteen declarations queried on 2026-12-07; the thirteenth is the control
+\lean{navier_stokes_existence_and_smoothness_R3}, which depends on \lean{sorryAx} because (A) itself is the open,
+\texttt{sorry}'d statement, unchanged). The new declarations contain no \texttt{sorry} and no \texttt{native\_decide}; the
+last two facts are visible in the PR diff, which was re-read on 2026-12-08.
+
+\subsection{The four lemmas}\label{ssec:lemmas}
+
+\begin{lemma}[A1a, A1b, A1c; \lean{hasGradientAt_inner_const_left}, \lean{gradient_inner_const_left}, \lean{gradient_neg_inner_const_left}]\label{lem:grad}
+Let $F$ be a real Hilbert space and $e,x\in F$. Then $y\mapsto\ip{e}{y}$ has gradient $e$ at $x$; hence
+$\nabla\ip{e}{\cdot}(x)=e$ and $\nabla\big(-\ip{e}{\cdot}\big)(x)=-e$. \status{\mLeanFC}
+\end{lemma}
+\begin{proof}
+The map $y\mapsto\ip{e}{y}$ is the continuous linear functional $\ip{e}{\cdot}$, so its Fr\'echet derivative at every point
+is itself. The gradient is the Riesz representative of the derivative, and the representative of $\ip{e}{\cdot}$ is $e$. The
+derivative of $-\ip{e}{\cdot}$ is $-\ip{e}{\cdot}$, whose representative is $-e$.
+\end{proof}
+
+\begin{lemma}[A2; \lean{MeasureTheory.not_memLp_const}]\label{lem:notlp}
+Let $(\alpha,\mu)$ be a measure space, $E$ a normed group, $c\in E$ with $c\neq0$, and $p\in(0,\infty)$. If
+$\mu(\alpha)=\infty$, the constant function $c$ is not in $L^p(\mu)$. \status{\mLeanFC}
+\end{lemma}
+\begin{proof}
+For $0<p<\infty$, a constant $c$ is in $L^p(\mu)$ iff $c=0$ or $\mu(\alpha)<\infty$ (Mathlib's \lean{memLp_const_iff}); both
+alternatives are excluded.
+\end{proof}
+
+\subsection{The tests}\label{ssec:tests}
+
+\begin{theorem}[A3; \lean{navierStokesExistenceAndSmoothness_zero}]\label{thm:A3}
+For every $n$ and every $\nu\in\R$, $(v,p)=(0,0)$ solves the bare equations with $u_0=0$ and $f=0$. \status{\mLeanFC}
+\end{theorem}
+\begin{proof}
+Every term of (i) vanishes; the divergence of the zero field is $0$; $v(x,0)=0=u_0(x)$; constants are smooth.
+\end{proof}
+
+\begin{theorem}[A4, the accelerated flow; \lean{navierStokesExistenceAndSmoothness_accel}]\label{thm:A4}
+For every $n$, every $\nu\in\R$ and every $e\in\R^n$, the pair
+\[
+v(x,t)=t\,e,\qquad p(x,t)=-\ip{e}{x}
+\]
+solves the bare equations with $u_0=0$ and $f=0$. \status{\mLeanFC}
+\end{theorem}
+\begin{proof}
+$\partial_t v=e$ (the derivative of $s\mapsto s\,e$ within $\Ici$ at $t\ge0$, using unique differentiability on $\Ici$).
+$v(\cdot,t)$ is constant in space, so $Dv(\cdot,t)=0$, $(v\cdot\nabla)v=0$ and $\Delta v(\cdot,t)=0$; by
+Lemma~\ref{lem:grad}, $\nabla p(\cdot,t)=-e$. Equation (i) reads $e+0=\nu\cdot0-(-e)+0$, which holds. The divergence of a
+constant field is $0$; $v(x,0)=0$; $v$ is the smooth map $(x,t)\mapsto t\,e$ and $p$ is the negative of a continuous linear
+functional composed with the projection $(x,t)\mapsto x$, hence smooth.
+\end{proof}
+
+Together with Theorem~\ref{thm:A3}: for $e\neq0$ the bare class does not give a unique solution from zero data.
+
+\begin{theorem}[A5, the $\R^n$ class excludes it; \lean{not_navierStokesExistenceAndSmoothnessRn_accel}]\label{thm:A5}
+For every $n$, $\nu\in\R$ and $e\in\R^n$ with $e\neq0$, the pair of Theorem~\ref{thm:A4} is not in the $\R^n$ class with
+$u_0=0$, $f=0$. The clause that the proof contradicts is \lean{integrable} (condition (7)). \status{\mLeanFC}
+\end{theorem}
+\begin{proof}
+Since $e\neq0$, $n\ge1$, so Lebesgue measure on $\R^n$ has infinite mass. Suppose the pair were in the class. The
+\lean{integrable} field at $t=1$ says that $x\mapsto\|1\cdot e\|=\|e\|$ is in $L^2(\R^n)$. This is a nonzero constant,
+contradicting Lemma~\ref{lem:notlp} with $p=2$.
+\end{proof}
+
+\begin{remark}[What A5 does not claim]\label{rem:junk}
+The flow is a solution of every clause of the base structure but not of the $\R^n$ class, and the failing clause that Lean
+shows is \lean{integrable}. We claim no more: whether \lean{globally_bounded_energy} is satisfied or violated by this flow is
+not proved here. (For a non-integrable function Mathlib's Bochner integral is the junk value $0$, so the inequality in that
+field is a statement about a junk value; this reading is a remark, not a theorem of this paper.)
+\end{remark}
+
+\begin{theorem}[A6, the periodic class excludes it, by the errata clause alone]\label{thm:A6}
+For every $n$, $\nu\in\R$ and $e\in\R^n$ with $e\neq0$, with $(v,p)$ as in Theorem~\ref{thm:A4}:
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $v(\cdot,t)$ is $1$-periodic for every $t\ge0$;
+\item $(v,p)$ is not in the periodic class with $u_0=0$, $f=0$.
+\end{enumerate}
+\status{\mLeanFC; \lean{not_navierStokesExistenceAndSmoothnessPeriodic_accel}}
+\end{theorem}
+\begin{proof}
+(i) $v(x+\ee_j,t)=t\,e=v(x,t)$. (ii) Choose $i$ with $e_i\neq0$. If the pair were in the class,
+\lean{isOnePeriodic_pressure} at $t=0$, $x=0$ and direction $i$ would give $-\ip{e}{\ee_i}=p(\ee_i,0)=p(0,0)=0$, that is,
+$e_i=0$, a contradiction.
+\end{proof}
+
+\begin{corollary}[A4 and A6 together]\label{cor:onlyclause}
+For $e\neq0$, the pair of Theorem~\ref{thm:A4} satisfies every clause of the periodic class except
+\lean{isOnePeriodic_pressure}, the clause that the Clay errata add; that clause alone excludes it. \status{\mLeanFC}
+\end{corollary}
+\begin{proof}
+The periodic class is the base structure plus \lean{isOnePeriodic_velocity} and \lean{isOnePeriodic_pressure}. The base
+structure holds by Theorem~\ref{thm:A4} and velocity periodicity by Theorem~\ref{thm:A6}(i); membership fails by
+Theorem~\ref{thm:A6}(ii).
+\end{proof}
+
+\subsection{The variants}\label{ssec:variants}
+
+\begin{proposition}[A7 to A10; the four \lean{variants} of PR \#9623]\label{prop:variants}
+For every $\nu\in\R$, on $\R^3$:
+\begin{enumerate}[label=(A\arabic*),start=7,itemsep=1pt]
+\item \lean{R3.variants.zero}: $u_0=0$ satisfies \lean{InitialVelocityConditionDecay}, and some $(v,p)$ is in the $\R^3$
+  class with $u_0=0$, $f=0$.
+\item \lean{R3.variants.not_unique_without_energy}: there are $v_1\neq v_2$ and $p_1,p_2$ such that both $(v_1,p_1)$ and
+  $(v_2,p_2)$ solve the bare equations with $u_0=0$, $f=0$.
+\item \lean{periodic.variants.zero}: $u_0=0$ satisfies \lean{InitialVelocityConditionPeriodic}, and some $(v,p)$ is in the
+  periodic class with $u_0=0$, $f=0$.
+\item \lean{periodic.variants.not_unique_without_pressure}: there are $v_1\neq v_2$ and $p_1,p_2$ such that both pairs solve
+  the bare equations with $u_0=0$, $f=0$ and both velocities are $1$-periodic at every $t\ge0$.
+\end{enumerate}
+(The full Lean names carry the prefixes \lean{navier_stokes_existence_and_smoothness_R3.} and
+\lean{navier_stokes_existence_and_smoothness_periodic.}.) \status{\mLeanFC}
+\end{proposition}
+\begin{proof}
+(A7), (A9): the zero datum is divergence-free, smooth, and satisfies the decay, respectively periodicity, condition; the zero
+flow (Theorem~\ref{thm:A3}) has $\|v(\cdot,t)\|=0\in L^2$, energy $0<1$, and is trivially periodic in velocity and pressure.
+(A8), (A10): take the zero flow and the accelerated flow with $e=\ee_1=(1,0,0)$ (Theorem~\ref{thm:A4}); both velocities are
+constant in space, hence $1$-periodic; they differ in the first component at $x=0$, $t=1$.
+\end{proof}
+
+The two non-uniqueness statements are, verbatim up to typesetting, the Lean statements of the PR:
+\begin{leancode}
+theorem navier_stokes_existence_and_smoothness_R3.variants.not_unique_without_energy (nu : \(\R\)) :
+    \(\exists\) v\(\sb1\) v\(\sb2\) p\(\sb1\) p\(\sb2\), v\(\sb1\) \(\neq\) v\(\sb2\) \(\wedge\) NavierStokesExistenceAndSmoothness nu (0 : \(\R\sp3\) \(\to\) \(\R\sp3\)) 0 v\(\sb1\) p\(\sb1\) \(\wedge\)
+      NavierStokesExistenceAndSmoothness nu (0 : \(\R\sp3\) \(\to\) \(\R\sp3\)) 0 v\(\sb2\) p\(\sb2\)
+
+theorem navier_stokes_existence_and_smoothness_periodic.variants.not_unique_without_pressure
+    (nu : \(\R\)) :
+    \(\exists\) v\(\sb1\) v\(\sb2\) p\(\sb1\) p\(\sb2\), v\(\sb1\) \(\neq\) v\(\sb2\) \(\wedge\)
+      (NavierStokesExistenceAndSmoothness nu (0 : \(\R\sp3\) \(\to\) \(\R\sp3\)) 0 v\(\sb1\) p\(\sb1\) \(\wedge\)
+        \(\forall\) t \(\ge\) 0, IsOnePeriodic (v\(\sb1\) \(\cdot\) t)) \(\wedge\)
+      (NavierStokesExistenceAndSmoothness nu (0 : \(\R\sp3\) \(\to\) \(\R\sp3\)) 0 v\(\sb2\) p\(\sb2\) \(\wedge\)
+        \(\forall\) t \(\ge\) 0, IsOnePeriodic (v\(\sb2\) \(\cdot\) t))
+\end{leancode}
+
+\begin{remark}[What the floor does not show]\label{rem:floor-not}
+\leavevmode
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item It does not show that the two clauses are \emph{necessary} for (A) to (D) to be true or false; it shows that they
+  exclude a flow that the rest of the structure admits.
+\item It does not prove uniqueness of anything in the clause-respecting classes; uniqueness from zero data in those classes
+  is not proved here, and the general theory (Leray~\cite{Leray1934}, Kato~\cite{Kato1984}) is recalled, not formalised.
+\item It says nothing about the status of (A) to (D).
+\item It tests two clauses with one family of examples; other examples are not examined. The zero-force, zero-data case is
+  chosen because it is the simplest instance; the accelerated flow does not depend on a force.
+\end{enumerate}
+\end{remark}
+
+%% =====================================================================================================================
+\section{Why this is worth stating}\label{sec:why}
+
+A formalisation that lets a pressure-driven uniform acceleration count as ``a solution from rest'' is not the problem as
+intended by condition~(7) and the errata. The tests make the two clauses explicit, checked pieces of the statement rather
+than silent ones: if a later edit weakened either field, A5 or A6 would stop compiling. The PR ties this to
+formal-conjectures issue \#9622 and is related to issue \#5470, which asks whether the formalisation admits something a
+specialist would call a technicality (Section~\ref{ssec:pr}).
+
+%% =====================================================================================================================
+\section{The one open step, and the conditional layer (Part B)}\label{sec:partB}
+
+The second layer asks what the formal statement (A) needs in order to follow from a continuation criterion. It keeps the
+catch in view in one way: its local solution notion \lean{NSOn} has the $L^2$ field, so that at $T=\infty$ it is exactly the
+base structure with $f=0$ plus \lean{integrable} (Proposition~\ref{prop:B4}). Whether the external slots below would fail in
+the bare class is \textbf{not examined}. Lean sources: \lean{V9NS/FC.lean}, \lean{V9NS/Detector.lean},
+\lean{V9NS/Spurious.lean}, \lean{V9NS/Scaling.lean}, \lean{V9NS/Leray.lean}; the card is collected in \lean{V9NS/Card.lean}.
+As in the GRH paper of this series, \texttt{OpenStep name P} and \texttt{External source P} are transparent labels for the
+proposition $P$ (from the bundled \lean{ProofPhase} API); neither is an axiom.
+
+\subsection{Definitions}\label{ssec:defsB}
+
+\begin{definition}[The Clay alternatives as propositions; \lean{V9NS/FC.lean}]\label{def:clay}
+The formal-conjectures definitions are copied from \texttt{590d934} unchanged except for attributes. For $\nu\in\R$:
+$\mathrm{ClayA}(\nu)$: every $u_0$ with \lean{InitialVelocityConditionDecay} has some $(v,p)$ in the $\R^3$ class with
+$f=0$. $\mathrm{ClayB}(\nu)$: the same with \lean{InitialVelocityConditionPeriodic} and the periodic class.
+$\mathrm{ClayC}(\nu)$: there are $u_0$ with \lean{InitialVelocityConditionDecay} and $f$ with \lean{ForceConditionDecay}
+such that no $(v,p)$ is in the $\R^3$ class with data $u_0$ and force $f$. $\mathrm{ClayD}(\nu)$: the same on the torus.
+These are the statements of formal-conjectures' (A) to (D) at a fixed $\nu$, where formal-conjectures has $\nu>0$ as a binder; the card's input carries $\nu>0$ (Theorem~\ref{thm:B7}).
+\status{\mLean{} (B2)}
+\end{definition}
+
+\begin{definition}[Local solutions; \lean{Dom}, \lean{NSOn}]\label{def:nson}
+For $T\in[0,\infty]$ put $\Dom(T)=\{t\in\R:0\le t<T\}$. For $u_0:\R^3\to\R^3$, $(v,p)$ is an \emph{unforced smooth solution
+on $[0,T)$}, written $\mathrm{NSOn}(\nu,u_0,T,v,p)$, if clauses (i) to (iv) of Definition~\ref{def:base} hold with $f=0$
+and with $\Ici$ replaced by $\Dom(T)$ (the time derivative taken within $\Dom(T)$), and in addition
+$\|v(\cdot,t)\|\in L^2(\R^3)$ for every $t\in\Dom(T)$.
+\end{definition}
+
+\begin{definition}[The detectors; \lean{lqE}, \lean{serrinOn}, \lean{supOn}]\label{def:detectors}
+For $q,p\in\R$, $w:\R^3\to\R^3$ and $T\in[0,\infty]$, with values in $[0,\infty]$ (lower Lebesgue integrals):
+\begin{gather*}
+\mathrm{lqE}_q(w)=\int_{\R^3}\|w(x)\|^q\,dx,\\
+\mathrm{serrinOn}(p,q,v,T)=\int_{\Dom(T)}\mathrm{lqE}_q\big(v(\cdot,t)\big)^{p/q}\,dt,\qquad
+\mathrm{supOn}(q,v,T)=\sup_{t\in\Dom(T)}\mathrm{lqE}_q\big(v(\cdot,t)\big).
+\end{gather*}
+So $\mathrm{serrinOn}(p,q,v,T)=\int_{[0,T)}\|v(\cdot,t)\|_q^p\,dt$ is the $p$-th power of the $L^p_tL^q_x$ norm, and
+$\mathrm{supOn}(3,\cdot,\cdot)$ is the Escauriaza--Seregin--\v{S}ver\'ak quantity (cubed). These are functionals of the
+actual solution; no free parameter stands for them.
+\end{definition}
+
+\subsection{External slots}\label{ssec:slots}
+
+The three slots are recalled theorems, stated as hypotheses and never as axioms. Each is a Lean \texttt{Prop}; no Lean proof
+of any of them exists in this project.
+
+\begin{hypothesis}[\texttt{MaximalSmooth nu}]\label{hyp:max}
+For every $u_0$ with \lean{InitialVelocityConditionDecay} there are $T^*\in(0,\infty]$ and $(v,p)$ with
+$\mathrm{NSOn}(\nu,u_0,T^*,v,p)$, with globally bounded energy if $T^*=\infty$, and such that for no $T'>T^*$ is there an
+\lean{NSOn} solution on $[0,T')$. \mExternal. Local smooth existence for such data is Leray's~\cite{Leray1934} (Seregin,
+arXiv:1104.3615~\cite{Seregin2012}, introduction: the energy solution ``is smooth and unique for sufficiently small values of
+$t$''); Kato's $L^p$ theory~\cite{Kato1984}, as cited there, is the standard further reference, and its statement was not
+read. Whether \lean{NSOn} is exactly the class of that theory is part of the slot's fidelity and is not checked.
+\end{hypothesis}
+
+\begin{hypothesis}[\texttt{LPS nu p q}, Ladyzhenskaya--Prodi--Serrin continuation]\label{hyp:lps}
+For every $u_0$ with \lean{InitialVelocityConditionDecay}, every finite $T$ and every $(v,p)$ with
+$\mathrm{NSOn}(\nu,u_0,T,v,p)$ and $\mathrm{serrinOn}(p,q,v,T)<\infty$, there are $T'>T$ and an \lean{NSOn} solution on
+$[0,T')$ with the same data. Used with $2/p+3/q=1$, $q>3$. \mExternal. Sources: Kiselev and
+Ladyzhenskaya~\cite{KiselevLadyzhenskaya1957}, Prodi~\cite{Prodi1959}, Serrin~\cite{Serrin1962}. The statement is as the
+abstract of Ram\'{\i}rez--Protas~\cite{RamirezProtas2026} gives it; the three original papers were not re-read, so the exact
+hypotheses (weak-solution class, equality case) are as that paper reports.
+\end{hypothesis}
+
+\begin{hypothesis}[\texttt{ESS nu}]\label{hyp:ess}
+The same as Hypothesis~\ref{hyp:lps} with $\mathrm{supOn}(3,v,T)<\infty$ in place of the finite Serrin integral.
+\mExternal. Source: Escauriaza, Seregin and \v{S}ver\'ak~\cite{ESS2003}, which proves
+$\limsup_{t\uparrow T}\|v(\cdot,t)\|_{L^3}=\infty$ at a finite blow-up time (as Seregin~\cite{Seregin2012}, (1.6), reports;
+the 2003 paper was not opened); Seregin~\cite{Seregin2012}, Theorem~1.1, improves this to $\lim_{t\uparrow T}$. Both are
+stated there for energy solutions with $C_0^\infty$ data and a first blow-up time; how exactly the Lean slot matches that is
+part of its fidelity and is not checked. Used only by the endpoint form (Remark~\ref{rem:alt}).
+\end{hypothesis}
+
+\subsection{The open step}\label{ssec:open}
+
+\begin{openstep}[\lean{SerrinBound}]\label{os:serrin}
+For every $u_0$ with \lean{InitialVelocityConditionDecay}, every finite $T$ and every $(v,p)$ with
+$\mathrm{NSOn}(\nu,u_0,T,v,p)$:
+\[
+\mathrm{serrinOn}(p,q,v,T)=\int_{[0,T)}\Big(\int_{\R^3}\|v(x,t)\|^q\,dx\Big)^{p/q}dt<\infty.
+\]
+\status{\mOpen; the \texttt{Prop} \texttt{SerrinBound nu p q} of \lean{V9NS/Detector.lean}}
+This is the single open step of the paper. It is not proved here. If the unforced Alp\"oge--Buckmaster
+claim~\cite{AlpogeBuckmaster2026} is correct, it is false (Theorem~\ref{thm:B9}).
+\end{openstep}
+
+\subsection{What is proved around it}\label{ssec:provedB}
+
+\begin{proposition}[B1, the spurious flow on $\R^3$; \lean{spurious_solves}, \lean{spurious_not_memLp}, \lean{spurious_not_nsOn}, \lean{base_nonunique}]\label{prop:B1}
+On $\R^3$, with $v(x,t)=t\,e$, $p(x,t)=-\ip{e}{x}$: $(v,p)$ solves the bare equations with $u_0=0$, $f=0$; for $e\neq0$ and
+$t>0$, $\|v(\cdot,t)\|\notin L^2$; for $e\neq0$, $\mathrm{NSOn}(\nu,0,\infty,v,p)$ fails; and zero data has two different
+bare solutions. \status{\mLean}
+\end{proposition}
+\begin{proof}
+As Theorems~\ref{thm:A4}, \ref{thm:A5} and Proposition~\ref{prop:variants}(A8), re-proved in this project on its own
+toolchain.
+\end{proof}
+
+\begin{proposition}[B3; \lean{clayC_of_not_clayA}, \lean{clayD_of_not_clayB}]\label{prop:B3}
+The zero force satisfies \lean{ForceConditionDecay} and \lean{ForceConditionPeriodic}. Hence
+$\neg\mathrm{ClayA}(\nu)\Rightarrow\mathrm{ClayC}(\nu)$ and $\neg\mathrm{ClayB}(\nu)\Rightarrow\mathrm{ClayD}(\nu)$, with
+$f=0$ as the witness force. \status{\mLean; also \lean{forceConditionDecay_zero}, \lean{forceConditionPeriodic_zero}}
+\end{proposition}
+\begin{proof}
+The zero force is smooth, periodic, and all its derivatives vanish, so every decay bound holds with constant $0$. If
+$\mathrm{ClayA}(\nu)$ fails, some admissible $u_0$ has no solution in the $\R^3$ class with $f=0$; the pair $(u_0,0)$
+witnesses $\mathrm{ClayC}(\nu)$. Likewise on the torus.
+\end{proof}
+
+\begin{proposition}[B4; \lean{nsOn_top_iff}, \lean{nsRn_of_nsOn_top}]\label{prop:B4}
+$\mathrm{NSOn}(\nu,u_0,\infty,v,p)$ holds iff $(v,p)$ solves the bare equations with $f=0$ and $\|v(\cdot,t)\|\in L^2$ for
+all $t\ge0$. If moreover the energy is globally bounded, $(v,p)$ is in the $\R^3$ class with $f=0$. \status{\mLean}
+\end{proposition}
+\begin{proof}
+$\Dom(\infty)=\Ici$, so the clauses coincide field by field; the second statement adds the \lean{globally_bounded_energy}
+field.
+\end{proof}
+
+\begin{lemma}[B5; \lean{serrinOn_le_of_sup}, \lean{serrinOn_lt_top_of_sup}]\label{lem:B5}
+If $p/q\ge0$ then $\mathrm{serrinOn}(p,q,v,T)\le\mathrm{supOn}(q,v,T)^{p/q}\cdot T$. Hence if $T<\infty$ and
+$\mathrm{supOn}(q,v,T)<\infty$, then $\mathrm{serrinOn}(p,q,v,T)<\infty$. \status{\mLean}
+\end{lemma}
+\begin{proof}
+Bound the integrand pointwise by the supremum (monotonicity of $x\mapsto x^{p/q}$ for $p/q\ge0$), integrate the constant
+over $\Dom(T)$, and use $|\Dom(T)|\le T$. The product of two finite quantities in $[0,\infty]$ is finite.
+\end{proof}
+
+\begin{theorem}[B6, dichotomy; \lean{dichotomy}]\label{thm:B6}
+Assume \texttt{MaximalSmooth nu} and \texttt{LPS nu p q} (Hypotheses~\ref{hyp:max}, \ref{hyp:lps}). Then for every $u_0$ with
+\lean{InitialVelocityConditionDecay}, either some $(v,p)$ is in the $\R^3$ class with data $u_0$ and $f=0$, or there are
+$T<\infty$ and $(v,p)$ with $\mathrm{NSOn}(\nu,u_0,T,v,p)$ and $\mathrm{serrinOn}(p,q,v,T)=\infty$.
+\status{\mLean{} from the named hypotheses}
+\end{theorem}
+\begin{proof}
+Take the maximal solution on $[0,T^*)$. If $T^*=\infty$, Proposition~\ref{prop:B4} and the energy bound give the first
+alternative. If $T^*<\infty$ and the Serrin integral were finite, \lean{LPS} would continue the solution past $T^*$,
+contradicting maximality.
+\end{proof}
+
+\begin{theorem}[B7, the card; \lean{V9NS.Detector.card}, \lean{card_holds}]\label{thm:B7}
+Let $\nu>0$, $q>3$ and $2/p+3/q=1$, and assume \texttt{MaximalSmooth nu} and \texttt{LPS nu p q}. Then
+\[
+\mathrm{SerrinBound}(\nu,p,q)\ \Longrightarrow\ \mathrm{ClayA}(\nu).
+\]
+The card's input is $(\nu,p,q)$ with these side conditions and the two slots (\lean{Detector.Input}); its open step is
+\lean{SerrinBound}; its conclusion is formal-conjectures' (A) at $\nu$. \status{\mLean{} from the named hypotheses}
+\end{theorem}
+\begin{proof}
+As in Theorem~\ref{thm:B6}: if the maximal time were finite, \lean{SerrinBound} would make the Serrin integral finite there,
+and \lean{LPS} would contradict maximality; so $T^*=\infty$ and Proposition~\ref{prop:B4} applies.
+\end{proof}
+
+\begin{proposition}[B8; \lean{serrinBound_of_supBound}, \lean{clayA_of_supBound}]\label{prop:B8}
+Let $\mathrm{SupBound}(\nu,q)$ be the statement: for every $u_0$ with \lean{InitialVelocityConditionDecay}, every finite $T$
+and every \lean{NSOn} solution on $[0,T)$, $\mathrm{supOn}(q,v,T)<\infty$. If $p>0$ and $q>3$, then
+$\mathrm{SupBound}(\nu,q)\Rightarrow\mathrm{SerrinBound}(\nu,p,q)$. Consequently, under the hypotheses of
+Theorem~\ref{thm:B7}, $\mathrm{SupBound}(\nu,q)\Rightarrow\mathrm{ClayA}(\nu)$. \status{\mLean}
+\end{proposition}
+\begin{proof}
+$p/q\ge0$, so Lemma~\ref{lem:B5} applies on each finite interval. On the Serrin line with $q>3$, $2/p=1-3/q>0$, so $p>0$,
+and Theorem~\ref{thm:B7} applies.
+\end{proof}
+
+\begin{theorem}[B9, direction of falsifiability; \lean{not_serrinBound_of_not_clayA}]\label{thm:B9}
+Under the hypotheses of Theorem~\ref{thm:B7}: if $\mathrm{ClayA}(\nu)$ fails, then $\mathrm{SerrinBound}(\nu,p,q)$ fails and
+$\mathrm{ClayC}(\nu)$ holds with $f=0$. \status{\mLean{} (given an input); also \lean{blowup_trips_and_settles}}
+\end{theorem}
+\begin{proof}
+The contrapositive of Theorem~\ref{thm:B7}, and Proposition~\ref{prop:B3}.
+\end{proof}
+
+\subsection{Scaling and Leray rates}\label{ssec:scaling}
+
+\begin{proposition}[B10, B11; \lean{V9NS/Scaling.lean}: \lean{lqPow_rescale}, \lean{serrin_rescale}, \lean{serrinExp_eq_zero_iff}, \lean{serrin_invariant}, \lean{serrin_p_of_q}, \lean{l3_rescale}]\label{prop:scaling}
+Let $d\in\N$, $\lambda>0$, and write $\mathrm{lqPow}_q(u)=\int_{\R^d}\|u(x)\|^q\,dx$ (Bochner integral) and
+$\mathrm{serrin}(p,q,w)=\int_0^\infty\mathrm{lqPow}_q(w(t))^{p/q}\,dt$.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item $\mathrm{lqPow}_q\big(x\mapsto\lambda^a u(\lambda x)\big)=\lambda^{aq-d}\,\mathrm{lqPow}_q(u)$.
+\item For $p,q\neq0$ and $w_\lambda(t,x)=\lambda\,w(\lambda^2t,\lambda x)$:
+  $\mathrm{serrin}(p,q,w_\lambda)=\lambda^{p(1-2/p-d/q)}\,\mathrm{serrin}(p,q,w)$.
+\item At $d=3$, $1-2/p-3/q=0$ iff $2/p+3/q=1$; on that line the Serrin functional is invariant under $w\mapsto w_\lambda$.
+\item At $d=3$, $\mathrm{lqPow}_3(w_\lambda(t))=\mathrm{lqPow}_3(w(\lambda^2t))$.
+\item If $q>3$ and $2/p+3/q=1$, then $p=2q/(q-3)$.
+\end{enumerate}
+\status{\mLean}
+\end{proposition}
+\begin{proof}
+(i) $\|\lambda^au(\lambda x)\|^q=\lambda^{aq}\|u(\lambda x)\|^q$, and the substitution $y=\lambda x$ on $\R^d$ contributes
+$\lambda^{-d}$. (ii) By (i) with $a=1$, the inner integral at time $t$ is $\lambda^{q-d}\mathrm{lqPow}_q(w(\lambda^2t))$;
+raised to $p/q$ this gives $\lambda^{(q-d)p/q}$, and $s=\lambda^2t$ contributes $\lambda^{-2}$; the total exponent is
+$p-dp/q-2=p(1-2/p-d/q)$. (iii), (v) are algebra; (iv) is (i) with $a=1$, $q=d=3$. The Lean statements carry no integrability
+hypothesis; they hold in Mathlib's convention that a non-integrable function has integral $0$.
+\end{proof}
+
+The invariance of the Navier-Stokes equations under $u\mapsto u_\lambda$ is \mClassical{} (Seregin~\cite{Seregin2011},
+eq.~(1.11)) and not formalised; the Lean content of Proposition~\ref{prop:scaling} is what a norm does under the map.
+
+\begin{proposition}[B12, hyperdissipation; \lean{hyperEnergyExp_eq_zero_iff}, \lean{hyper_critical_three}, \lean{ns_energy_critical_two}, \lean{ns_energy_supercritical}, \lean{hyper_sign}]\label{prop:hyper}
+Under $u_\lambda=\lambda^{2\alpha-1}u(\lambda^{2\alpha}t,\lambda x)$ the energy $\mathrm{lqPow}_2$ moves by
+$\lambda^{2(2\alpha-1)-d}$. This exponent vanishes iff $\alpha=(d+2)/4$; it is $0$ at $(d,\alpha)=(3,5/4)$ and $(2,1)$, it
+is $-1$ at $(3,1)$, and at $d=3$ it is positive iff $\alpha>5/4$ and negative iff $\alpha<5/4$. \status{\mLean}
+\end{proposition}
+\begin{proof}
+Proposition~\ref{prop:scaling}(i) with $a=2\alpha-1$, $q=2$; the rest is linear arithmetic.
+\end{proof}
+
+\begin{proposition}[B13, Leray rates; \lean{V9NS/Leray.lean}]\label{prop:leray}
+Let $T>0$, $c>0$ and $N:\R\to\R$.
+\begin{enumerate}[label=(\roman*),itemsep=1pt]
+\item (\lean{not_integrableOn_of_rate}) If $p>0$, $ep=1$ and $N(t)\ge c\,(T-t)^{-e}$ on $(0,T)$, then $N^p$ is not
+  integrable on $(0,T)$.
+\item (\lean{leray_exponent}, \lean{serrin_diverges_of_leray}) If $q>3$ and $2/p+3/q=1$, then $\frac{q-3}{2q}\,p=1$; hence
+  $N(t)\ge c\,(T-t)^{-(q-3)/(2q)}$ on $(0,T)$ implies that $N^p$ is not integrable on $(0,T)$.
+\item (\lean{bkm_diverges_of_rate}, \lean{enstrophy_diverges_of_rate}) The cases $(e,p)=(1,1)$ and $(1/4,4)$ of (i).
+\item (\lean{leray_exponent_tendsto}) $\frac{q-3}{2q}\to\frac12$ as $q\to\infty$.
+\end{enumerate}
+\status{\mLean{} (the rates are hypotheses)}
+\end{proposition}
+\begin{proof}
+(i) $N(t)^p\ge c^p(T-t)^{-1}$ on $(0,T)$, and $(T-t)^{-1}$ is not integrable near $T$ (a borderline logarithmic
+divergence). (ii) Algebra on the line, then (i). (iii) Instances. (iv) $\frac{q-3}{2q}=\frac12-\frac{3}{2q}$.
+\end{proof}
+
+Leray's lower bound $\|v(t)\|_m\ge c_m(T-t)^{-(m-3)/(2m)}$ for $3<m\le\infty$ at a blow-up time of an energy solution with
+$C_0^\infty$ data (Seregin~\cite{Seregin2012}, eq.~(1.5), recalled from Leray~\cite{Leray1934}), and
+$\|\nabla v(t)\|_2\ge C(T-t)^{-1/4}$ (Seregin~\cite{Seregin2011}, eq.~(1.8)), are \mClassical{} and enter
+Proposition~\ref{prop:leray} only as hypotheses. With them, the Serrin integral diverges for every Serrin pair: the detector
+cannot miss a blow-up that obeys Leray's bound. This does not say that a blow-up occurs.
+
+\subsection{Fidelity notes and alternative forms}\label{ssec:fidelity}
+
+\begin{remark}[Fidelity notes]\label{rem:fidelity}
+\leavevmode
+\begin{enumerate}[label=(\arabic*),itemsep=1pt]
+\item \lean{SerrinBound} quantifies over all \lean{NSOn} solutions on finite $[0,T)$, including non-maximal ones. That (A)
+  implies it is \textbf{not proved} (it would need uniqueness and $L^q$ control that the formal definitions do not supply).
+  So the open step may be stronger than (A); the card goes one way only.
+\item The unforced equations only. A forced blow-up (Section~\ref{sec:status}) says nothing about \lean{SerrinBound}.
+\item B6 to B9 are conditional on \lean{MaximalSmooth} and \lean{LPS} (and \lean{ESS} for the endpoint form), which enter as
+  hypotheses. Nothing in Part~B is a statement about the truth or the exact fidelity of those slots beyond recalling their
+  sources.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}[Alternative forms; not additional claims]\label{rem:alt}
+The Lean file also states \lean{SupBound} (Proposition~\ref{prop:B8}), which \emph{implies} \lean{SerrinBound} (proved), so
+it is the same step in a stronger-looking form; and \lean{L3Bound}: $\mathrm{supOn}(3,v,T)<\infty$ on every finite interval
+of every \lean{NSOn} solution from decaying data, a parallel route to (A) through \lean{ESS} (\lean{clayA_of_l3Bound},
+\lean{dichotomy_l3}). In Lean both carry the \lean{OpenStep} label. They are recorded, not relied on; the paper's single named
+open step is \lean{SerrinBound} (Open step~\ref{os:serrin}).
+\end{remark}
+
+\textbf{Checks recorded for Part B.} \texttt{\#print axioms} on the declarations listed in \lean{V9NS/Card.lean} gives
+\texttt{[propext, Classical.choice, Quot.sound]} only; no \texttt{sorry}, \texttt{axiom} or \texttt{native\_decide} in the
+sources (\lean{check.sh}); the project builds (8943 jobs, re-run 2026-12-07). These are recorded, \textbf{not re-run} for the
+LaTeX edition. \mChecked{} on 2026-12-08 by reading the recorded log only: \lean{depmap.log} (written 2026-12-06 05:52
+Europe/Berlin) has 168 entries, 164 on the standard three axioms and 4 on none, with \lean{restsOn} empty for all 168; the
+external slots and the open step appear only as hypotheses. Dependency DAG (\lean{dag/CHAIN.md}): 132 theorem-layer nodes,
+320 direct edges, 215 after transitive reduction.
+
+%% =====================================================================================================================
+\section{Status of the problem, as found (2026-12-07)}\label{sec:status}
+
+``Primary'' means the claim's own text or repository; where only a secondary source was read it is not used. Proving any one
+of (A) to (D) wins the prize \mClassical.
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Forced (C), (D): claimed, marked solved in formal-conjectures, disputed on fidelity.} OpenAI, ``On the
+  Navier-Stokes Millennium Prize Problem'', 8 September 2026~\cite{OpenAI2026}: the post claims a finite-time singularity
+  from rest under a smooth force with finite energy, ``establishing statement C (and also D)'', with a Lean formalisation;
+  it says OpenAI does not intend to claim the prize. formal-conjectures at \texttt{28503fd} (and, the file being
+  byte-identical, at \texttt{main} \texttt{599cfdf} on 2026-12-08) tags \lean{navier_stokes_breakdown_R3} and
+  \lean{navier_stokes_breakdown_periodic} as \texttt{research solved}, citing \lean{openai/NavierStokesAndEuler} at commit
+  \texttt{8937a8f}~\cite{OpenAINSE}, and tags (A), (B) \texttt{research open}. The tags record a claim with a Lean proof
+  attached; they are not a refereeing decision. Bastounis, Circelli and Hansen~\cite{Bastounis2026} (abstract read): the
+  formalised Lean proof ``does not correspond to the NL proof of blow-up''. Not peer reviewed; neither side was evaluated
+  here. The forced equations are a different problem from (A), (B); this paper concerns the unforced ones.
+\item \textbf{Unforced (A), (B): open; one claim of blow-up, unverified.} Alp\"oge and Buckmaster, ``Finite-time blow-up for
+  the Navier-Stokes equations'', 79 pages, version of 20 November 2026~\cite{AlpogeBuckmaster2026} (primary: the paper's
+  abstract and the repository README, read 2026-12-07). The abstract claims smooth data on $\R^3$ and $\mathbb{T}^3$ whose
+  unforced solutions blow up in finite time at rate $(T-t)^{-1/4}$ in $\dot H^1$, disproving (A), (B). The README says the
+  certificate is not in the repository (only its hash), the 128-bit interval-arithmetic check is outside the Lean
+  formalisation, and the Lean package (Lean \texttt{v4.33.1}) was patched on 20 November 2026 and not rebuilt when the
+  repository was assembled. The repository's commit history was not checked for a later release. Whether the claim is
+  correct is not assessed here; as of this revision (A) and (B) are marked open in formal-conjectures.
+\end{itemize}
+
+%% =====================================================================================================================
+\section{What would close it}\label{sec:close}
+
+A proof of \lean{SerrinBound} from the equations, given the slots, gives (A) by Theorem~\ref{thm:B7}. A release and
+independent check of the Alp\"oge--Buckmaster certificate would falsify \lean{SerrinBound} (Theorem~\ref{thm:B9}) and give
+(C), (D) unforced. Either way this paper changes in one place: the status of the open step. The floor (Part~A) does not
+change either way; it concerns the statement, not its truth. Formalising \lean{MaximalSmooth}, \lean{LPS} and \lean{ESS}
+would remove the external slots and is the largest piece of work left.
+
+%% =====================================================================================================================
+\section{Reproduce}\label{sec:reproduce}
+
+\textbf{Part A.} Check out the branch \texttt{feat/navier-stokes-solution-class-tests} of the PR
+(\href{https://github.com/google-deepmind/formal-conjectures/pull/9623}{\#9623}, commit \texttt{b6a99086});
+\texttt{lake --wfail build} of the targets \lean{FormalConjecturesForMathlib} and
+\lean{FormalConjectures.Millennium.NavierStokes}, then \texttt{lake --wfail test}; \texttt{\#print axioms} on the thirteen new and control declarations of that contribution (the thirteen reports were
+reproduced 2026-12-07; Section~\ref{ssec:pr}).
+
+\textbf{Part B.} \lean{./check.sh} in \texttt{guid-v9/navier-stokes}: \texttt{lake build} (8943 jobs; nine modules copied
+unchanged from \texttt{StevenHrovat/gravity} at \texttt{d0593d0}, \texttt{docs/mass-gap/formal}, which carry the GUID v8
+material of Appendix~\ref{app:v8}; eight new modules), the dependency map \lean{depmap.log}, the DAG export and its
+transitive reduction (\lean{dag/CHAIN.md}). Numerics: \texttt{python3 numerics/taylor\_green.py N nu T dt} (about 2 minutes at
+$N=64$). formal-conjectures definitions copied from \texttt{590d934} (Apache~2.0, Copyright 2026 The Formal Conjectures
+Authors).
+
+%% =====================================================================================================================
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+\section{The tie to GUID v8 (optional; not needed for the rest)}\label{app:v8}
+
+Part~B's project also contains a short check of two free-parameter problems in the GUID v8 ``Draft~6''~\cite{HrovatD6}
+Part~VI Navier-Stokes cards (module \lean{V9NS/D6Tie.lean}) \mLean. \lean{ab_vacuous} shows that the interface
+\lean{ABInterface}/\lean{abProblem} holds with certificate \texttt{True} and both Clay statements \texttt{False} (the Clay
+statements there are free \texttt{Prop}s), and \lean{regularity_vacuous} shows that the \lean{regularity} card holds for the
+zero chain. The pinned replacement \lean{PinnedAB} ties the Alp\"oge--Buckmaster slots to formal-conjectures' (A), (B)
+(\lean{pinned_trips_detector}, \lean{pinned_settles_CD}; their theorems enter as \lean{External}). This is a statement about
+those v8 cards, not about Navier-Stokes, and it is why nine v8 modules are copied.
+
+%% =====================================================================================================================
+\section{A demo: the detectors along a Taylor-Green run}\label{app:tg}
+
+\textbf{Computability demo, not floor evidence} \mNumerical. This appendix shows that the detectors of Part~B can be
+computed along a run. It is not used in the floor (Part~A), it is not used in Part~B, and it is not evidence for
+\lean{SerrinBound}.
+
+\lean{numerics/taylor_green.py}: pseudo-spectral Taylor-Green vortex on $[0,2\pi]^3$, $2/3$ dealiasing, RK4 with an
+integrating factor, $dt=0.01$, $T=10$. It tracks $\|u\|_q^p$ on the Serrin line for $(p,q)=(8,4),(4,6),(2,\infty)$ and their
+running integrals, $\|u\|_3$, $\|\omega\|_\infty$ and its integral, energy and enstrophy; grid norms. It is evidence about one
+smooth, resolved flow and nothing about blow-up or regularity.
+
+\emph{Resolution.} Fraction of spectral energy in the outer 20\% of the retained shell at $T=10$: $\nu=1/400$: $N=32$:
+$0.21$; $N=64$: $0.016$ (peak enstrophy 653 at $N=32$ against 551 at $N=64$: \textbf{not} resolved, not used). $\nu=1/200$:
+$N=48$: $0.0059$; $N=64$: $0.0011$. At $\nu=1/200$, $N=48$ and $N=64$ agree:
+{\small
+\begin{longtable}{@{}rrrrrrrrr@{}}
+\toprule
+$t$ & energy & enstrophy & $\|u\|_3$ & $\|\omega\|_\infty$ & $\int\|u\|_4^8$ & $\int\|u\|_6^4$ & $\int\|u\|_\infty^2$ &
+  $\int\|\omega\|_\infty$ \\
+\midrule\endhead
+0 & 31.006 & 93.02 & 3.4447 & 2.00 & 0 & 0 & 0 & 0 \\
+2 & 28.941 & 127.42 & 3.2089 & 1.712 & 1266.4 & 11.09 & 1.804 & 3.30 \\
+4 & 25.434 & 229.35 & 2.9673 & 5.66 & 1859.4 & 18.29 & 3.28 & 9.64 \\
+6 & 19.765 & 317.31 & 2.6461 & 10.154 & 2148.0 & 23.25 & 4.652 & 28.83 \\
+8 & 13.927 & 252.97 & 2.2239 & 5.49 & 2243.9 & 26.12 & 5.736 & 44.09 \\
+10 & 9.707 & 175.64 & 1.8596 & 5.039 & 2266.9 & 27.51 & 6.414 & 54.60 \\
+\bottomrule
+\end{longtable}}
+($N=64$ values; the log \lean{numerics/tg64_nu005.log} reports the same final integrals.) Energy, $\|u\|_3$,
+$\int\|u\|_4^8$ and $\int\|u\|_6^4$ agree between $N=48$ and $N=64$ to about three or four digits; $\|\omega\|_\infty$ and
+its integral agree only to about 8\% and 4\% (the sup norm converges slowest). All detector integrals stay finite and
+smooth. That is what a smooth viscous decaying flow does, and it is not evidence for \lean{SerrinBound}: the open step
+quantifies over \emph{all} solutions, and one resolved run is one of them. Ram\'{\i}rez and Protas~\cite{RamirezProtas2026}
+report a systematic variational search for flows with large values of these integrals on the torus and detect no unbounded
+growth (abstract read). Recorded output, not re-run for the LaTeX edition; the table was compared with the recorded JSON
+output on 2026-12-08.
+
+%% =====================================================================================================================
+\renewcommand{\refname}{Appendix C. References}
+\phantomsection\addcontentsline{toc}{section}{Appendix C. References}
+\begingroup\sloppy
+\small
+\noindent Entries without a note to the contrary were each checked against the source named in their note on 2026-12-07;
+entries noted ``Added in the LaTeX edition'' name software or repositories that the text names without a list entry in the
+Markdown edition. Where a note says the data come from a reference list, the paper itself was not opened.
+\bibliographystyle{plainurl}
+\bibliography{guid-v9-navier-stokes}
+\endgroup
+
+\end{document}
