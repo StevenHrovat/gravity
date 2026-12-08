@@ -1,0 +1,177 @@
+% Bibliography of "GUID v9: Load-Bearing Clauses in the Formal Navier-Stokes Statement", docs/guid-v9/guid-v9-navier-stokes.tex.
+% Entries 1:1 with the reference list of guid-v9-navier-stokes.md (Revision 3; each checked against the source named in its
+% note, 2026-12-07). Entries whose note says "Added in the LaTeX edition" name software or repositories that the Markdown
+% text names without a list entry. The provenance notes of the Markdown (what was read, what was taken from a reference
+% list) are kept verbatim in substance; they are part of the citation. Strictly ASCII (tools/scrub-scan.sh); accents as
+% TeX macros, printed as in D6.
+
+@misc{Fefferman,
+  author       = {C. L. Fefferman},
+  title        = {Existence and smoothness of the {Navier-Stokes} equation},
+  howpublished = {Clay Mathematics Institute, official problem description, with errata on the last page},
+  url          = {https://www.claymath.org/wp-content/uploads/2022/06/navierstokes.pdf},
+  note         = {Text read from a local copy; the errata sentence on pressure periodicity is quoted from it}
+}
+
+@misc{FormalConjectures,
+  author       = {{google-deepmind}},
+  title        = {formal-conjectures},
+  howpublished = {GitHub repository (Apache~2.0); \nolinkurl{FormalConjectures/Millennium/NavierStokes.lean}, byte-identical at
+                  \nolinkurl{28503fd}, \nolinkurl{590d934} and \nolinkurl{main} at \nolinkurl{599cfdf}; pull request \#9623;
+                  issues \#9622 and \#5470},
+  url          = {https://github.com/google-deepmind/formal-conjectures},
+  note         = {Pull request and issue states, and the file identity at the three commits, checked through the GitHub API
+                  and raw file downloads on 2026-12-08}
+}
+
+@misc{OpenAINSE,
+  author       = {{openai}},
+  title        = {{NavierStokesAndEuler}},
+  howpublished = {GitHub repository, commit \nolinkurl{8937a8f4cbc7abaab5e9e97d1cc7f5d2319d9538}},
+  url          = {https://github.com/openai/NavierStokesAndEuler},
+  note         = {Added in the LaTeX edition: the commit cited by the \texttt{formal\_proof} attribute of the formal-conjectures
+                  file at \nolinkurl{28503fd}; the repository itself was not read for this paper}
+}
+
+@article{Leray1934,
+  author       = {J. Leray},
+  title        = {Sur le mouvement d'un liquide visqueux emplissant l'espace},
+  journal      = {Acta Math.},
+  volume       = {63},
+  year         = {1934},
+  pages        = {193--248},
+  note         = {Bibliographic data from Seregin's reference lists (arXiv:1104.3615 and arXiv:1101.1869); the paper itself
+                  was not opened}
+}
+
+@article{Kato1984,
+  author       = {T. Kato},
+  title        = {Strong {$L^p$}-solutions of the {Navier-Stokes} equation in {$\mathbb{R}^m$}, with applications to weak
+                  solutions},
+  journal      = {Math. Z.},
+  volume       = {187},
+  year         = {1984},
+  pages        = {471--480},
+  note         = {Bibliographic data from Seregin's reference lists (arXiv:1104.3615 and arXiv:1101.1869); the paper
+                  itself was not opened}
+}
+
+@article{KiselevLadyzhenskaya1957,
+  author       = {A. A. Kiselev and O. A. Ladyzhenskaya},
+  title        = {On the existence and uniqueness of the solution of the nonstationary problem for a viscous, incompressible
+                  fluid},
+  journal      = {Izv. Akad. Nauk SSSR Ser. Mat.},
+  volume       = {21},
+  year         = {1957},
+  pages        = {655--680},
+  note         = {MathSciNet MR0100448; Math-Net.Ru record}
+}
+
+@article{Prodi1959,
+  author       = {G. Prodi},
+  title        = {Un teorema di unicit\`a per le equazioni di {Navier-Stokes}},
+  journal      = {Ann. Mat. Pura Appl. (4)},
+  volume       = {48},
+  year         = {1959},
+  pages        = {173--182},
+  note         = {MathSciNet MR0126088}
+}
+
+@article{Serrin1962,
+  author       = {J. Serrin},
+  title        = {On the interior regularity of weak solutions of the {Navier-Stokes} equations},
+  journal      = {Arch. Rational Mech. Anal.},
+  volume       = {9},
+  year         = {1962},
+  pages        = {187--195},
+  note         = {Springer record; MathSciNet MR0136885}
+}
+
+@article{ESS2003,
+  author       = {L. Escauriaza and G. A. Seregin and V. {\v{S}}ver{\'a}k},
+  title        = {{$L_{3,\infty}$}-solutions of {Navier-Stokes} equations and backward uniqueness},
+  journal      = {Russian Math. Surveys},
+  volume       = {58},
+  year         = {2003},
+  pages        = {211--250},
+  note         = {Bibliographic data from the reference list of arXiv:1101.1869; the paper itself was not opened}
+}
+
+@article{Seregin2012,
+  author       = {G. Seregin},
+  title        = {A certain necessary condition of potential blow up for {Navier-Stokes} equations},
+  journal      = {Comm. Math. Phys.},
+  volume       = {312},
+  year         = {2012},
+  pages        = {833--845},
+  url          = {https://arxiv.org/abs/1104.3615},
+  note         = {arXiv:1104.3615. Abstract and Theorem~1.1 read; Springer record read}
+}
+
+@misc{Seregin2011,
+  author       = {G. Seregin},
+  title        = {Necessary conditions of potential blow up for {Navier-Stokes} equations},
+  howpublished = {arXiv:1101.1869},
+  year         = {2011},
+  url          = {https://arxiv.org/abs/1101.1869},
+  note         = {Scaling (1.11) and bounds (1.5), (1.8) read}
+}
+
+@misc{RamirezProtas2026,
+  author       = {E. Ram{\'\i}rez and B. Protas},
+  title        = {The {Ladyzhenskaya-Prodi-Serrin} conditions and the search for extreme behavior in {3D} {Navier-Stokes}
+                  flows},
+  howpublished = {arXiv:2604.13338},
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2604.13338},
+  note         = {Abstract read}
+}
+
+@misc{OpenAI2026,
+  author       = {{OpenAI}},
+  title        = {On the {Navier-Stokes} {Millennium} {Prize} {Problem}},
+  howpublished = {Web page},
+  month        = "8~" # sep,
+  year         = {2026},
+  url          = {https://openai.com/index/navier-stokes-solution/},
+  note         = {Page read}
+}
+
+@misc{Bastounis2026,
+  author       = {A. Bastounis and F. Circelli and A. C. Hansen},
+  title        = {{Navier-Stokes} lost in translation: {Why} {Lean} verification of {AI} autoformalisation does not guarantee
+                  correct natural language proofs},
+  howpublished = {arXiv:2610.08144},
+  year         = {2026},
+  url          = {https://arxiv.org/abs/2610.08144},
+  note         = {Abstract read; title as on arXiv (checked 2026-12-08)}
+}
+
+@misc{AlpogeBuckmaster2026,
+  author       = {L. Alp{\"o}ge and T. Buckmaster},
+  title        = {Finite-time blow-up for the {Navier-Stokes} equations},
+  howpublished = {Preprint, 79~pp.},
+  year         = {2026},
+  url          = {https://github.com/tristanbuckmaster/navier-stokes},
+  note         = {Version of 20~November 2026. Abstract and README read}
+}
+
+@misc{Mathlib,
+  author       = {{The Mathlib Community}},
+  title        = {Mathlib, the {Lean} mathematical library},
+  howpublished = {GitHub repository \nolinkurl{leanprover-community/mathlib4}; Part~B uses \nolinkurl{v4.34.0}},
+  url          = {https://github.com/leanprover-community/mathlib4},
+  note         = {Added in the LaTeX edition (named throughout the Markdown)}
+}
+
+@misc{HrovatD6,
+  author       = {S. Hrovat},
+  title        = {{Grand Unified Information Duality v8: The Millennium Prize Problem type as seen through DMP, with certified
+                  settling}},
+  howpublished = {Draft~6, \nolinkurl{docs/paper/D6} of the repository \nolinkurl{StevenHrovat/gravity}; the Navier-Stokes
+                  modules in \nolinkurl{docs/mass-gap/formal} at \nolinkurl{d0593d0}},
+  month        = "26~" # nov,
+  year         = {2026},
+  url          = {https://github.com/StevenHrovat/gravity},
+  note         = {Added in the LaTeX edition (named in Appendix~A of the Markdown)}
+}

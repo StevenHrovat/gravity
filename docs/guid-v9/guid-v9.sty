@@ -1,0 +1,83 @@
+% guid-v9.sty -- shared preamble of the GUID v9 standalone papers (GRH/ERH, Navier-Stokes, ...).
+% House style follows GUID v8 Draft 6 (docs/paper/D6/latex/guid-v8-D6.tex): article, 10pt, A4, Latin Modern, 2.2cm margins,
+% no paragraph indent, the same package set and the same bold status marks. Added for v9: amsthm environments, notation
+% macros, a Lean-identifier macro and BibTeX (plainurl) in place of D6's hand-set reference list.
+% Keep this file and every v9 .tex strictly ASCII (accents as \"o, \'e, ...): tools/scrub-scan.sh rejects German letters.
+% Released under the Apache License 2.0, like the rest of the repository.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{guid-v9}[2026/12/08 GUID v9 shared preamble]
+
+% ---- D6 base (same packages, same options) -------------------------------------------------------------------------
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{lmodern}
+\RequirePackage[margin=2.2cm]{geometry}
+\RequirePackage{amsmath,amssymb}
+\RequirePackage{booktabs,longtable,array}
+\RequirePackage{enumitem}
+\RequirePackage{alltt}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{xurl}
+\RequirePackage{doi}
+\setlength{\emergencystretch}{6em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5ex}
+\setcounter{tocdepth}{2}
+% Ragged-right paragraph column for the claim tables (narrow columns full of Lean names).
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---- Theorem environments (v9 addition; D6 sets claims as bold-labelled paragraphs) -------------------------------------
+% One counter per section, shared by all numbered environments, so "Theorem 3.4" and "Lemma 3.5" are in reading order.
+\RequirePackage{amsthm}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+% An open step is never a theorem: it is a named statement that nobody has proved. Numbered O1, O2, ...
+\newtheorem{openstep}{Open step}
+\renewcommand{\theopenstep}{O\arabic{openstep}}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---- Status marks (as in D6 and in the v9 Markdown) ---------------------------------------------------------------------
+\newcommand{\mLean}{\textbf{[Lean]}}             % machine-checked in the paper's own Lean project, standard axioms only
+\newcommand{\mLeanFC}{\textbf{[Lean-FC]}}        % machine-checked in the formal-conjectures contributions
+\newcommand{\mExternal}{\textbf{[external]}}     % proved by others, not formalised here, used only as a named hypothesis
+\newcommand{\mClassical}{\textbf{[classical]}}   % textbook mathematics, not formalised here
+\newcommand{\mNumerical}{\textbf{[numerical]}}   % computed, not a proof
+\newcommand{\mOpen}{\textbf{[open]}}             % not proved, and not refuted, by anyone
+\newcommand{\mChecked}{\textbf{[checked locally]}} % verified on our machine
+% \status{...} sets the marks of a statement flush right on its first line.
+\newcommand{\status}[1]{\hfill{\normalfont\small #1}\par}
+
+% ---- Lean identifiers and code --------------------------------------------------------------------------------------
+% \lean{erh_rat_iff_rh}: upright typewriter (also inside italic theorem bodies), breakable only after . / _ : and
+% before a capital is not allowed (unlike xurl's anywhere-breaks for real URLs); underscores need no escaping.
+\DeclareUrlCommand\lean{\Urlmuskip=0mu\relax\def\UrlFont{\normalfont\ttfamily}\def\UrlBreaks{\do\.\do\_\do\/\do\:\do\,}\def\UrlBigBreaks{}}
+% Displayed Lean: \begin{leancode} ... \end{leancode}; alltt keeps \commands and $math$ live, so Unicode stays out of the source.
+\newenvironment{leancode}{\par\small\begin{alltt}}{\end{alltt}\par}
+
+% ---- Notation ---------------------------------------------------------------------------------------------------------
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\OK}[1]{\mathcal{O}_{#1}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\half}{\tfrac12}
+\newcommand{\tz}{\mathcal{T}}                     % the trivial-zero set of a character
+\newcommand{\strip}{\{0<\Re s<1\}}
+
+% ---- Front matter helpers -------------------------------------------------------------------------------------------
+% \disclaimer{...}: D6's centred, small, italic status line under the title.
+\newcommand{\disclaimer}[1]{\begin{center}\small\emph{#1}\end{center}}
+% Unnumbered section that still appears in the table of contents (D6 style).
+\newcommand{\usection}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\endinput
