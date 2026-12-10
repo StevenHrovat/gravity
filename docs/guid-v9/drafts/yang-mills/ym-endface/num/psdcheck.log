@@ -1,0 +1,3 @@
+eps=0: min eig K/max = 1.360e-03  (K1 min 8.21e-02, K2 min 1.66e-02)
+eps=0.2: min eig K/max = 1.283e-03  (K1 min 8.21e-02, K2 min 1.66e-02)
+eps=0.6: min eig K/max = 1.024e-03  (K1 min 8.21e-02, K2 min 1.66e-02)

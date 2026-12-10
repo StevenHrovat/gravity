@@ -1,0 +1,26 @@
+/workspace/ym-endface/NoFixedPoint.lean:89:4: warning: The namespace `NoFixedPoint` is duplicated in the declaration `V9YM.NoFixedPoint.NoFixedPoint`.
+
+Note: This linter can be disabled with `set_option linter.dupNamespace false`
+/workspace/ym-endface/NoFixedPoint.lean:181:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/workspace/ym-endface/NoFixedPoint.lean:182:9: error: Tactic `rcases` failed: `right✝ : ∀ (θ η : ℕ → ℝ),
+  (∀ (j : ℕ), η j ≤ δ / 2) →
+    a ≤ θ 0 →
+      (∀ (j : ℕ), a ≤ θ j → θ j ≤ b → τ (θ j) - η j ≤ θ (j + 1)) →
+        ∃ J ≤ ⌈(b - a) / (δ / 2)⌉₊ + 1, b < θ J` is not an inductive datatype
+'V9YM.NoFixedPoint.uniformStep_of_noFixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.cross_of_noFixedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.cross_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.cross_pi_div_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.monotone_angle_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.rising_not_enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.fixedPoint_of_no_crossing' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.arctan_sqrt_two_sub_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.handover_inputs_of_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.NoFixedPoint.neutral_floor' depends on axioms: [propext, Classical.choice, Quot.sound]

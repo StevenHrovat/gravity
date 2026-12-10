@@ -1,0 +1,5 @@
+# ordered layer2, eps=0.2, delta=0: gaps inside F-even & Z2'-even sector (symmetric vacuum projected)
+ms= 6: g_odd(Z2'-even)=0.3342 g_even(F-even,Z2'-even)=1.4279
+ms= 8: g_odd(Z2'-even)=0.3343 g_even(F-even,Z2'-even)=1.4280
+ms=10: g_odd(Z2'-even)=0.3343 g_even(F-even,Z2'-even)=1.4280
+ms=12: g_odd(Z2'-even)=0.3343 g_even(F-even,Z2'-even)=1.4281

@@ -1,0 +1,340 @@
+V9YM.handoverSideRunning_univ_iff
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.handoverSide_iff_forall_running
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.handoverSideRunning_anti
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSideRunning]
+V9YM.handoverSideRunning_empty
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.handoverSide_mono_factor
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.handoverSide_cutoff_restrict
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide]
+V9YM.ratio_le_of_cert
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.cert_of_ratio_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.exp_neg_three_log
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.log_lt_three_log
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.three_boxes_seam_num'
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.slabRatio_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide]
+V9YM.card_open_of_handoverSide
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide]
+V9YM.card_concl_of_handoverSide
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide]
+V9YM.boxRatio_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, ProofPhase.Unified.SeamDefect]
+V9YM.card_open_of_handoverSide_seam
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, ProofPhase.Unified.SeamDefect]
+V9YM.card_concl_of_handoverSide_seam
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, ProofPhase.Unified.SeamDefect]
+V9YM.sec0N_ordered
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.secN_ordered
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.norm_secN_ordered
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.cert_ordered_iff
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.threshold_eq
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.handoverSide_ordered_iff
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.handoverSide_uniform
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.frozen_separates
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.card
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.card_holds
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide]
+V9YM.hasSum_tail
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.tail_mono
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.oneBoxSum_of_paths
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[V9YM.PathDominated, V9YM.PathSumBelow]
+V9YM.sum_le_shells
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.d_mul_rho_lt_one
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.pathDominated_of_handoverSide
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, V9YM.InfluenceByPaths]
+V9YM.oneBoxSum_of_handoverSide
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, V9YM.InfluenceByPaths, V9YM.PathSumBelow]
+V9YM.chain_shell_card
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.exp_half_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.rho_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.chain_pathSumBelow
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.chain_oneBoxSum_of_handoverSide
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, V9YM.InfluenceByPaths]
+V9YM.fineOneBox_of_paths
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, V9YM.FineStructureByPaths, V9YM.GridPathSum]
+V9YM.cube_pathSum_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.depth_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.boxReach_cube_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.sum_cyc_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.hy_num
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.cube_pathSumBelow
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.univ_pathSumBelow
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.box_exists
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.gridPathSum_closed
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.fineOneBox_of_handoverSide_identification
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, V9YM.FineStructureByPaths]
+V9YM.rho_ge
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.cyc_one_eq
+  axioms:  #[propext, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.siteDist_single
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.not_pathSumBelow_single
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.cyc_le_natAbs
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.mul_cyc_block_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.cyc_le_mul_cyc_block
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.cellGeometry_blockCell
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.gaugeSpec_congr
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.wilsonBoxSpec_influence_zero
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.blockCell_influence_zero
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.fineStructureByPaths_of_shell
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[V9YM.WilsonShellByPathsAll]
+V9YM.shell_sub_cubeX
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.cube_shell_oneBoxSum
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.fineOneBox_of_shellBound
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[V9YM.WilsonShellBound]
+V9YM.fineOneBox_of_shellBound_linear
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[V9YM.WilsonShellBound]
+V9YM.isInfluenceBoundOn_mono
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.sum_tail_le
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.shellBound_of_paths
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, V9YM.WilsonShellByPaths]
+V9YM.fineOneBox_of_handoverSide_shellPaths
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, V9YM.WilsonShellByPaths]
+V9YM.secN_two
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.sec0N_two
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.twistMean_influence
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+V9YM.chain_twistMean_influence
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide]
+ProofPhase.OneBox2.wilsonBoxSpec_covariant
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+ProofPhase.OneBox2.fineOneBox_of_wilsonOneBox
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.OneBox2.WilsonOneBox]
+ProofPhase.Unified.handoverSide_iff
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+ProofPhase.Unified.handoverSideRunning_of_handoverSide
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide]
+ProofPhase.Unified.O1_slab_of_handover
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide]
+ProofPhase.Unified.O1_box_of_handover_seam
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSide, ProofPhase.Unified.SeamDefect]
+ProofPhase.Unified.O1_box_of_floors
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]
+ProofPhase.Unified.O1_slab_running
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSideRunning, ProofPhase.Unified.RemnantMass]
+ProofPhase.Unified.O1_box_running
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.HandoverSideRunning, ProofPhase.Unified.SeamDefect, ProofPhase.Unified.RemnantMass]
+ProofPhase.Unified.ymOneBox_of_split
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[ProofPhase.Unified.ElectricSide, ProofPhase.Unified.JoinLoss]
+ProofPhase.API.YangMills.problem
+  axioms:  #[propext, Classical.choice, Quot.sound]
+  restsOn: #[]
+  hypsOn:  #[]

@@ -1,0 +1,5 @@
+'V9YM.WilsonLocal.linkInf_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.WilsonLocal.half_tanh_two_le_tanh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.WilsonLocal.area_break' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.WilsonLocal.selfdual_inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.WilsonLocal.column_fails' depends on axioms: [propext, Classical.choice, Quot.sound]

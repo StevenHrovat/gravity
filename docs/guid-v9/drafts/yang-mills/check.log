@@ -1,0 +1,9 @@
+  hypsOn:  #[]
+✔ [9085/9086] Built V9YM (4.2s)
+Build completed successfully (9086 jobs).
+depmap.log: 85 declarations; non-standard axioms or sorry:
+  none
+nodes 493, edges 2228
+{"nodes": 493, "edges": 2228, "redundant": 1221, "reduced": 1007, "check": "networkx.transitive_reduction agrees"}
+431 1919 906 1013 470 networkx agrees
+no sorry/axiom/native_decide in sources

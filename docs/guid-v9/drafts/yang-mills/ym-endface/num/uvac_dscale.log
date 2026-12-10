@@ -1,0 +1,5 @@
+# critical layer2 + field delta (unique vacuum, Z2' explicitly broken), eps=0.2: g_even vs delta, ms=10,12,14
+delta=0.3: g_odd=0.3392 | ms=10: 1.4223  ms=12: 1.4223  ms=14: 1.4223
+delta=0.1: g_odd=0.3443 | ms=10: 1.1905  ms=12: 1.1901  ms=14: 1.1871
+delta=0.03: g_odd=0.3484 | ms=10: 0.4771  ms=12: 0.5445  ms=14: 0.5942
+delta=0.01: g_odd=0.3508 | ms=10: 0.1747  ms=12: 0.1962  ms=14: 0.2196

@@ -1,0 +1,29 @@
+# single layer gamma=0.25 J=0.05: Kt=2g=0.5 Ks=2J=0.1
+m=4 (N=16)
+  n=1: global c_full=0.7165 c_even(neutral)=0.3071 c_odd(flux, sup-norm)=0.7165 | local: even_w2=0.2525 even_w3=0.2772 full_s0=0.5609
+  n=2: global c_full=0.4212 c_even(neutral)=0.0813 c_odd(flux, sup-norm)=0.4212 | local: even_w2=0.0641 even_w3=0.0763 full_s0=0.3159
+  n=3: global c_full=0.2394 c_even(neutral)=0.0224 c_odd(flux, sup-norm)=0.2394 | local: even_w2=0.0164 even_w3=0.0209 full_s0=0.1780
+  n=4: global c_full=0.1352 c_even(neutral)=0.0061 c_odd(flux, sup-norm)=0.1352 | local: even_w2=0.0042 even_w3=0.0057 full_s0=0.1003
+  n=6: global c_full=0.0430 c_even(neutral)=0.0005 c_odd(flux, sup-norm)=0.0430 | local: even_w2=0.0003 even_w3=0.0004 full_s0=0.0319
+  n=8: global c_full=0.0137 c_even(neutral)=0.0000 c_odd(flux, sup-norm)=0.0137 | local: even_w2=0.0000 even_w3=0.0000 full_s0=0.0101
+m=6 (N=64)
+  n=1: global c_full=0.8134 c_even(neutral)=0.4596 c_odd(flux, sup-norm)=0.8134 | local: even_w2=0.2584 even_w3=0.2835 full_s0=0.5613
+  n=2: global c_full=0.5046 c_even(neutral)=0.1385 c_odd(flux, sup-norm)=0.5046 | local: even_w2=0.0679 even_w3=0.0810 full_s0=0.3164
+  n=3: global c_full=0.2914 c_even(neutral)=0.0395 c_odd(flux, sup-norm)=0.2914 | local: even_w2=0.0181 even_w3=0.0233 full_s0=0.1785
+  n=4: global c_full=0.1654 c_even(neutral)=0.0116 c_odd(flux, sup-norm)=0.1654 | local: even_w2=0.0049 even_w3=0.0067 full_s0=0.1007
+  n=6: global c_full=0.0528 c_even(neutral)=0.0010 c_odd(flux, sup-norm)=0.0528 | local: even_w2=0.0004 even_w3=0.0006 full_s0=0.0321
+  n=8: global c_full=0.0168 c_even(neutral)=0.0001 c_odd(flux, sup-norm)=0.0168 | local: even_w2=0.0000 even_w3=0.0000 full_s0=0.0102
+m=8 (N=256)
+  n=1: global c_full=0.8741 c_even(neutral)=0.5372 c_odd(flux, sup-norm)=0.8741 | local: even_w2=0.2592 even_w3=0.2843 full_s0=0.5613
+  n=2: global c_full=0.5700 c_even(neutral)=0.1755 c_odd(flux, sup-norm)=0.5700 | local: even_w2=0.0685 even_w3=0.0818 full_s0=0.3164
+  n=3: global c_full=0.3345 c_even(neutral)=0.0522 c_odd(flux, sup-norm)=0.3345 | local: even_w2=0.0184 even_w3=0.0237 full_s0=0.1785
+  n=4: global c_full=0.1908 c_even(neutral)=0.0159 c_odd(flux, sup-norm)=0.1908 | local: even_w2=0.0050 even_w3=0.0069 full_s0=0.1008
+  n=6: global c_full=0.0610 c_even(neutral)=0.0015 c_odd(flux, sup-norm)=0.0610 | local: even_w2=0.0004 even_w3=0.0006 full_s0=0.0321
+  n=8: global c_full=0.0194 c_even(neutral)=0.0001 c_odd(flux, sup-norm)=0.0194 | local: even_w2=0.0000 even_w3=0.0001 full_s0=0.0102
+m=10 (N=1024)
+  n=1: global c_full=0.9138 c_even(neutral)=0.6276 c_odd(flux, sup-norm)=0.9138 | local: even_w2=0.2594 even_w3=0.2844 full_s0=0.5613
+  n=2: global c_full=0.6233 c_even(neutral)=0.2220 c_odd(flux, sup-norm)=0.6233 | local: even_w2=0.0686 even_w3=0.0819 full_s0=0.3164
+  n=3: global c_full=0.3717 c_even(neutral)=0.0689 c_odd(flux, sup-norm)=0.3717 | local: even_w2=0.0185 even_w3=0.0238 full_s0=0.1785
+  n=4: global c_full=0.2131 c_even(neutral)=0.0212 c_odd(flux, sup-norm)=0.2131 | local: even_w2=0.0051 even_w3=0.0070 full_s0=0.1008
+  n=6: global c_full=0.0683 c_even(neutral)=0.0020 c_odd(flux, sup-norm)=0.0683 | local: even_w2=0.0004 even_w3=0.0006 full_s0=0.0321
+  n=8: global c_full=0.0218 c_even(neutral)=0.0002 c_odd(flux, sup-norm)=0.0218 | local: even_w2=0.0000 even_w3=0.0001 full_s0=0.0102

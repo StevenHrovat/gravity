@@ -1,0 +1,42 @@
+/workspace/ym-endface/Pipeline.lean:101:27: warning: Variable name `l` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _l
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/ym-endface/Pipeline.lean:314:29: error: Invalid argument name `Xf` for function `reducedInput`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `N`: X̵f̵N̲
+  • `ι`: X̵f̵ι̲
+  • `Ff`: X̵F̲f
+  • `K`: X̵f̵K̲
+  • `hK`: X̵f̵h̲K̲
+  • `hs`: X̵f̵h̲s̲
+  • `d`: X̵f̵d̲
+  • `hd0`: X̵f̵h̲d̲0̲
+  • `hd`: X̵f̵h̲d̲
+  • `chain`: X̵f̵c̲h̲a̲i̲n̲
+/workspace/ym-endface/Pipeline.lean:333:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (HFace H m)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/workspace/ym-endface/Pipeline.lean:332:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/workspace/ym-endface/Pipeline.lean:367:2: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'V9YM.Pipeline.twistCert_Kz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Pipeline.uniform_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Pipeline.handoverSide_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Pipeline.not_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Pipeline.uniform_bound_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Pipeline.card_of_window' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'V9YM.Pipeline.thick_bound' does not depend on any axioms
+'V9YM.Pipeline.Espat_flip' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+/workspace/ym-endface/Pipeline.lean:404:14: error(lean.unknownIdentifier): Unknown constant `V9YM.Pipeline.instFintypeSubtypeMemSubgroupSU2H2`

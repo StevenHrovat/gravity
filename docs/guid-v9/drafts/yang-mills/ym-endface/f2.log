@@ -1,0 +1,29 @@
+/workspace/ym-endface/FluxCard.lean:103:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/workspace/ym-endface/FluxCard.lean:108:38: warning: Variable name `hγ` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hγ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/ym-endface/FluxCard.lean:147:8: warning: This simp argument is unused:
+  Finset.sum_boole
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'V9YM.Flux.eflux_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Flux.handoverAt_of_singleChannel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Flux.fluxBranch_of_handoverAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Flux.fluxCard_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Flux.Kz_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Flux.flux_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Flux.fluxRatio_Kz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Flux.twistCert_iff_fluxRatio' depends on axioms: [propext, Classical.choice, Quot.sound]

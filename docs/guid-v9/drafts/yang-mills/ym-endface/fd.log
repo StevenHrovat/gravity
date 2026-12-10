@@ -1,0 +1,6 @@
+'V9YM.Defect.defectRatio_le_tb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Defect.tb_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Defect.card_of_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Defect.Kz_label_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Defect.Kz_no_label_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Defect.Kz_defect_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]

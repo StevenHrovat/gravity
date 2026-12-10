@@ -1,0 +1,13 @@
+/workspace/ym-endface/GenCard.lean:85:33: warning: Variable name `hu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'V9YM.GenCard.slabRatio_le_u' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.GenCard.card_open_of_handoverAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.GenCard.card_concl_of_handoverAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.GenCard.card_holds_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.GenCard.seven_cube_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.GenCard.handoverAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.GenCard.card_of_window_u' depends on axioms: [propext, Classical.choice, Quot.sound]

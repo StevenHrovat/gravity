@@ -1,0 +1,21 @@
+# gaps gamma=0.25 J=0.05  (g_odd=flux, g_even=singlet first excited, g_even2=second)
+m= 4 N=16: g_odd=0.5733 g_even=1.2984 g_even2=1.5755 ratio_even/odd=2.265
+m= 6 N=64: g_odd=0.5720 g_even=1.2173 g_even2=1.4108 ratio_even/odd=2.128
+m= 8 N=256: g_odd=0.5719 g_even=1.1862 g_even2=1.3172 ratio_even/odd=2.074
+m=10 N=1024: g_odd=0.5719 g_even=1.1713 g_even2=1.2635 ratio_even/odd=2.048
+m=11 N=2048: g_odd=0.5719 g_even=1.1666 g_even2=1.2452 ratio_even/odd=2.040
+m=12 N=4096: g_odd=0.5719 g_even=1.1630 g_even2=1.2307 ratio_even/odd=2.034
+# gaps gamma=0.25 J=0.1  (g_odd=flux, g_even=singlet first excited, g_even2=second)
+m= 4 N=16: g_odd=0.3909 g_even=1.1579 g_even2=1.6776 ratio_even/odd=2.962
+m= 6 N=64: g_odd=0.3761 g_even=0.9575 g_even2=1.3654 ratio_even/odd=2.546
+m= 8 N=256: g_odd=0.3730 g_even=0.8721 g_even2=1.1750 ratio_even/odd=2.338
+m=10 N=1024: g_odd=0.3722 g_even=0.8287 g_even2=1.0575 ratio_even/odd=2.226
+m=11 N=2048: g_odd=0.3721 g_even=0.8147 g_even2=1.0154 ratio_even/odd=2.190
+m=12 N=4096: g_odd=0.3720 g_even=0.8039 g_even2=0.9809 ratio_even/odd=2.161
+# gaps gamma=0.25 J=0.15  (g_odd=flux, g_even=singlet first excited, g_even2=second)
+m= 4 N=16: g_odd=0.2508 g_even=1.1617 g_even2=1.8622 ratio_even/odd=4.631
+m= 6 N=64: g_odd=0.2082 g_even=0.8302 g_even2=1.4265 ratio_even/odd=3.988
+m= 8 N=256: g_odd=0.1905 g_even=0.6666 g_even2=1.1464 ratio_even/odd=3.498
+m=10 N=1024: g_odd=0.1820 g_even=0.5731 g_even2=0.9636 ratio_even/odd=3.148
+m=11 N=2048: g_odd=0.1795 g_even=0.5407 g_even2=0.8954 ratio_even/odd=3.013
+m=12 N=4096: g_odd=0.1776 g_even=0.5145 g_even2=0.8381 ratio_even/odd=2.897

@@ -1,0 +1,2 @@
+'V9YM.DefectCard.defectChannel_concl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.DefectCard.defectCard_holds' depends on axioms: [propext, Classical.choice, Quot.sound]

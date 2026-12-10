@@ -1,0 +1,26 @@
+J=0.0 gamma=0.25
+  m= 6 n=2: pair-sup=0.8621 | eflux_S1=0.2136 eflux_S2=0.4085 eflux_all=0.8621 | C_S1=4.04 C_S2=2.11 C_all=1.00
+  m= 6 n=4: pair-sup=0.2672 | eflux_S1=0.0456 eflux_S2=0.0910 eflux_all=0.2672 | C_S1=5.86 C_S2=2.94 C_all=1.00
+  m= 6 n=8: pair-sup=0.0125 | eflux_S1=0.0021 eflux_S2=0.0042 eflux_all=0.0125 | C_S1=6.00 C_S2=3.00 C_all=1.00
+  m= 8 n=2: pair-sup=0.9397 | eflux_S1=0.2136 eflux_S2=0.4085 eflux_all=0.9397 | C_S1=4.40 C_S2=2.30 C_all=1.00
+  m= 8 n=4: pair-sup=0.3497 | eflux_S1=0.0456 eflux_S2=0.0910 eflux_all=0.3497 | C_S1=7.67 C_S2=3.84 C_all=1.00
+  m= 8 n=8: pair-sup=0.0166 | eflux_S1=0.0021 eflux_S2=0.0042 eflux_all=0.0166 | C_S1=8.00 C_S2=4.00 C_all=1.00
+  m=10 n=2: pair-sup=0.9742 | eflux_S1=0.2136 eflux_S2=0.4085 eflux_all=0.9742 | C_S1=4.56 C_S2=2.38 C_all=1.00
+  m=10 n=4: pair-sup=0.4271 | eflux_S1=0.0456 eflux_S2=0.0910 eflux_all=0.4271 | C_S1=9.37 C_S2=4.69 C_all=1.00
+  m=10 n=8: pair-sup=0.0208 | eflux_S1=0.0021 eflux_S2=0.0042 eflux_all=0.0208 | C_S1=10.00 C_S2=5.00 C_all=1.00
+  m=12 n=2: pair-sup=0.9891 | eflux_S1=0.2136 eflux_S2=0.4085 eflux_all=0.9891 | C_S1=4.63 C_S2=2.42 C_all=1.00
+  m=12 n=4: pair-sup=0.4987 | eflux_S1=0.0456 eflux_S2=0.0910 eflux_all=0.4987 | C_S1=10.94 C_S2=5.48 C_all=1.00
+  m=12 n=8: pair-sup=0.0250 | eflux_S1=0.0021 eflux_S2=0.0042 eflux_all=0.0250 | C_S1=12.00 C_S2=6.00 C_all=1.00
+J=0.1 gamma=0.25
+  m= 6 n=2: pair-sup=0.9290 | eflux_S1=0.2545 eflux_S2=0.4530 eflux_all=0.8787 | C_S1=3.65 C_S2=2.05 C_all=1.06
+  m= 6 n=4: pair-sup=0.5762 | eflux_S1=0.1129 eflux_S2=0.1776 eflux_all=0.3729 | C_S1=5.10 C_S2=3.24 C_all=1.55
+  m= 6 n=8: pair-sup=0.1361 | eflux_S1=0.0629 eflux_S2=0.0747 eflux_all=0.0578 | C_S1=2.16 C_S2=1.82 C_all=2.35
+  m= 8 n=2: pair-sup=0.9758 | eflux_S1=0.2540 eflux_S2=0.4526 eflux_all=0.9494 | C_S1=3.84 C_S2=2.16 C_all=1.03
+  m= 8 n=4: pair-sup=0.7044 | eflux_S1=0.1107 eflux_S2=0.1747 eflux_all=0.4755 | C_S1=6.36 C_S2=4.03 C_all=1.48
+  m= 8 n=8: pair-sup=0.1817 | eflux_S1=0.0604 eflux_S2=0.0712 eflux_all=0.0719 | C_S1=3.01 C_S2=2.55 C_all=2.53
+  m=10 n=2: pair-sup=0.9919 | eflux_S1=0.2540 eflux_S2=0.4525 eflux_all=0.9794 | C_S1=3.91 C_S2=2.19 C_all=1.01
+  m=10 n=4: pair-sup=0.7987 | eflux_S1=0.1102 eflux_S2=0.1741 eflux_all=0.5685 | C_S1=7.25 C_S2=4.59 C_all=1.40
+  m=10 n=8: pair-sup=0.2259 | eflux_S1=0.0597 eflux_S2=0.0702 eflux_all=0.0879 | C_S1=3.78 C_S2=3.22 C_all=2.57
+  m=12 n=2: pair-sup=0.9973 | eflux_S1=0.2540 eflux_S2=0.4525 eflux_all=0.9917 | C_S1=3.93 C_S2=2.20 C_all=1.01
+  m=12 n=4: pair-sup=0.8653 | eflux_S1=0.1101 eflux_S2=0.1739 eflux_all=0.6493 | C_S1=7.86 C_S2=4.97 C_all=1.33
+  m=12 n=8: pair-sup=0.2691 | eflux_S1=0.0595 eflux_S2=0.0699 eflux_all=0.1048 | C_S1=4.52 C_S2=3.85 C_all=2.57

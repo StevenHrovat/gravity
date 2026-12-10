@@ -1,0 +1,10 @@
+m= 256 n=2: M1 N=180 mean r=1.0000 med r=1.0000 P(r>.1)=1.000 P(r>.3)=1.000 <|D|>/sqrt(m)=2.3192 <D>/m=+0.1450 sd(D)/sqrt(m)=0.5190
+m= 256 n=2: M2 N=60 mean r=0.8874 med r=0.9970 P(r>.1)=0.967 P(r>.3)=0.933 <|D|>/sqrt(m)=0.4478 <D>/m=+0.0086 sd(D)/sqrt(m)=0.5302
+m= 256 n=2: frozen Delta=140.882 r_frozen=1.0000  Delta_frozen/m=0.5503
+m= 256 n=4: M1 N=180 mean r=0.8900 med r=0.9843 P(r>.1)=0.983 P(r>.3)=0.967 <|D|>/sqrt(m)=0.3133 <D>/m=+0.0192 sd(D)/sqrt(m)=0.1860
+m= 256 n=4: M2 N=60 mean r=0.7014 med r=0.7952 P(r>.1)=0.933 P(r>.3)=0.917 <|D|>/sqrt(m)=0.1541 <D>/m=+0.0025 sd(D)/sqrt(m)=0.1826
+m= 256 n=4: frozen Delta=56.060 r_frozen=1.0000  Delta_frozen/m=0.2190
+m= 256 n=6: M1 N=180 mean r=0.4708 med r=0.4754 P(r>.1)=0.867 P(r>.3)=0.700 <|D|>/sqrt(m)=0.0758 <D>/m=+0.0035 sd(D)/sqrt(m)=0.0772
+m= 256 n=6: M2 N=60 mean r=0.4153 med r=0.3828 P(r>.1)=0.850 P(r>.3)=0.667 <|D|>/sqrt(m)=0.0618 <D>/m=+0.0009 sd(D)/sqrt(m)=0.0746
+m= 256 n=6: frozen Delta=25.202 r_frozen=1.0000  Delta_frozen/m=0.0984
+  (m=256 done in 1s)

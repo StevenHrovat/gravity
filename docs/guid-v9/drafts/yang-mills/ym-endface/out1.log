@@ -1,0 +1,34 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/workspace/ym-endface/EndFace.lean:75:83: error: unsolved goals
+X : Type u_1
+Y : Type u_2
+inst✝ : AddAction (ZMod 2) Y
+K : X → Y → ℝ
+x : X
+y : Y
+⊢ ↑(K x y) * (1 / 2) + ZMod.stdAddChar (-1) * ↑(K x (1 +ᵥ y)) * (1 / 2) =
+    ↑(K x y) * (1 / 2) + ↑(K x (1 +ᵥ y)) * (-1 / 2)
+/workspace/ym-endface/EndFace.lean:79:4: warning: This simp argument is unused:
+  show (-((1 : ZMod 2) * 1)) = 1 from rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_zero, AddChar.map_zero_eq_one, one_mul, zero_vadd, mul_one, stdAddChar_two_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/ym-endface/EndFace.lean:79:45: warning: This simp argument is unused:
+  stdAddChar_two_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [neg_zero, AddChar.map_zero_eq_one, one_mul, zero_vadd, mul_one,
+    show (-((1 : ZMod 2) * 1)) = 1 from rfl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'V9YM.EndFace.twistCertN_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.handoverSide_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.twistCertN_two_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'V9YM.EndFace.twistCertN_two_sqrt_iff' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

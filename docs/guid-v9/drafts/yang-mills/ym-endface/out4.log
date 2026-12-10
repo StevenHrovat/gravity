@@ -1,0 +1,33 @@
+/workspace/ym-endface/EndFace.lean:156:51: error: Expected type must not contain free variables
+  (if 0 + 0 = 0 then x else f x) = if 0 = 0 then if 0 = 0 then x else f x else f (if 0 = 0 then x else f x)
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+/workspace/ym-endface/EndFace.lean:156:51: error: Expected type must not contain free variables
+  (if 0 + 1 = 0 then x else f x) = if 0 = 0 then if 1 = 0 then x else f x else f (if 1 = 0 then x else f x)
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+/workspace/ym-endface/EndFace.lean:156:51: error: Expected type must not contain free variables
+  (if 1 + 0 = 0 then x else f x) = if 1 = 0 then if 0 = 0 then x else f x else f (if 0 = 0 then x else f x)
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+/workspace/ym-endface/EndFace.lean:156:51: error: Expected type must not contain free variables
+  (if 1 + 1 = 0 then x else f x) = if 1 = 0 then if 1 = 0 then x else f x else f (if 1 = 0 then x else f x)
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+/workspace/ym-endface/EndFace.lean:156:42: warning: This simp argument is unused:
+  h x
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/workspace/ym-endface/EndFace.lean:162:19: error: `simp` made no progress
+/workspace/ym-endface/EndFace.lean:168:8: warning: declaration uses `sorry`
+/workspace/ym-endface/EndFace.lean:166:8: warning: declaration uses `sorry`
+'V9YM.EndFace.twistCertN_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.handoverSide_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.twistCertN_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.twistCertN_two_sqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.card_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.HandoverSideSU2' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'V9YM.EndFace.faceAct' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
