@@ -1,0 +1,11 @@
+k	close_ms	fastClose_ms	agree
+8	0	0	true
+10	1	0	true
+12	3	0	true
+14	15	0	true
+16	71	0	true
+18	315	0	true
+20	1307	0	true
+22	5912	0	true
+200	-	12	(fast only, false)
+400	-	55	(fast only, false)
