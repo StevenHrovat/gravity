@@ -1,0 +1,11 @@
+'D6TickCount.tickCount_succ' does not depend on any axioms
+'D6TickCount.remainingUncertainty_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6TickCount.remainingUncertainty_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6TickCount.tick_count_and_uncertainty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6TickCount.tick_count_and_uncertainty_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6TickCount.certainty_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6TickCount.certainty_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6TickCount.certainty_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6TickCount.certainty_tendsto_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6TickCount.tick_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6TickCount.elecFactor_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
