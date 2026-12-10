@@ -1,7 +1,7 @@
 # GUID v9 working drafts (DRAFTS, not papers of record)
 
-**Status: working drafts.** These five folders are the GUID v9 drafts that until 2026-12-10 existed only on Moin's working box
-(`/workspace/guid-v9/<topic>`). They are committed here so they survive a box reset. Nothing here is released, reviewed, or claimed
+**Status: working drafts.** These six folders are the GUID v9 drafts that until 2026-12-10 existed only on Moin's working box
+(`/workspace/guid-v9/<topic>`; `quadratic-erh/` from `/workspace/v9-quadratic-erh`, which had no git history). They are committed here so they survive a box reset. Nothing here is released, reviewed, or claimed
 beyond what each draft's own marks say; the published v9 papers are the ones in `docs/guid-v9/` (GRH, Navier-Stokes, vBox).
 
 | Folder | Draft | Revision (from its paper.md) | One named open step |
@@ -10,6 +10,7 @@ beyond what each draft's own marks say; the published v9 papers are the ones in 
 | `bsd/` | GUID v9 / BSD: the statement checked, the card cut to its open step | Rev 2, 2026-12-06 | `HighOrderBSD` (analytic order n >= 2 gives rank n) |
 | `hodge/` | GUID v9 / Hodge: the conjecture as one submodule inclusion | Rev 1, 2026-12-06 | the Hodge conjecture itself (card is a tautology, h9.4) |
 | `p-vs-np/` | GUID v9 / P vs NP: NP vs coNP through proof complexity | Rev 1, 2026-12-05 | `CrossingCost` at every n |
+| `quadratic-erh/` | V9Quad: the Mathlib-only proof that every quadratic field's Dedekind zeta factorizes (behind ERH for quadratic fields in `../guid-v9-grh.tex`, Revision 6) | 2026-12-08 | none (proved floor; ERH for quadratic fields given the external Dirichlet statement) |
 | `poincare-sun/` | GUID v9 / Poincare and the SU(N) topological-rigidity extension | Rev 1, 2026-12-06 | `G2Rigidity`; odd N >= 5 surgery obstruction |
 
 What is copied: Lean sources, `lakefile.toml`, `lean-toolchain`, `lake-manifest.json`, `paper.md`, `check.sh`, `check.log`,
