@@ -1,0 +1,32 @@
+{
+  "table": "ec_curvedata",
+  "timestamp": "2026-12-06T04:30:54.931268",
+  "data": [
+    {
+      "id": 0,
+      "Clabel": "11a1",
+      "lmfdb_label": "11.a2",
+      "ainvs": [
+        0,
+        -1,
+        1,
+        -10,
+        -20
+      ],
+      "conductor": 11,
+      "rank": 0,
+      "analytic_rank": 0,
+      "torsion": 5,
+      "regulator": 1,
+      "sha": 1,
+      "signD": -1,
+      "absD": 161051,
+      "manin_constant": 1
+    }
+  ],
+  "start": 0,
+  "offset": 1,
+  "query": "/api/ec_curvedata/?Clabel=11a1&_format=json&_fields=Clabel,lmfdb_label,ainvs,conductor,rank,analytic_rank,torsion,regulator,sha,signD,absD,manin_constant&_offset=0",
+  "next": "/api/ec_curvedata/?Clabel=11a1&_format=json&_fields=Clabel,lmfdb_label,ainvs,conductor,rank,analytic_rank,torsion,regulator,sha,signD,absD,manin_constant&_offset=1",
+  "rec_id": "lmfdb_label"
+}
