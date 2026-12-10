@@ -16,7 +16,7 @@ What is copied: Lean sources, `lakefile.toml`, `lean-toolchain`, `lake-manifest.
 `axioms.log` / `depmap.log` where present, `scripts/`, `numerics/`, `dag/`. Not copied: build output (`.lake`), backup revisions
 (`*.bak*`), the third-party `drat-trim` source tree of `p-vs-np/tools-src` (fetch it from upstream), Python venvs.
 
-Build state as recorded in the logs (not re-run for this commit): each `check.log` ends with "no sorry/axiom/native_decide in
+Build state as recorded in the logs (not re-run for this commit): each `check.log` (or `check-last.log`; `poincare-sun/` has only `axioms.log`) ends with "no sorry/axiom/native_decide in
 sources"; the axiom logs list only `propext`, `Classical.choice`, `Quot.sound`. The Yang-Mills `.lake` build is gone from the box,
 so `yang-mills/` has not been rebuilt since 2026-12-07. Lean v4.34.0 with Mathlib v4.34.0, as `docs/mass-gap/formal`.
 Paths inside the drafts are relative to their own folder or name the box paths they were written in.
