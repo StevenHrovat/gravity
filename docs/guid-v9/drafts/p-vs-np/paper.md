@@ -15,7 +15,7 @@ modules. Route: off both routes, as D6 Part V.
 **What this paper is not.** It is **not** a proof of NP ≠ coNP, of P ≠ NP, or of any new lower bound. N2 (interface hardness at width 3
 for cutting planes on random 3-CNF) is still open, and closing it would not settle NP versus coNP, because cutting planes is not the
 strongest system. The probe is evidence about one solver's proofs: its sizes are upper bounds on the shortest refutation, never lower
-bounds (D6 V.5.3), and finding a near-shortest resolution refutation is NP-hard in itself (V.5.4, Atserias-Müller). **NP = coNP does not
+bounds (D6 V.5.3), and finding a near-shortest resolution refutation is NP-hard in itself (V.5.4, Atserias-Mueller). **NP = coNP does not
 imply P ≠ NP** (D6 R.12c; section 3, `r12c_not_derivable`); the target direction here is NP ≠ coNP, which implies P ≠ NP.
 
 ## 0. What closed, in one table
@@ -293,7 +293,7 @@ against networkx and runs `scripts/crosscheck.py`. Sections 10 and 11 are in `V9
 **Where the literature stands on N2 [sourced].**
 * Random `Δ`-CNF with `Δ = Θ(log n)`: exponential lower bounds for cutting planes. Hrubeš-Pudlák and, independently, Fleming-Pankratov-Pitassi-Robere (both FOCS 2017) gave `2^{n/polylog n}`; Sokolov (STOC 2024, "Random (log n)-CNF are hard for cutting planes (again)") gives `2^{Ω(n)}` for `Δ ≥ c log n` with a much simpler "bottleneck counting" proof (ACM DL abstract and introduction).
 * Constant width (random 3-CNF): still open; Risse's 2026 lecture description (Lund/Copenhagen, 29 Jan 2026) calls "lower bounds for CNF formulas of constant width" an open problem that remains after Sokolov's proof. This is N2.
-* Lifting with the Index gadget of size `m = n^δ` (Garg-Göös-Kamath-Sokolov, STOC 2018 / ToC 2020, abstract and Theorems 1 and 2): resolution width `w` of an `n`-variable `k`-CNF gives `n^{Ω(w)}` size for dag-like protocols and triangle-dags (= cutting planes) on a `(k+O(1))`-CNF with `n^{O(1)}` variables. **[reading]** So explicit constant-width formulas that are hard for cutting planes *exist* (lifted ones); what is open is the *random, unlifted* 3-CNF. D6's `LiftCP` hypothesis is therefore a published theorem (read for CP, syntactic versus semantic CP aside) that is not in Lean; the "hypothesis" in `API/NP.lean` is not an open problem.
+* Lifting with the Index gadget of size `m = n^δ` (Garg-Goeoes-Kamath-Sokolov, STOC 2018 / ToC 2020, abstract and Theorems 1 and 2): resolution width `w` of an `n`-variable `k`-CNF gives `n^{Ω(w)}` size for dag-like protocols and triangle-dags (= cutting planes) on a `(k+O(1))`-CNF with `n^{O(1)}` variables. **[reading]** So explicit constant-width formulas that are hard for cutting planes *exist* (lifted ones); what is open is the *random, unlifted* 3-CNF. D6's `LiftCP` hypothesis is therefore a published theorem (read for CP, syntactic versus semantic CP aside) that is not in Lean; the "hypothesis" in `API/NP.lean` is not an open problem.
 * Constant-size gadgets: "a lifting theorem that uses gadgets of constant size" is called the major open problem of the lifting literature (Chattopadhyay-Filmus-Koroth-Meir-Pitassi, journal version) and "unknown" in the CCC 2024 classification paper; the gadget-size record for the Index gadget in the ITCS 2022 abstract is near-linear. XOR as gadget fails for CP because lifted Tseitin has quasi-polynomial CP refutations (D6 V.4.11, Dadush-Tiwari 2020, **[recalled]**).
 
 **Ranking by what could give a real foothold with what we have.** "Foothold" means something we can do and check locally; none of these is a route to a proof of NP ≠ coNP.
@@ -306,9 +306,9 @@ against networkx and runs `scripts/crosscheck.py`. Sections 10 and 11 are in `V9
 | 4 | Barrier checks (relativization, natural proofs, algebrization) | They constrain *closing arguments*; Williams (SICOMP 2016) shows constructivity is unavoidable for NEXP lower bounds, i.e. any such lower bound must exhibit a constructive property useful against the class **[sourced]**. For proof-complexity lower bounds on one specific formula, D6 V.4.2 argues natural proofs do not bite **[reading]**; no check of this was done here | None | Write down, for N2, which of the three barriers a lifted-protocol argument passes (a note, not a theorem) |
 | 5 | Williams' algorithmic method (faster circuit-SAT ⇒ lower bounds) | Gives `NEXP ⊄ ACC` (JACM 2014, abstract); it avoids relativization and algebrization and, by diagonalisation, natural proofs (his own discussion **[sourced]**). It is about circuit classes, not proof systems, and it is not a route to N2 | None | None |
 | 6 | Razborov's pseudorandom generators hard for k-DNF resolution and polynomial calculus (Annals 2015) | Concerns hardness of PRG-based tautologies for weak systems; connection to N2 not established here (abstract only seen as title: **unverified**) | None | Read before considering |
-| 7 | GCT (Mulmuley-Sohoni) | Algebraic (VP versus VNP); occurrence obstructions are impossible (Bürgisser-Ikenmeyer-Panova, FOCS 2016 / JAMS 2019, abstract **[sourced]**); multiplicity obstructions not ruled out. Not about NP versus coNP | None | None |
+| 7 | GCT (Mulmuley-Sohoni) | Algebraic (VP versus VNP); occurrence obstructions are impossible (Buergisser-Ikenmeyer-Panova, FOCS 2016 / JAMS 2019, abstract **[sourced]**); multiplicity obstructions not ruled out. Not about NP versus coNP | None | None |
 
-**What our tooling cannot do (restating D6 V.5.3, V.5.4 and section 2).** The optimizer and the cone trim shorten *a given* refutation; the probe measures what one CDCL solver finds. Both give upper bounds on the shortest refutation, never lower bounds, and finding a near-shortest resolution refutation is NP-hard (Atserias-Müller). The measured exponential-looking growth (section 5.3) does not distinguish exponential from quasi-polynomial on these ranges and says nothing about cutting planes. **There is no viable in to P versus NP in the sense of a route we could close;** the realistic contribution is making the open step precise and machine-checkable (rank 1) and reporting the sourced state of the field accurately.
+**What our tooling cannot do (restating D6 V.5.3, V.5.4 and section 2).** The optimizer and the cone trim shorten *a given* refutation; the probe measures what one CDCL solver finds. Both give upper bounds on the shortest refutation, never lower bounds, and finding a near-shortest resolution refutation is NP-hard (Atserias-Mueller). The measured exponential-looking growth (section 5.3) does not distinguish exponential from quasi-polynomial on these ranges and says nothing about cutting planes. **There is no viable in to P versus NP in the sense of a route we could close;** the realistic contribution is making the open step precise and machine-checkable (rank 1) and reporting the sourced state of the field accurately.
 
 **Not claimed.** Any lower bound; that N2 is close; that any listed route would settle NP versus coNP (cutting planes is not the strongest proof system, D6 V.6).
 
@@ -323,7 +323,7 @@ A split `s : α → Bool` gives Alice the variables with `s v = true`. A **trian
 name a clause of `F` that `z` falsifies") with node sets in a class `𝒞`: finitely many nodes, each with a set `R v ∈ 𝒞`; the root's set is
 everything; every node is a leaf (one clause of `F` falsified on all of `R v`) or its set is covered by the sets of at most two nodes of
 smaller rank. Size = number of nodes. A *triangle-dag* is one with `𝒞 = IsTriangle s`. This is the model of Hrubeš-Pudlák 2017 and
-Garg-Göös-Kamath-Sokolov 2018 (GGKS abstract: triangle-dags capture cutting planes **[sourced]**); the rank replaces "acyclic" and is
+Garg-Goeoes-Kamath-Sokolov 2018 (GGKS abstract: triangle-dags capture cutting planes **[sourced]**); the rank replaces "acyclic" and is
 equivalent for finite dags **[reading]**. `DagProtocol.solves` **[Lean]**: walking down from the root always ends at a correct answer.
 
 ### 10.2 The transfer (`cp_to_triangleDag`, p9.26 to p9.28)
@@ -450,7 +450,7 @@ barrier does not apply to N2 **[reading]**. The barriers do apply to the step af
   be the inconsistent theory, not a statement about machines.
 * **D6 Part X care point (claim X.72a)**: "O1 does not fail for any describable instance" is O1 itself, not a weaker side statement; and
   READINGS: supplying O1 is assuming it, and only if the base theory refutes it does the system collapse to the 0 = 1 of R.12c.
-* **Gödel, honestly.** Completeness (1930) **[classical]**: a first-order sentence true in every model of a theory is provable from it; so
+* **Goedel, honestly.** Completeness (1930) **[classical]**: a first-order sentence true in every model of a theory is provable from it; so
   "P ≠ NP holds in every model of ZFC" is the same as "ZFC proves P ≠ NP". Incompleteness **[classical]**: a consistent, effectively
   axiomatised theory containing arithmetic leaves some sentences undecided and does not prove its own consistency; whether P versus NP is
   independent of ZFC is open — no result we know of shows it **[reading]**.

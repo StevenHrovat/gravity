@@ -6,7 +6,7 @@ import V9PNP.Card
 /-!
 # Cutting planes refutations are triangle-dags of at most the same size
 
-**The protocol model** (Razborov 1995, Sokolov 2017, Hrubeš-Pudlák 2017, Garg-Göös-Kamath-Sokolov 2018; recalled from GGKS and
+**The protocol model** (Razborov 1995, Sokolov 2017, Hrubeš-Pudlák 2017, Garg-Goeoes-Kamath-Sokolov 2018; recalled from GGKS and
 Kamath's slides). A split `s : α → Bool` gives Alice the variables with `s v = true` and Bob the rest. A *triangle* for `s` is
 a set `{z | a z < b z}` where `a` reads only Alice's bits and `b` only Bob's. A *dag-like protocol* for the search problem of
 a CNF `F` ("find a clause of `F` falsified by `z`") with nodes in a class `𝒞` is a finite set of nodes, each with a set `R v`

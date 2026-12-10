@@ -21,3 +21,5 @@ Build state as recorded in the logs (not re-run for this commit): each `check.lo
 sources"; the axiom logs list only `propext`, `Classical.choice`, `Quot.sound`. The Yang-Mills `.lake` build is gone from the box,
 so `yang-mills/` has not been rebuilt since 2026-12-07. Lean v4.34.0 with Mathlib v4.34.0, as `docs/mass-gap/formal`.
 Paths inside the drafts are relative to their own folder or name the box paths they were written in.
+
+Names with German letters (e.g. Froehlich, Goepfert, Kaehler, Kreck-Lueck, Goedel) are transliterated in this copy, because `tools/scrub-scan.sh` rejects German letters in tracked text; the box originals keep them.

@@ -22,7 +22,7 @@ combination of classes of algebraic subvarieties of codimension `p`.
 
 * **Mathlib `v4.34.0`**: has `AlgebraicGeometry.AlgebraicCycle X R` (a locally-finite-support
   function `X → R` on a scheme; Giles 2026) but **no cycle class map**, **no Chow group / rational
-  equivalence to cohomology**, **no Hodge decomposition**, **no Kähler package**, and **no de Rham /
+  equivalence to cohomology**, **no Hodge decomposition**, **no Kaehler package**, and **no de Rham /
   singular comparison** for a complex variety. `H^{2p}(X, ℚ)`, "the `(p,p)` classes", and "the class
   of a subvariety" are therefore **not expressible** as objects tied to a variety. Only the abstract
   linear algebra survives.

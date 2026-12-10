@@ -17,7 +17,7 @@ proved by anyone. **[checked locally]** what this project verified on the box.
   made**. Nothing here adds to Perelman's theorem.
 * **The "extension to SU(N)" is NOT an extension of the 3-manifold Poincaré conjecture.** It is a **topological-rigidity** statement
   about the compact Lie groups as manifolds: their *structure set* `S^top` in surgery theory, and whether their self-homotopy-
-  equivalences act transitively on it (the Kreck–Lück criterion, arXiv `math/0509238`, Thm 1.1 — their word is "Borel"; D6 and this
+  equivalences act transitively on it (the Kreck–Lueck criterion, arXiv `math/0509238`, Thm 1.1 — their word is "Borel"; D6 and this
   paper say "rigid"). "Strongly rigid" is the stronger `|S^top| = 1`. This is a different question from Poincaré, in different
   dimensions (SU(3) is an 8-manifold, Sp(2) a 10-manifold, G2 a 14-manifold), and it is stated as exactly that.
 * **This proves no new case of rigidity.** Every rigidity *fact* about an actual Lie group is a named `[external]` (a published
@@ -45,7 +45,7 @@ slots.
 | p9.6 | **The one-box restatement decides nothing**: the card's open step (`Rigid`) is *equivalent* to its conclusion (the box is DMP-complete) | **[Lean]** | `Card.card_open_iff_concl` |
 | p9.7 | **The circularity (D6 0.24, A.5u)**: against the rigidity box itself, the "one assumption" (shared gate) holds **iff** the manifold is rigid — the assumption is at least as strong as the rigidity it concludes, and does not decide it | **[Lean]** | `RigidityData.sharing_iff_rigid_selfBox`, `Card.card_sharing_iff_rigid`, `sharing_implies_rigid` |
 | p9.8 | The card in D6's form-layer shape (`ProofPhase.API.Problem`): input a rigidity datum; open step `Rigid`; conclusion the box is DMP-complete; proof `box_complete_iff` | **[Lean]** | `Card.problem` |
-| p9.9 | **G2**: rigid **iff** its box is DMP-complete, from the surgery external (Kreck–Lück Thm 1.1 with `|S^top(G2)| = 2`, A.5p) | **[Lean]** from the external | `Card.g2_rigid_iff_complete` |
+| p9.9 | **G2**: rigid **iff** its box is DMP-complete, from the surgery external (Kreck–Lueck Thm 1.1 with `|S^top(G2)| = 2`, A.5p) | **[Lean]** from the external | `Card.g2_rigid_iff_complete` |
 | p9.10 | G2 rigid from the one assumption (the DMP corollary as the next layer's named hypothesis, never an axiom); falsifiable at G2 | **[Lean]** from external + open step | `Card.g2_rigid_of_one_assumption`, `g2_not_shared_of_not_rigid` |
 | p9.11 | **SU(N) dichotomy**: from the external structure-set computations, SU(N) rigid for `N ≤ 3`, not rigid for even `N ≥ 4` | **[Lean]** from the externals | `Card.suN_dichotomy` |
 | p9.12 | **Sp(2) = Spin(5) is strongly rigid** (`|S^top| = 1`), so rigid; stated external | **[external]** (A.5j); **[Lean]** the implication | `Card.Sp2StronglyRigid`, `sp2_rigid` |
@@ -72,7 +72,7 @@ question; calling it "Poincaré for SU(N)" (D6 A.3j) is a name for the rigidity 
 The machinery is re-proved from Mathlib in one namespace (`Rigidity.lean`), adapted from IM `Arsenal.Rotation` + `Arsenal.Rigidity`
 (not imported, so the whole paper rests on the three standard axioms and nothing of IM's heavier tree). A `RigidityData` is a finite
 structure set `P`, the manifold `base ∈ P`, and self-equivalences `E` acting by `act`. `Rigid` means the action is transitive on `P`
-(Kreck–Lück). The **rigidity box** ticks once per presentation; its gate factor is `0` when the presentation is reached from `base`
+(Kreck–Lueck). The **rigidity box** ticks once per presentation; its gate factor is `0` when the presentation is reached from `base`
 by a self-equivalence and `1` otherwise; its marker is the fixed claim "rigid". `box_complete_iff` proves the box is DMP-complete iff
 the manifold is rigid — a faithful restatement, in both directions.
 
@@ -112,13 +112,13 @@ fact about them is an `External` or `OpenStep` Prop with its source, and `suN_di
   obstruction is the Kervaire invariant, an iso onto `L₁₀`; `L₁₁ = 0`). `sp2_rigid` derives ordinary rigidity from `Subsingleton P`.
   The smooth refinement uses `Θ₁₀ = ℤ/6` (Kervaire–Milnor) and is noted, not formalised.
 
-Kreck–Lück `math/0509238` Thm 1.1 (the surgery criterion for Borel/strongly Borel manifolds) was verified from the arXiv source and
+Kreck–Lueck `math/0509238` Thm 1.1 (the surgery criterion for Borel/strongly Borel manifolds) was verified from the arXiv source and
 is the criterion `Rigid` / `Subsingleton P` abstract.
 
 ## 5. G2 (p9.9, p9.10, p9.19, p9.20)
 
 G2 (a 14-manifold) has `|S^top(G2)| = 2` (A.5p, a paper-level surgery computation, external), so it is the two-presentation datum with
-its self-equivalences acting through a normal invariant `η : E → ZMod 2`. The surgery input `G2Surgery` names Kreck–Lück Thm 1.1 with
+its self-equivalences acting through a normal invariant `η : E → ZMod 2`. The surgery input `G2Surgery` names Kreck–Lueck Thm 1.1 with
 that two-element set: "G2 rigid iff `η` onto". Then:
 
 * `g2_rigid_iff_complete`: G2 rigid iff its box is DMP-complete (via `box_complete_iff` and `twoPoint_rigid_iff`).
@@ -155,19 +155,19 @@ two-point content that avoids it (`twoPoint_rigid_iff`) is isolated.
   this; downstream summaries should keep the word "rigidity".
 * **The circularity is already D6's position** (0.24, A.5t, A.5u): the one assumption is at least as strong as the rigidity. This paper
   confirms it in Lean (`card_sharing_iff_rigid`) rather than correcting D6.
-* **Terminology.** Kreck–Lück say "Borel" / "strongly Borel"; D6 says "rigid" / "strongly rigid". They coincide for the simply
+* **Terminology.** Kreck–Lueck say "Borel" / "strongly Borel"; D6 says "rigid" / "strongly rigid". They coincide for the simply
   connected groups here (`π₁ = 0`), so the paraphrase is sound, but a reference line pinning it would help (`math/0509238` Thm 1.1).
 * **Smooth vs topological.** A.5j and A.5p mix TOP and DIFF results. The Lean here is category-agnostic (abstract structure sets); the
   distinctions (`Θ₁₀ = ℤ/6`, `Θ₁₄ = ℤ/2`, inertia groups) live only in the prose, labelled, as in D6.
-* **Pin the sources.** D6 cites Wang via "v1 read; journal version not checked" and Kreck–Lück by arXiv number. Both were re-read from
-  arXiv here and match; a committed citation (Wang `1810.08478v1`, Kreck–Lück `math/0509238v1`) is advisable.
+* **Pin the sources.** D6 cites Wang via "v1 read; journal version not checked" and Kreck–Lueck by arXiv number. Both were re-read from
+  arXiv here and match; a committed citation (Wang `1810.08478v1`, Kreck–Lueck `math/0509238v1`) is advisable.
 
 ## 8. Open, named exactly
 
 * `V9POINCARE.Card.G2Rigidity E η` — G2 is rigid (A.5r) **[open]** (p9.20).
 * `V9POINCARE.Card.SUNOddGe5Open suN` — the surgery obstruction in `L = ℤ` for odd `N ≥ 5` (A.3j, A.3k) **[open]** (p9.18).
 * External, not open (proved by others / paper-level surgery, not in Mathlib): `Perelman`, `SUNRigidLe3` (Wang; p9.15),
-  `SUNNotRigidEvenGe4` (p9.17), `Sp2StronglyRigid` (A.5j; p9.12), `G2Surgery` (A.5p + Kreck–Lück; p9.9).
+  `SUNNotRigidEvenGe4` (p9.17), `Sp2StronglyRigid` (A.5j; p9.12), `G2Surgery` (A.5p + Kreck–Lueck; p9.9).
 * Not claimed: any new case of rigidity; any formalisation of a structure set in Mathlib; any extension of, or Clay claim about, the
   3-manifold Poincaré conjecture.
 

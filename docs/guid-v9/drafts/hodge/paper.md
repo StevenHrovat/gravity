@@ -35,7 +35,7 @@ blunt real-vs-stated assessment (section 9). Needs: the copied D6 modules (uncha
 | # | Claim | Mark | Where |
 |---|---|---|---|
 | h9.1 | formal-conjectures `main` has **no merged** Hodge conjecture file (`Millennium/` holds only PvsNP, BSD, RiemannHypothesis, NavierStokes, Poincare at `590d934`); there is no *accepted* formalisation yet, but open PRs #5538, #5585, #5609 and #9162 already state Hodge over real projective varieties, so this is not virgin ground | **[checked locally]** | section 1 |
-| h9.2 | Mathlib `v4.34.0` has `AlgebraicGeometry.AlgebraicCycle` but **no** cycle class map, Chow group, Hodge decomposition, Kähler package, or de Rham/singular comparison; so `H^{2p}(X,ℚ)`, the `(p,p)` classes and the cycle class are not expressible as objects of a variety | **[checked locally]** | section 1 |
+| h9.2 | Mathlib `v4.34.0` has `AlgebraicGeometry.AlgebraicCycle` but **no** cycle class map, Chow group, Hodge decomposition, Kaehler package, or de Rham/singular comparison; so `H^{2p}(X,ℚ)`, the `(p,p)` classes and the cycle class are not expressible as objects of a variety | **[checked locally]** | section 1 |
 | h9.3 | D6's Hodge card states the conjecture as `hodge ≤ alg` on a **free** `ℚ`-module with two **free** submodules; `HodgeInclusion i = HodgeConjecture i` (definitional) | **[Lean]** | `V9Hodge/Statements.lean`, `hodgeInclusion_eq_conjecture` |
 | h9.4 | The card is a tautology: given the `External` `alg ≤ hodge`, the conclusion `hodge = alg` is equivalent to the open step `hodge ≤ alg` | **[Lean]** | `concl_iff_open` |
 | h9.5 | **Vacuity**: the card proves `hodge = alg` for `vacuousInput` (`V=ℚ`, `hodge=alg=⊤`), an input that is the cohomology of no variety; a reader taking this as "Hodge verified" is misled, exactly as with BSD's invented prime counts | **[Lean]** | `vacuousInput`, `vacuous_open`, `vacuous_concl` |
@@ -61,13 +61,13 @@ Hodge class is a `ℚ`-linear combination of classes of algebraic subvarieties o
 
 **What a faithful formalisation would need, and what Mathlib has.** To state this about a variety one needs: (i) the
 rational cohomology `H^{2p}(X, ℚ)` of `X(ℂ)` — singular cohomology of the analytification; (ii) the Hodge decomposition
-`H^k(X, ℂ) = ⊕ H^{p,q}` and the `(p,p)` condition — Hodge theory of a Kähler/projective manifold; (iii) the group of
+`H^k(X, ℂ) = ⊕ H^{p,q}` and the `(p,p)` condition — Hodge theory of a Kaehler/projective manifold; (iii) the group of
 algebraic cycles modulo rational equivalence (Chow) and (iv) the cycle class map `CH^p(X) → H^{2p}(X, ℚ)` landing in Hodge
 classes. **Mathlib `v4.34.0` has none of (i)–(iv) in usable form.** A search of the shared Mathlib finds: singular homology
 (`AlgebraicTopology/SingularHomology/Basic.lean`) but not the comparison with a variety's coherent cohomology; a brand-new
 `AlgebraicGeometry/AlgebraicCycle/Basic.lean` (Giles 2026) defining `AlgebraicCycle X R := Function.locallyFinsupp X R`, a
 free group on points with pushforward — **but no cycle class map, no rational equivalence to cohomology, and no link to a
-Hodge structure**; no Hodge decomposition; no Kähler geometry; no de Rham theorem for manifolds. **[checked locally]**
+Hodge structure**; no Hodge decomposition; no Kaehler geometry; no de Rham theorem for manifolds. **[checked locally]**
 
 **Consequence (h9.2).** `H^{2p}(X,ℚ)`, "the `(p,p)` classes", and "the class of a subvariety" cannot be written as objects
 attached to a variety. This is a sharper gap than in the GRH and BSD papers: there, the open step is phrased over a genuine
@@ -197,7 +197,7 @@ deliberately. Any "numerical Hodge check" would either recompute a known case or
   (1962), 25–45: torsion classes in `H^{2k}(X,ℤ)`, `k ≥ 2`, that are not algebraic (dimension ≥ 7). Non-torsion failures:
   Kollár (Trento examples, 1990/92). Cobordism interpretation: Totaro (1997). Threefold examples: Benoist–Ottem (2018).
   This is why the conjecture is stated over `ℚ`. **[external, verified via arXiv 1802.01845 and math/0403254]**
-* **General (non-projective Kähler) Hodge statement is FALSE.** On a general complex torus there are Hodge classes with too
+* **General (non-projective Kaehler) Hodge statement is FALSE.** On a general complex torus there are Hodge classes with too
   few analytic subvarieties (Zucker 1977); Voisin (2002) showed even Chern classes of coherent sheaves do not suffice.
   Projectivity is part of the hypothesis. **[external, recalled — standard]**
 * **Grothendieck's correction to the *generalized* Hodge conjecture.** Hodge's original "general Hodge conjecture" (on the

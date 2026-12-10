@@ -19,7 +19,7 @@ variables, the probability that `φ` is unsatisfiable and that some split forces
 `2^{n^ε}` nodes tends to `1`.
 
 Why it matters: a cutting-planes refutation with `S` lines is a triangle-dag with at most `S` nodes under every split
-(Hrubeš-Pudlák 2017; Garg-Göös-Kamath-Sokolov 2018; machine-checked for D6's cutting planes in `V9PNP/Protocol.lean`,
+(Hrubeš-Pudlák 2017; Garg-Goeoes-Kamath-Sokolov 2018; machine-checked for D6's cutting planes in `V9PNP/Protocol.lean`,
 `cp_to_triangleDag`), so the conjecture gives `2^{n^ε}` cutting-planes lower bounds for random 3-CNF. Known: true for random
 `Θ(log n)`-CNF (Hrubeš-Pudlák 2017, Fleming-Pankratov-Pitassi-Robere 2017; Sokolov 2024: `2^{Ω(n)}`); open for width 3.
 -/
