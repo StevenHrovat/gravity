@@ -10,3 +10,6 @@ import V9YM.Shell
 import V9YM.ShellBox
 import V9YM.Twist
 import V9YM.DepMap
+import V9YM.NoFixedPoint
+import V9YM.FixedPointReduction
+import V9YM.NoFixedPointFeed
