@@ -1,6 +1,6 @@
 # D6 claim 0.9, the complex (rotation) reading (2026-12-10, round 9)
 
-Tags: **[Lean]** compiled in `ComplexRotation.lean` (Mathlib only; axioms `[propext, Classical.choice, Quot.sound]`, `axioms-complexrotation.log`); **[paper]** what D6 says (quoted); **reading**; **open**.
+Tags: **[Lean]** compiled in `ComplexRotation.lean` and `TickCount.lean` (Mathlib only; axioms `[propext, Classical.choice, Quot.sound]`, `axioms-complexrotation.log`, `axioms-tickcount.log`); **[paper]** what D6 says (quoted); **reading**; **open**.
 `CLAIMS.md` is not edited. Nothing here concerns actual GRH zeros or Yang-Mills ratios.
 
 ## 1. What the paper itself says [paper] (quotes; `docs/paper/CLAIMS.md`, `docs/paper/draft/10-part-X-one-assumption.md`, `docs/paper/D6/draft/02-part-II-machine.md`, `docs/unified/GRH-TO-O1.md`)
@@ -35,12 +35,56 @@ X.11: "Take one sequence of ticks whose encoders stay at least theta > 0 from th
 - **[open]** Nothing shows GRH zeros or Yang-Mills ratios behave this way.** That the zero measure's Verblunsky steps (GRH) or the box's sector ratios (O1) are steps `r_n e^{i phi_n}`, with phase as GRH transport and modulus as O1 decay, is a reading (compare X.15, X.47), open as a statement about each object (X.14). The paper's own [classical] remark that zeta's zero measure has Szego product 0 sits in tension with "GRH side lossless" unless "lossless" means the isometric SU(1,1) steps and not the margin.
 - **[reading]** Which modulus is the decay (item 3 of section 2) must be fixed before the mechanism is stated for a throughline.
 
-## 5. DRAFT corrected rows (for Steven to approve; not applied; `CLAIMS.md` unchanged)
-The X.11 magnitude statement stays [Lean] and is narrowed; the rotation statement is a different, new row, not a correction of the same claim.
+## 5. DRAFT rows 0.9a / 0.9b, reshaped around count transport and uncertainty decay (2026-12-10)
+
+**DRAFT rows, awaiting Steven's approval for `CLAIMS.md`.** `CLAIMS.md` and the paper files are not edited. This section replaces the
+round-9 draft rows of this section (PR #101). Sections 1–4 above are kept as the record of round 9; where they call the phase "the
+transport", the author's clarifications below take precedence: what GRH transports is the integer count.
+
+### 5.1 Author clarifications 2026-12-10 (Steven Hrovat, quoted verbatim)
+
+1. "What is transported by GRH is the dimensionless integer content. As in any DMP system, nothing about the content can be said other than it's Existence/Count. This is why the en/decode needs to have a base E0 meaning embedding to map to."
+2. "That integer is the count yes. In gravitational GRH, it would be a, since the tick is 1/c. That is why UTC time can be used when referring to causality across a shared "Meaning time-line"."
+   (Autocorrect: the "a" was meant to be "s", for seconds; the author, same day: "That was autocorrect 😂 I meant "s", for seconds :)".)
+3. "Decay is equal to a step forward in causality, so the uncertainty of this moment decays into certainty and thus a tick happens."
+
+The author confirmed the reading below with "Sounds right" (2026-12-10).
+
+### 5.2 The reading (reading, confirmed by the author 2026-12-10)
+
+- **One tick, two sides.** Each tick is a step forward in causality. It resolves part of the open uncertainty into certainty. So the
+  still-open uncertainty shrinks, and what has resolved adds one to the integer count. Transport (the count grows) and decay (the
+  uncertainty shrinks) are two sides of the same tick and hold together at every step.
+- **Formal stand-in.** The modulus factor of the complex step, `r = (1 - |c|)/(1 + |c|)` (the electric factor, section 2 item 3), stands in
+  for the remaining uncertainty of a tick. After `N` ticks the remaining uncertainty is `∏ r_n ≤ ρ^N → 0` for `0 ≤ r_n ≤ ρ < 1`, and the
+  resolved part, in bounded form `1 - ρ^N`, is monotone and tends to `1` **[Lean, `TickCount.lean`]**.
+- **The count.** The count after `N` ticks is `N`, a dimensionless integer; each tick adds one **[Lean, `TickCount.lean`]**.
+- **Units (prose, not formalised).** In gravitational GRH the tick is `1/c`. `1/c` has units seconds per metre, so a route length in
+  metres times `1/c` gives seconds: the count is then counted in seconds. That is why a shared clock like UTC can order cause and
+  effect along one shared "Meaning time-line" (author, quote 2).
+- **The complex step.** The step is still `r_n e^{i φ_n}` (II.0, claim 0.25): the rotation `e^{i φ_n}` has modulus 1 and the modulus factor
+  `r_n` shrinks, together at every step. The product of the steps has modulus equal to the remaining uncertainty `∏ r_n`, whatever the
+  phases **[Lean, `tick_joint`]**. What the phase `φ_n` carries under the count reading is not settled here (open).
+
+### 5.3 DRAFT rows (for Steven to approve; not applied)
 
 | Row | Statement | Status | Evidence | Open step |
 |---|---|---|---|---|
-| 0.9a (draft, narrowed old claim) | On one sequence of steps with modulus `|z_n|`, a uniform Szego margin `prod(1 - |c_n|^2) >= m > 0` excludes `theta <= |c_n| <= 1` for `theta > 0` (X.11); in the electric coordinate `r = (1 - |c|)/(1 + |c|)` the same fact reads: modulus decay `r_n <= rho < 1` excludes the margin `prod 4 r/(1+r)^2`; for every phase sequence (one fact in two coordinates; O1 at a tick is `|c| >= (mu - 1)/(mu + 1)`, positive for `mu > 1`). The per-tick forms `TransportStep` and `DecayStep` are independent and jointly satisfiable (X.12; `mu > 0`), so the exclusion is margin against decay, not the per-tick forms. A statement about moduli; none about GRH or O1 | Lean | 0.9; `GRHToO1.lean`; `docs/guid-v9/drafts/d6-claim09/Claim09.lean`, `ComplexRotation.lean` (`no_margin_of_lower_modulus`, `margin_collapse_of_elec_decay`) | none |
-| 0.9b (draft, new) | In the complex picture of II.0 (claim 0.25) a step is `z_n = r_n e^{i phi_n}`. On one sequence with `0 < r_n <= rho < 1`, at every step the rotation `e^{i phi_n}` has modulus 1 (phase carried without loss) and the modulus decays; the product has modulus `prod r_n <= rho^N` (tends to 0) and, at each finite `N`, argument exactly `sum phi_n` (mod `2 pi`); the limit has no phase. That GRH's steps carry the phase and O1's carry the modulus decay is a reading (X.15, X.47) and open (X.14), and the margin clash of 0.9a stays (it holds when the step's modulus is the electric factor `r`) if GRH's transport is read as the margin | Lean (the model); reading; open | II.0, 0.25; `ProofPhase/ETM/Complex.lean`; `ComplexRotation.lean` (`joint`, `prod_step`, `arg_prod`, `real_sign_joint`) | an object whose steps are these |
+| 0.9a (draft) count transport | What GRH transports is the dimensionless integer content, the count: after `N` ticks of one route the count is `N`, and each tick adds one. In gravitational GRH the count is in seconds, since the tick is `1/c` (route length in metres times `1/c` in s/m gives seconds), so UTC time can order causality along one shared "Meaning time-line". Nothing about the content can be said other than its existence/count, so the en/decode needs a base E0 meaning embedding to map to. The formal count is the Lean model of the tick count only | author (quotes 1, 2); Lean (the count model); reading; open | author clarifications 2026-12-10; `docs/guid-v9/drafts/d6-claim09/TickCount.lean` (`tickCount_succ`, `tick_count_and_uncertainty`, `tick_count_and_uncertainty_step`, `tick_joint`) | link the tick count to actual GRH; the E0 embedding for en/decode; what the phase carries |
+| 0.9b (draft) uncertainty decay, together with the count | Decay is a step forward in causality: the uncertainty of this moment decays into certainty and thus a tick happens. On one sequence of ticks with modulus factors `0 ≤ r_n ≤ ρ < 1`, `r = (1 - \|c\|)/(1 + \|c\|)` the formal stand-in, the remaining uncertainty is `∏ r_n ≤ ρ^N → 0`, and the certainty bound `1 - ρ^N` is monotone and tends to `1`; at the same `N` the count is `N`. Count transport (0.9a) and uncertainty decay are two sides of one tick and hold together at every step | author (quote 3); Lean (the model, with `r` as stand-in); reading; open | author clarifications 2026-12-10; `TickCount.lean` (`remainingUncertainty_le`, `remainingUncertainty_tendsto_zero`, `certainty_mono`, `certainty_tendsto_one`, `elecFactor_bounds`, `tick_joint`) | that `r` is the uncertainty, and that the ticks are those of GRH's zero measure |
 
-Files: `ComplexRotation.lean`, `axioms-complexrotation.log` (force-added; `*.log` is gitignored under `docs/guid-v9/`). Reproduce: `lake env lean ../d6-claim09/ComplexRotation.lean` from `docs/guid-v9/drafts/p-vs-np`.
+### 5.4 The earlier magnitude statement stays, scoped (not a draft row here)
+
+The X.11 / row 0.9 statement is about one magnitude: a uniform Szegő margin `∏(1 - |c_n|²) ≥ m > 0` and `θ ≤ |c_n|` at every tick
+exclude each other (`no_margin_of_lower_modulus`, `margin_collapse_of_elec_decay`; it was the round-9 draft row 0.9a, kept in git history, PR #101). It is a statement about
+the modulus only, and the substantive OPUC/Szegő content is classical. It does not say that count transport and uncertainty decay
+cannot both hold: those are two sides of one tick (5.2). Whether `CLAIMS.md` row 0.9 is kept, narrowed or shelved is Steven's decision (open).
+
+### 5.5 Honest limits
+
+- **[open]** Linking this to actual GRH zeros: nothing here shows that the zero measure's Verblunsky steps are these ticks, or that the count is a GRH quantity (compare X.14).
+- **[classical]** The Szegő/OPUC product facts used in sections 2–4 are classical.
+- **[reading]** That the modulus factor `r` stands in for the remaining uncertainty, and the split of 0.9a / 0.9b into count and uncertainty, are readings confirmed by the author, not theorems about GRH.
+- The limit `N → ∞` of the product of steps is `0`, which has no phase (section 4); the count `N` is exact at every finite `N`.
+
+Files: `ComplexRotation.lean`, `axioms-complexrotation.log`, `TickCount.lean`, `axioms-tickcount.log` (logs force-added; `*.log` is gitignored under `docs/guid-v9/`). Reproduce: `lake env lean ../d6-claim09/ComplexRotation.lean` and `lake env lean ../d6-claim09/TickCount.lean` from `docs/guid-v9/drafts/p-vs-np`.
