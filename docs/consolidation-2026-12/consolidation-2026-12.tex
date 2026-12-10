@@ -1,0 +1,303 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{guid-v9}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\title{Consolidation, December 2026: what the DMP, Gravity, IM and CM repositories hold, what was dropped and why, and where a proof approach can still go}
+\author{Steven Hrovat\thanks{Prepared with AI assistance (Moin, with Claude Opus 5.5 and Gemini 4 Neon as advisors), for review by the author.}}
+\date{Working consolidation, Revision 1, 2026-12-10 (Europe/Berlin)\\[0.6ex]
+\small Source: \url{https://github.com/StevenHrovat/gravity}, \texttt{docs/consolidation-2026-12/}}
+\hypersetup{pdftitle={Consolidation, December 2026}, pdfauthor={Steven Hrovat}}
+\begin{document}
+\maketitle
+\disclaimer{This is an inventory and a plan. It proves nothing new, changes nothing in DMP, and makes no claim on any open problem.}
+
+\begin{abstract}
+\noindent Between 2026-10-26 and 2026-12-10 four repositories (\texttt{dmp}, \texttt{gravity}, \texttt{im}, \texttt{cm}) accumulated an axiom
+system for trust (DMP 0.9.9), a Lean evidence chain, seven physics papers (GUID, Existence, v4 to v7), the GUID v8 monograph (Drafts 4 to 6) on
+seven Millennium-type problems, and three standalone GUID v9 papers. We read the full history (1310 commits on all branches, 160 pull requests),
+rebuilt the Lean projects, and sort every item as live, superseded, abandoned or parked, quoting the recorded reason where one exists. The
+Lean code contains no \texttt{sorry}, no \texttt{admit} and no axiom declaration; open steps are named hypotheses. Two advisors (Claude Opus 5.5 and
+Gemini 4 Neon) read the inventory independently and then each other. They agree on the main point: none of this work moves a Millennium problem.
+What holds up is faithful formal statements and reusable Lean: the Mathlib-only quadratic Dedekind zeta factorization, the strong-coupling area law,
+a Doeblin contraction lemma, and the load-bearing-clause method. One mathematical step stays open and is worth time-boxed work: the fixed-point
+premise of \texttt{NoFixedPoint} for SU(2).
+\end{abstract}
+
+\tableofcontents
+\clearpage
+
+\section{Scope and method}\label{sec:method}
+\textbf{Sources.} Fresh clones of \texttt{StevenHrovat/\{dmp,gravity,im,cm\}} made on 2026-12-10 at 07:20 (Europe/Berlin), with every branch.
+\begin{itemize}[itemsep=0pt]
+\item \texttt{dmp}: main \texttt{4400cce}, v0.9.9; 144 commits; 25 pull requests. Read only: nothing was pushed, branched or commented.
+\item \texttt{gravity}: main \texttt{d8c82fe} (2026-12-08); 1062 commits; 92 pull requests before this consolidation.
+\item \texttt{im}: main \texttt{d8c6351} (2026-11-26); 80 commits; 32 pull requests.
+\item \texttt{cm}: main \texttt{76667be} (2026-10-27); 24 commits; 11 pull requests.
+\end{itemize}
+We also used the pull-request and issue lists (via \texttt{gh}), the working drafts on Moin's box (now preserved in gravity pull request~\#93), and
+the state of our outward pull requests on 2026-12-10.
+
+\textbf{Status marks used in Section~\ref{sec:inventory}.}
+\begin{description}[leftmargin=2.2em,style=nextline,itemsep=0pt]
+\item[LIVE] Current, and carries load.
+\item[SUPERSEDED] Replaced by a named later item.
+\item[ABANDONED] Stopped. A reason is given only where a commit, pull request or document records it; otherwise we write \emph{reason not recorded}.
+\item[PARKED] An open draft pull request, never merged, with no close reason.
+\end{description}
+
+\textbf{Lean.} We built four projects on 2026-12-10, each with its pinned toolchain (Lean v4.34.0; Mathlib v4.34.0 where it is required):
+\begin{itemize}[itemsep=0pt]
+\item \texttt{gravity/evidence}: 285 theorems. Every axiom report lists only \texttt{propext}, \texttt{Quot.sound} and \texttt{Classical.choice}. \mChecked
+\item \texttt{im/proof}: 59 theorems, standard axioms only, and the committed table of 32 shapes matches what the proof prints. \mChecked
+\item \texttt{im/arsenal} and \texttt{gravity/docs/mass-gap/formal}: \texttt{lake build} succeeds. We did not regenerate their axiom reports in this round. \mChecked
+\end{itemize}
+A grep over every Lean tree in the four repositories finds no \texttt{sorry}, \texttt{admit} or \texttt{axiom} declaration.
+
+\textbf{Council.} Opus and Neon each received the same brief and the inventory. Each made one independent call and then one reaction to the
+other's answer, which came with Moin's source checks. Their words are quoted verbatim in Section~\ref{sec:council}. Every claim they made was checked
+against the repositories, and Section~\ref{sec:council} lists the misreadings. Council talk is counsel, not action.
+
+\section{Inventory}\label{sec:inventory}
+Dates are first and last commit on the path (2026). PR numbers are in the repository named in the ID's prefix (D = dmp, G = gravity, I = im,
+C = cm; L = local, now in gravity~\#93).
+{\small
+\begin{longtable}{@{}L{0.05\linewidth}L{0.25\linewidth}L{0.09\linewidth}L{0.29\linewidth}L{0.19\linewidth}@{}}
+\toprule
+ID & Item & Dates & Claim & Status \\
+\midrule\endhead
+D1 & DMP spec 0.9.1 to 0.9.9; three axioms (Duality, Trust, Information), G0, T39, T40 & 10-26 to 10-27 & axiom system for trust; 0.9.9 = provisional G0 & LIVE (reference; pinned by gravity at \texttt{4400cce}) \\
+D2 & dmp\#24 theorem pass, renumbered & 10-27 & renumbering & PARKED; commit \texttt{2edf101}: moves to 0.9.10, ``main took 0.9.9 for the paper's frozen state'' \\
+D3 & dmp\#12/\#20 (T39 voting share), \#13, \#14, \#22 & 10-26 & proposals & PARKED, reason not recorded \\
+G1 & \texttt{evidence/Dmp} (Layer, Recipe, Theory, Complete, Layouts, Cmb, MassGap, Gauge, Refute) & 10-26 to 11-21 & axioms survive every recipe step; verdict \emph{proven} exactly for DMP-complete layouts; DMP's own mass gap; trust network = lattice gauge field & LIVE; 285 theorems \mChecked \\
+G2 & gravity\#17, \#18, \#19 physics pass and stitch & 10-27 & axioms vs quantum gravity & PARKED, reason not recorded \\
+G3 & \texttt{docs/refutation.md}, \texttt{Refute.lean} (\#21); cold read \#22 & 10-27 & several constraint derivations refuted as worded (e.g.\ a full-reach gate reaches CHSH $S=4$) & LIVE as negative record; \#22 PARKED \\
+G4 & \texttt{docs/qg-verdict.md} (\#23); second pass \#24 & 10-27 & DMP cannot model quantum gravity, can host it (classical mediator) & \#23 LIVE; \#24 (``CAN'') PARKED, reason not recorded \\
+G5 & \texttt{docs/guid} (GUID, cs.IT, 13 pp.); verifications \#26, \#27 & 10-27 & as G4 & SUPERSEDED by later GUID versions; it superseded the \#20 drafts \\
+G6 & \texttt{docs/existence} (\#30) & 10-29 & GR plus a varying-$\alpha$ scalar; $\gamma=1$; ledger 33: 19 hold, 9 refuted, 5 open & SUPERSEDED by v4/v5 \\
+G7 & gravity\#29 ``Host, not model'' & 10-29 & Bell follow-up & PARKED; folded into v5 \\
+G8 & \texttt{docs/balance} (v4, \#31) & 10-29/30 & 24 statements vs data, 56/56 checks & SUPERSEDED by v5 \\
+G9 & \texttt{docs/quantum-gravity} (v5, v5.1; \#32 to \#34) & 10-30/31 & classical tetrad plane; Di\'osi--Penrose rate; no gravitationally mediated entanglement & SUPERSEDED: v6 README ``It replaces version 5.1'' \\
+G10 & \texttt{docs/guid-v6}, \texttt{docs/simulation} (\#35) & 10-31 & 72 confrontations, 58 hold; all 3 reachable GUID-specific statements fail; dark-matter Bridge A refuted by rotation curves & SUPERSEDED by v7 \\
+G11 & \texttt{docs/guid-v7} (\#36) & 11-04 & one timeline; ledger 54: 13 hold, 15 readings, 15 refuted/dropped, 11 open; $S_8$ 3.7--5$\sigma$ above DES Y6 & ABANDONED as a line; reason not recorded \\
+G12 & \texttt{docs/mass-gap} (handover, lattice, Migdal--Kadanoff, paper) & 11-21 to 11-25 & dictionary, photon filter, five pre-registered lattice tests & LIVE as record; own assessment: ``correct restatement plus reproductions'' \\
+G13 & Thread A (second-kernel replay), Thread B (statement audit) & 11-21 & nobody had published a second-kernel replay & ABANDONED by the owner: ``others are much better placed'' \\
+G14 & \texttt{formal/AreaLaw}, \texttt{Influence} & 11-21 to 11-25 & strong-coupling Wilson area law, SU(2), U($n$), any compact group with central $-1$; sharper Dobrushin bounds & LIVE, complete; builds \mChecked \\
+G15 & \texttt{formal/ProofPhase} (HandOver, OneScale, Closures, Mixing, Unified, API) & 11-22 to 11-25 & YM reduced to O1 = \lean{FineOneBox}; hand-over rate $\ge\log(1+\sqrt2)$ & LIVE in D6; O1 \mOpen \\
+G16 & \texttt{formal/Attempts} and 78 modules & 11-21 to 11-25 & attempted routes & ABANDONED from the build on 11-25 (\texttt{REMOVED.md}: unreached by any claim); kept at tag \texttt{d6-full} \\
+G17 & \texttt{docs/pnp} & 11-23/24 & Doeblin floor gives $(1-\varepsilon)^n$ decay \mLean; NP card \lean{CrossingCost} & LIVE in D6 \\
+G18 & \texttt{docs/rh-guide} & 11-23 & reading of the 2026-11-20 Lean proof of RH/GRH (Dirichlet) & LIVE as reading \\
+G19 & \texttt{docs/unified}, SYNTHESIS, OPEN-QUESTIONS & 11-23 to 11-25 & one lossy-step theorem read three ways (52 declarations) & LIVE (form layer) \\
+G20 & GUID v8 \texttt{docs/paper}: D4 (\#37), reviews, D5, D6 (\#66 to \#88) & 11-21 to 11-26 & seven problems through one test; nothing solved; one assumption X.64 & D6 LIVE; D4/D5 SUPERSEDED; Draft 7 (\#68) closed: ``Folded into Draft 6'' \\
+G21 & D6 open steps per card (\texttt{docs/paper/D6/CLAIMS.md}, 48 open rows) & 11-25 & YM O1, O2; GRH beyond Dirichlet; NP width-3 hardness; NS route I and regularity slot; BSD order $\ge2$; Hodge $p\ge2$; GU $Z_6$ selection; G2 rigidity & \mOpen \\
+G22 & \texttt{guid-v9-grh} (Rev.~6) & 12-07/08 & ERH for $\Q$ is RH; quadratic fields factorize (Mathlib only); open step \lean{ERHBeyond} & LIVE \\
+G23 & \texttt{guid-v9-navier-stokes} (Rev.~3) & 12-07/08 & energy and pressure-periodicity clauses are load-bearing; open step \lean{SerrinBound} & LIVE \\
+G24 & \texttt{docs/vbox}, \texttt{guid-v9-vbox} (\#92) & 12-08 & conditional box on G\"odel completeness & LIVE \\
+L1 & v9 drafts: Yang--Mills (Rev.~8), BSD, Hodge, P vs NP, Poincar\'e/SU($N$) & 12-05 to 12-07 & each a proved floor plus one named open step & drafts; preserved in gravity~\#93 \\
+L2 & \texttt{NoFixedPoint.lean} & 12-10 & no fixed point in (start, $\pi/8$) forces a cutoff-independent crossing \mLean & LIVE (box only) \\
+L3 & V9Quad (\texttt{v9-quadratic-erh}) & 12-08 & ERH for every quadratic field from the Dirichlet statement, Mathlib only & preserved in gravity~\#93 \\
+I1 & IM codec, trust core, \texttt{proof/} & 10-26 to 11-25 & DMP chapter 04 as a wire language & LIVE; 59 theorems \mChecked \\
+I2 & \texttt{im/arsenal} (R136a1, BSD, GRH, Rotation, Rigidity, RHLibrary, Problems, card-check) & 11-24 to 11-26 & transferable Lean that ``proves nothing open'' & LIVE; builds \mChecked \\
+I3 & im\#6, \#7; issue \#3 & 10-26/27 & & PARKED, reason not recorded \\
+C1 & CM framework (.NET), \texttt{tools/dmp} rules DMP-001 to 022 & 10-26/27 & deploy everything from one repository & DORMANT since 10-27, reason not recorded; no Lean of its own \\
+C2 & cm\#8, \#9, \#12; issue \#2 & 10-26/27 & & PARKED, reason not recorded \\
+\bottomrule
+\end{longtable}}
+
+\section{Live approaches}\label{sec:live}
+\begin{enumerate}[itemsep=2pt]
+\item \textbf{Faithfulness of formal statements} (G22, G23, and the review of formal-conjectures~\#7636).
+  \begin{itemize}[itemsep=0pt]
+  \item The Navier--Stokes counterexample $v=t\,e$, $p=-\langle e,x\rangle$ is a Lean proof that two clauses of a formal statement carry weight. \mLean
+  \item The GRH paper proves that the formal-conjectures ERH at $\Q$ is exactly RH. \mLean
+  \end{itemize}
+\item \textbf{Reusable Lean.}
+  \begin{itemize}[itemsep=0pt]
+  \item The strong-coupling area law (G14).
+  \item The Mathlib-only factorization $\zeta_K=\zeta\cdot L(\chi_D)$ for quadratic $K$ (G22, L3).
+  \item The Doeblin contraction (G17).
+  \item The proved Euler-product bound over $\Q$ (\lean{eulerProductBound_rat}, I2).
+  \end{itemize}
+\item \textbf{The Yang--Mills reduction} (G15, L2). O1 states the problem at one box. L2 shows that a missing fixed point of the twist map gives the needed crossing within a bounded number of doublings. The premise is \mOpen.
+\item \textbf{Records of negative results} (G3, G4, G10, G11, G12). The refutations, the verdict that DMP can host quantum gravity but not model it, and the physics scorecards.
+\item \textbf{The DMP evidence chain} (G1, I1). An internal guarantee that DMP's sentences compose. It is not a result for outside science.
+\end{enumerate}
+
+\section{Abandoned approaches and their reasons}\label{sec:abandoned}
+\begin{itemize}[itemsep=2pt]
+\item \textbf{Second-kernel replay and statement audit of the 2026 Yang--Mills existence proof} (G13). Stopped by the owner on 2026-11-21: ``others are much better
+placed, so let's only do the stuff we need for prep work and focus on the mass gap'' (\texttt{docs/mass-gap/replay.md}).
+\item \textbf{78 Lean modules of attempted routes} (G16). Left the build on 2026-11-25 because nothing reached them: no claim row, no axiom script, no tool
+(\texttt{formal/REMOVED.md}). They are kept at tag \texttt{d6-full}.
+\item \textbf{Draft 7} (gravity\#68). Closed on 2026-11-25: ``Folded into Draft 6 \ldots\ there will be no Draft 7.''
+\item \textbf{Physics line v4 to v7} (G8 to G11). Each version names the one it replaces (v6: ``It replaces version 5.1''). v7 dropped the oscillon route of v6 after a lattice
+run showed that inflation does not fragment. Why the whole line stopped after v7 (2026-11-04) is \emph{not recorded}. Its own scorecards
+were mixed to negative (G10, G11), but that is an inference, not a recorded reason.
+\item \textbf{Trapped-neutrino dark matter} (G9) and \textbf{Bridge A / stochastic remnant} (G10). Dropped, and refuted by rotation curves.
+\item \textbf{CM framework} (C1). Dormant since 2026-10-27, reason not recorded.
+\item \textbf{Parked pull requests}:
+  \begin{itemize}[itemsep=0pt]
+  \item gravity \#17 to \#20, \#22, \#24, \#26, \#27, \#29;
+  \item im \#6, \#7;
+  \item cm \#8, \#9, \#12;
+  \item dmp \#12 to \#14, \#20, \#22, \#24.
+  \end{itemize}
+  Only dmp\#24 has a recorded reason (D2).
+\end{itemize}
+
+\section{Formalizable-now targets, ranked}\label{sec:targets}
+Size: S = days, M = 1 to 3 weeks, L = more. Value is our judgement after the council. Each target is listed as size, value, destination, then the next step.
+\begin{enumerate}[itemsep=2pt]
+\item \textbf{Quadratic Dedekind zeta factorization} $\zeta_K=\zeta\cdot L(\chi_D)$ for $\Re s>1$ (L3, G22).
+  \begin{itemize}[itemsep=0pt]
+  \item Size M; high value; for \texttt{mathlib4} NumberTheory.
+  \item Mathlib v4.34.0 has \texttt{NumberField/DedekindZeta.lean}, but a grep finds no such factorization.
+  \item Next: check Mathlib master and open Mathlib PRs before writing.
+  \end{itemize}
+\item \textbf{Load-bearing-clause tests} for the Millennium statements already in formal-conjectures main (BSD, P vs NP, Poincar\'e, RH), in the pattern of G23.
+  \begin{itemize}[itemsep=0pt]
+  \item Size M; high value; for formal-conjectures.
+  \item Yang--Mills and Hodge are not in main, so tests for them would target the open PRs \#7636 and \#5538/\#9162.
+  \end{itemize}
+\item \textbf{Strong-coupling area law with explicit constants, and the sharper single-link Dobrushin bounds} (G14).
+  \begin{itemize}[itemsep=0pt]
+  \item Size M; medium value (others proved the theorem first, by another route); for \texttt{lgt} or a standalone package.
+  \end{itemize}
+\item \textbf{Doeblin floor gives contraction by $1-\varepsilon$ per step} (G17), for a Markov kernel into a finite type.
+  \begin{itemize}[itemsep=0pt]
+  \item Size S to M; medium value; for \texttt{mathlib4} Probability.
+  \item No lemma by that name is in Mathlib v4.34.0; master was not checked.
+  \end{itemize}
+\item \textbf{The open premise of L2 as a named hypothesis tied to the Wilson action} (SU(2) twist step-scaling map).
+  \begin{itemize}[itemsep=0pt]
+  \item Size M to L; it needs lattice-measure plumbing; for gravity \texttt{formal/}.
+  \end{itemize}
+\item \textbf{Euler-product bound over $\Q$} (\lean{eulerProductBound_rat}, proved in I2).
+  \begin{itemize}[itemsep=0pt]
+  \item Size S to M; low to medium value; for \texttt{mathlib4}, if general enough.
+  \item Hasse's bound in I2 is a named hypothesis, not a proof, so it cannot go upstream.
+  \end{itemize}
+\item \textbf{vBox corollaries} (G24).
+  \begin{itemize}[itemsep=0pt]
+  \item Size S; low value; probably too thin for the Foundation library.
+  \end{itemize}
+\end{enumerate}
+
+\section{Boundary-pushing candidates and their exact open steps}\label{sec:boundary}
+\begin{openstep}[Yang--Mills, via L2]\label{os:ym}
+For SU(2) Wilson lattice gauge theory in four dimensions, the step-scaling map of the pointwise twist angle has no fixed point in
+$(\theta_0,\pi/8)$ at nonzero coupling, uniformly in the cutoff. By L2 \mLean, this yields the crossing of $\pi/8$ within a bounded number of
+box doublings, and so the inputs of the hand-over card that feeds O1 (\lean{FineOneBox}: $F_e(L)-2C>\log\mu_4=1.91$ at one box of fixed physical
+size). \mOpen.
+\end{openstep}
+Point of contrast: the exactly solvable 2D Ising model has a fixed twist angle of $20.45^\circ<22.5^\circ$ at criticality \mNumerical. The $\pm$ pair structure
+alone therefore does not exclude a fixed point.
+
+\begin{openstep}[GRH beyond Dirichlet factorization]\label{os:erh}
+\lean{ERHBeyond K}: ERH for a number field $K$ whose Dedekind zeta function is not a finite product of Dirichlet $L$-functions (for example,
+non-abelian cubic fields). This is GRH for Dedekind zeta functions, open in general \mOpen. We have no new handle on it; it is listed so the
+boundary is named, not because we expect to move it.
+\end{openstep}
+
+\begin{openstep}[P vs NP card]\label{os:np}
+\lean{CrossingCost} at every $n$: a constant cost $c>0$ per hidden variable for a suitable constant-size gadget, for cutting planes on the chosen family.
+The constant-cost form \lean{LiftCPConst} is false for XOR gadgets (D6 V.4.11), so the gadget choice carries the difficulty. \mOpen
+\end{openstep}
+
+\begin{openstep}[Is D6 claim 0.9 more than form?]\label{os:form}
+D6 claim 0.9 \mLean: the GRH transport bound and the O1 decay bound cannot both hold on one sequence of tick factors. The open question is whether some natural
+object has both the zero measure's Verblunsky steps and the box factors (D6 X.14). Settling that would make 0.9 a structural link between
+the two problems. Otherwise 0.9 is an elementary fact about products. \mOpen
+\end{openstep}
+
+\section{Outward contribution options}\label{sec:outward}
+State on 2026-12-10, checked with \texttt{gh}: every pull request below is open, none is merged, and each formal-conjectures one shows ``review required''.
+\begin{itemize}[itemsep=0pt]
+\item google-deepmind/formal-conjectures (9): \#8340 (restsOn), \#9593, \#9704, \#9623, \#9714, \#9716, \#9920, \#9921, \#10063. We have also commented on \#7636 (Yang--Mills).
+\item leanprover-community/mathlib4 (2): \#47164, \#47165.
+\item matheconlib (1): \#576.
+\end{itemize}
+Both advisors put landing this queue first, before anything new is opened (Section~\ref{sec:council}). After that, in order:
+\begin{enumerate}[itemsep=0pt]
+\item load-bearing-clause tests;
+\item the Mathlib factorization;
+\item the Doeblin lemma;
+\item the area law, packaged for \texttt{lgt};
+\item short focused notes rather than omnibus monographs.
+\end{enumerate}
+Every outward act still needs Steven's word for that act.
+
+\section{Maintenance findings (not fixed in this round)}\label{sec:maint}
+\begin{enumerate}[itemsep=2pt]
+\item \textbf{Lean pin mismatch.} \texttt{gravity/evidence/tools/check.sh} fails at its setup step on main:
+  \begin{itemize}[itemsep=0pt]
+  \item \texttt{docs/vbox/lean/lean-toolchain} pins Lean v4.36.0, while \texttt{vendor/dmp/SETUP.md} says v4.34.0.
+  \item It was introduced by gravity\#92.
+  \item With the setup step skipped, the build and axiom checks pass (285 theorems). \mChecked
+  \end{itemize}
+\item \textbf{Stale vendored copies.}
+  \begin{itemize}[itemsep=0pt]
+  \item \texttt{im/vendor/dmp} is pinned at 0.9.6 (\texttt{1370dc0}), and \texttt{im/vendor/gravity} at \texttt{4ec1131}.
+  \item \texttt{cm/vendor/dmp} is at 0.9.8.
+  \item Gravity pins DMP 0.9.9 (\texttt{4400cce}).
+  \end{itemize}
+\item \textbf{Parked pull requests} (Section~\ref{sec:abandoned}) have no recorded close reason. That is housekeeping for the owner; DMP stays untouched.
+\end{enumerate}
+
+\section{Council views}\label{sec:council}
+Opus and Neon each made two calls: one independent answer to the brief, then one reaction to the other's answer together with Moin's checks.
+The full answers are in the council record (\texttt{/workspace/council/2026-12-10-round3-consolidation.md} on Moin's box). Here are their one-liners, verbatim:
+
+\begin{description}[leftmargin=2.2em,style=nextline,itemsep=4pt]
+\item[{[Opus]}] ``We haven't solved anything open; our edge is faithful formal statements and clean Lean infrastructure, so land the open PRs, then upstream G22, G14 and load-bearing-clause audits.''
+\item[{[Neon]}] ``Freeze physics and tautological Millennium wrappers, merge your twelve open PRs first, upstream \texttt{G14}/\texttt{G22}, and focus remaining research bandwidth solely on \texttt{L2}/\texttt{G15} and statement-fidelity auditing.''
+\item[{[Moin]}] ``Our real assets are faithful statements and reusable Lean; land the queue, upstream the factorization, and give L2's fixed-point premise one honest, time-boxed try.''
+\end{description}
+
+\textbf{Where they agree.}
+\begin{itemize}[itemsep=0pt]
+\item Nothing here moves a Millennium problem.
+\item The open outward queue comes first.
+\item Thread B (statement auditing) should come back, broadened. Thread A, the 78 dropped modules and CM should not.
+\item The physics line stays shelved.
+\item The cards that wrap an open conjecture in one hypothesis add no mathematical content.
+\item They would not send the v8 or v9 monographs to mathematics venues.
+\end{itemize}
+
+\textbf{Where they disagree.}
+\begin{itemize}[itemsep=2pt]
+\item \emph{Pace of outward work.}
+  \begin{itemize}[itemsep=0pt]
+  \item [Neon] wants no new outward PRs until the queue lands.
+  \item [Opus]: ``Neon wants a full freeze on new outward PRs until the queue merges; I would cap the number of open PRs and fix \#8340 first, because merges are paced by reviewers, not by us.''
+  \end{itemize}
+\item \emph{D6 claim 0.9.}
+  \begin{itemize}[itemsep=0pt]
+  \item [Neon] wants ``a bounded mathematical stress-test on it as our only candidate for an original cross-problem result'' (Open step~\ref{os:form}).
+  \item [Opus] raised the same risk as the strongest objection to its own plan, but ranks infrastructure first.
+  \end{itemize}
+\end{itemize}
+
+\textbf{Misreadings caught and corrected} (each checked against the repositories; both members accepted the corrections in their reactions).
+\begin{enumerate}[itemsep=0pt]
+\item [Opus] said the physics line stopped ``after its own tests went against it''. The repositories record no reason; the causal link is an inference.
+\item [Opus] proposed load-bearing tests for Yang--Mills and Hodge in formal-conjectures main. Neither statement is merged in main (\#7636; \#5538, \#9162).
+\item [Neon] proposed upstreaming ``Hasse'' from the IM arsenal. There, Hasse's bound is a named hypothesis (\texttt{R136a1}), not a proof. Only \lean{eulerProductBound_rat} is proved.
+\item [Neon] said the P vs NP \lean{CrossingCost} ``fails on XOR''. What is false for XOR is the constant-cost gadget claim \lean{LiftCPConst} (D6 V.4.11). \lean{CrossingCost} is the open step, not refuted.
+\end{enumerate}
+
+\textbf{Not verified.}
+\begin{itemize}[itemsep=0pt]
+\item Whether Mathlib master, or an open Mathlib PR, already has the quadratic factorization or a Doeblin lemma.
+\item Whether \texttt{lgt} would accept the area law.
+\item Whether anyone has since published a second-kernel replay of the Yang--Mills existence proof.
+\item The axiom reports of \texttt{im/arsenal} and \texttt{mass-gap/formal}: both build, but the reports were not regenerated.
+\end{itemize}
+
+\section{Open questions for Steven}\label{sec:questions}
+\begin{enumerate}[itemsep=2pt]
+\item \textbf{What counts as success for the next weeks?} Merged contributions (the queue, the Mathlib factorization, audits), or also a serious time-boxed attempt at Open step~\ref{os:ym}
+and at the stress test of D6 claim 0.9 (Open step~\ref{os:form}), even if that attempt fails? (Both Opus and Neon asked this, in different words.)
+\item \textbf{Pace of outward work.} Should no new outward PRs open until the queue merges (Neon), or should open PRs be capped at a fixed number (Opus)?
+\item \textbf{Records.} Why did the physics line stop after v7? With that reason written down, may the parked draft PRs in gravity, im and cm be closed? DMP stays untouched either way.
+\end{enumerate}
+
+\end{document}
