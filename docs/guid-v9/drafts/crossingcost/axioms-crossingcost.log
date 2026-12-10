@@ -1,0 +1,6 @@
+'CrossingCostExact.crossingCost_iff_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossingCostExact.pow_le_card_of_crossingCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossingCostExact.liftCPConst_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossingCostExact.le_log_of_liftCPConst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossingCostExact.not_liftCPConst_of_refutes_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrossingCostExact.not_liftCPConst_degenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
