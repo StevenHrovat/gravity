@@ -15,9 +15,14 @@ of the consolidation paper (`docs/consolidation-2026-12/`, item L2). Tags: [Lean
 | **new** `handoverSide_of_noFixedPoint`, `fineOneBox_of_noFixedPoint`: the whole chain NoFixedPoint ⇒ HandoverSide 2 ⇒ FineOneBox | `V9YM/NoFixedPointFeed.lean` | [Lean], **compiled for the first time** (the wiring was an uncompiled `.txt` because the V9YM oleans were lost) |
 | **new** `FixedPointReduction` (below) | `V9YM/FixedPointReduction.lean` | [Lean] |
 
-Lean does not wire the bypass itself to `FineOneBox`: `NoFixedPointFeed.lean` wires the NoFixedPoint route
-(`fineOneBox_of_noFixedPoint`) and the crossing hypothesis `∀ i, π/8 < arctan (c i)` to `HandoverSide 2` (`handoverSide_of_crossing`);
-there is no compiled theorem from the bypass lemmas `cross_of_continuum` / `cross_of_confinement` to `FineOneBox`.
+The bypass is now wired to `FineOneBox` too, with no `NoFixedPoint` (`V9YM/BypassFeed.lean`, [Lean], axioms `[propext, Classical.choice, Quot.sound]`,
+log `round5/axioms-bypass.log`): `handoverSide_of_continuum` (continuum angle `F J > π/8 + η` and `|arctan (c i J) − F J| ≤ η` at one doubling `J`, every
+cutoff, plus the pointwise ratio `c i J` of the slab kernel ⇒ `HandoverSide 2`); `fineOneBox_of_continuum` (the same, plus `CentreSym` of the slabs and
+`FineStructureByPaths` for the slabs at `J` ⇒ `FineOneBox`); `fineOneBox_of_confinement` (the continuum angle tends to a limit above `π/8 + η`, artefacts
+`≤ η` at every doubling ⇒ `FineOneBox`). In the confinement form `CentreSym` and `FineStructureByPaths` are assumed at **every** doubling `J`, because the
+crossing doubling is produced by the argument; `FineOneBox T` itself does not depend on `J`. Earlier, `NoFixedPointFeed.lean` wired the NoFixedPoint route
+(`fineOneBox_of_noFixedPoint`) and the crossing hypothesis to `HandoverSide 2` (`handoverSide_of_crossing`). All other inputs stay open: the continuum angle
+above `π/8 + η`, the artefact bound, the pointwise ratio, `CentreSym`, `FineStructureByPaths`.
 
 Build: the V9YM project (`lakefile.toml`, Lean v4.34.0, Mathlib v4.34.0) was rebuilt in full on the box (9,086 jobs, success),
 then the three new modules. Axioms (`V9YM/AxiomsRound5.lean`, log `round5/axioms-round5.log`): every theorem listed there depends
@@ -84,7 +89,7 @@ class); Neon thinks it is a genuine extensive-boundary wall that the strong-coup
 
 ## Files
 - `V9YM/NoFixedPoint.lean` (moved unchanged from the box-only `ym-endface/`), `V9YM/NoFixedPointFeed.lean`, `V9YM/FixedPointReduction.lean`,
-  `V9YM/AxiomsRound5.lean`; `V9YM.lean` imports them.
+  `V9YM/AxiomsRound5.lean`, `V9YM/BypassFeed.lean`, `V9YM/AxiomsBypass.lean`; `V9YM.lean` imports them.
 - `round5/`: this note, 2D scripts and logs, axiom log. `ym-endface/`: the box-only working folder of 2026-12-06/10 (EndFace, FluxCard,
   Ising contrast test, numerics), preserved as is; its `NoFixedPoint.lean` has the same declarations as `V9YM/NoFixedPoint.lean`; only the header comment and the trailing `#print axioms` lines differ.
 - Council record: StevenHrovat/council, `2026-12-10-round5-ym-fixed-point.md`.
