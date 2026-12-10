@@ -1,0 +1,3 @@
+'V9YM.FluxD6.domSet_diagInvariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.FluxD6.handoverSideRunning_of_fluxBranch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.FluxD6.channelDominance_iff_univ' depends on axioms: [propext, Classical.choice, Quot.sound]

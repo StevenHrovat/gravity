@@ -1,0 +1,15 @@
+/workspace/ym-endface/EndFace.lean:151:20: error: `simp` made no progress
+/workspace/ym-endface/EndFace.lean:148:0: warning: Definition `V9YM.EndFace.involAct` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+/workspace/ym-endface/EndFace.lean:153:42: warning: This simp argument is unused:
+  h x
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'V9YM.EndFace.twistCertN_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.handoverSide_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.twistCertN_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.twistCertN_two_sqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.card_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]

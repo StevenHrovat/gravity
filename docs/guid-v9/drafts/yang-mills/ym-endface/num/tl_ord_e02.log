@@ -1,0 +1,22 @@
+# two-layer mx=3 (g=0.25,J=0.1) layer2 ordered g=0.5 J=0.25 eps=0.2
+ms=4 (N=128): g_odd(flux)=0.3343 g_even(singlet)=0.00218
+   n=1: global c_even=0.9986 c_odd=0.7898 | local c: x_even_w2=0.2212 s_s0=0.9935 s_s0s1=0.2224
+   n=2: global c_even=0.9964 c_odd=0.5707 | local c: x_even_w2=0.0511 s_s0=0.9907 s_s0s1=0.0411
+   n=4: global c_even=0.9921 c_odd=0.2927 | local c: x_even_w2=0.0029 s_s0=0.9863 s_s0s1=0.0012
+   n=8: global c_even=0.9834 c_odd=0.0769 | local c: x_even_w2=0.0000 s_s0=0.9778 s_s0s1=0.0000
+   n=16: global c_even=0.9664 c_odd=0.0053 | local c: x_even_w2=0.0000 s_s0=0.9608 s_s0s1=0.0000
+   n=32: global c_even=0.9333 c_odd=0.0000 | local c: x_even_w2=0.0000 s_s0=0.9279 s_s0s1=0.0000
+ms=6 (N=512): g_odd(flux)=0.3342 g_even(singlet)=0.00014
+   n=1: global c_even=0.9999 c_odd=0.7898 | local c: x_even_w2=0.2236 s_s0=0.9945 s_s0s1=0.2955
+   n=2: global c_even=0.9998 c_odd=0.5707 | local c: x_even_w2=0.0534 s_s0=0.9936 s_s0s1=0.0704
+   n=4: global c_even=0.9995 c_odd=0.2928 | local c: x_even_w2=0.0033 s_s0=0.9931 s_s0s1=0.0032
+   n=8: global c_even=0.9990 c_odd=0.0769 | local c: x_even_w2=0.0000 s_s0=0.9926 s_s0s1=0.0000
+   n=16: global c_even=0.9979 c_odd=0.0053 | local c: x_even_w2=0.0000 s_s0=0.9915 s_s0s1=0.0000
+   n=32: global c_even=0.9956 c_odd=0.0000 | local c: x_even_w2=0.0000 s_s0=0.9892 s_s0s1=0.0000
+ms=8 (N=2048): g_odd(flux)=0.3343 g_even(singlet)=0.00001
+   n=1: global c_even=1.0000 c_odd=0.7898 | local c: x_even_w2=0.2244 s_s0=0.9944 s_s0s1=0.3452
+   n=2: global c_even=1.0000 c_odd=0.5707 | local c: x_even_w2=0.0552 s_s0=0.9936 s_s0s1=0.0967
+   n=4: global c_even=1.0000 c_odd=0.2928 | local c: x_even_w2=0.0038 s_s0=0.9934 s_s0s1=0.0062
+   n=8: global c_even=0.9999 c_odd=0.0769 | local c: x_even_w2=0.0000 s_s0=0.9934 s_s0s1=0.0000
+   n=16: global c_even=0.9998 c_odd=0.0053 | local c: x_even_w2=0.0000 s_s0=0.9933 s_s0s1=0.0000
+   n=32: global c_even=0.9997 c_odd=0.0000 | local c: x_even_w2=0.0000 s_s0=0.9931 s_s0s1=0.0000

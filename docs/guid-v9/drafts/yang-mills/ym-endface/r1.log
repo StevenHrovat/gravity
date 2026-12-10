@@ -1,0 +1,19 @@
+/workspace/ym-endface/Running.lean:113:33: warning: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/workspace/ym-endface/Running.lean:146:23: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/workspace/ym-endface/Running.lean:149:19: warning: Unused tactic linter: `push_cast` does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'V9YM.Running.twistCertOn_Kz_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Running.runSet_diag' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Running.running_window_suff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Running.running_window_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Running.running_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Running.overlap_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.Running.running_window_iff_k' depends on axioms: [propext, Classical.choice, Quot.sound]

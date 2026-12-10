@@ -1,0 +1,10 @@
+layer2 ordered (Kt=1.0,Ks=0.5)
+   eps=0.00: g_odd(flux)=0.3909  g_even(singlet)=0.00001
+   eps=0.05: g_odd(flux)=0.3709  g_even(singlet)=0.00001
+   eps=0.20: g_odd(flux)=0.3153  g_even(singlet)=0.00001
+   eps=0.60: g_odd(flux)=0.2019  g_even(singlet)=0.00001
+layer2 disordered (Kt=0.2,Ks=0.1)
+   eps=0.00: g_odd(flux)=0.3909  g_even(singlet)=1.15795
+   eps=0.05: g_odd(flux)=0.3887  g_even(singlet)=1.15695
+   eps=0.20: g_odd(flux)=0.3812  g_even(singlet)=1.15370
+   eps=0.60: g_odd(flux)=0.3567  g_even(singlet)=1.14424

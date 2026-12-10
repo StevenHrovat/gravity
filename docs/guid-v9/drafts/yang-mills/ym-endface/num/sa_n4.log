@@ -1,0 +1,5 @@
+SA n=4 S=2 m=16: sup_R~0.6504 (Delta=1.552, Delta/m=0.0970)
+SA n=4 S=2 m=24: sup_R~0.7929 (Delta=2.158, Delta/m=0.0899)
+SA n=4 S=2 m=32: sup_R~0.8646 (Delta=2.623, Delta/m=0.0820)
+SA n=4 S=2 m=48: sup_R~0.9319 (Delta=3.346, Delta/m=0.0697)
+SA n=4 S=2 m=64: sup_R~0.9759 (Delta=4.405, Delta/m=0.0688)

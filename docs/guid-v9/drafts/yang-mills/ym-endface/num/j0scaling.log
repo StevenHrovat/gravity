@@ -1,0 +1,14 @@
+# J=0 exact: gamma=0.25 t=tanh(0.5)=0.4621
+m=4: n=1: c_even=0.2975 c_full=0.6438  n=2: c_even=0.0674 c_full=0.3155  n=3: c_even=0.0146 c_full=0.1475  n=4: c_even=0.0031 c_full=0.0684
+m=6: n=1: c_even=0.4145 c_full=0.7510  n=2: c_even=0.0995 c_full=0.3884  n=3: c_even=0.0218 c_full=0.1838  n=4: c_even=0.0047 c_full=0.0854
+m=8: n=1: c_even=0.4835 c_full=0.8213  n=2: c_even=0.1225 c_full=0.4464  n=3: c_even=0.0271 c_full=0.2138  n=4: c_even=0.0058 c_full=0.0996
+m=16: n=1: c_even=0.7142 c_full=0.9465  n=2: c_even=0.2209 c_full=0.6052  n=3: c_even=0.0513 c_full=0.3032  n=4: c_even=0.0111 c_full=0.1426
+m=32: n=1: c_even=0.9084 c_full=0.9941  n=2: c_even=0.3837 c_full=0.7748  n=3: c_even=0.0973 c_full=0.4213  n=4: c_even=0.0216 c_full=0.2021
+m=64: n=1: c_even=0.9895 c_full=0.9999  n=2: c_even=0.6112 c_full=0.9149  n=3: c_even=0.1825 c_full=0.5695  n=4: c_even=0.0421 c_full=0.2838
+n_half(m): smallest n with c_even<=1/2
+  m=4: n_half=1
+  m=8: n_half=1
+  m=16: n_half=2
+  m=32: n_half=2
+  m=64: n_half=3
+  m=96: n_half=3

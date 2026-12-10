@@ -1,0 +1,26 @@
+gamma=0.25 J=0.1 t=tanh(2g)=0.4621
+ m=4 lam_odd/lam_even=0.67642 deg_odd_top=1
+   n=1: eflux_all=0.96403 (E=0:0.96403) eflux_S1=0.47818 eflux_S2=0.77012  eflux_all/r^n=1.425
+   n=2: eflux_all=0.72499 (E=0:0.70013) eflux_S1=0.25831 eflux_S2=0.45687  eflux_all/r^n=1.585
+   n=4: eflux_all=0.26766 (E=0:0.18054) eflux_S1=0.12223 eflux_S2=0.18965  eflux_all/r^n=1.279
+   n=8: eflux_all=0.04532 (E=0:0.00832) eflux_S1=0.07134 eflux_S2=0.08525  eflux_all/r^n=1.034
+ m=6 lam_odd/lam_even=0.68651 deg_odd_top=1
+   n=1: eflux_all=0.99505 (E=0:0.99505) eflux_S1=0.47762 eflux_S2=0.76982  eflux_all/r^n=1.449
+   n=2: eflux_all=0.87873 (E=0:0.86207) eflux_S1=0.25447 eflux_S2=0.45304  eflux_all/r^n=1.865
+   n=4: eflux_all=0.37288 (E=0:0.26717) eflux_S1=0.11288 eflux_S2=0.17758  eflux_all/r^n=1.679
+   n=8: eflux_all=0.05784 (E=0:0.01248) eflux_S1=0.06291 eflux_S2=0.07475  eflux_all/r^n=1.172
+ m=8 lam_odd/lam_even=0.68870 deg_odd_top=1
+   n=1: eflux_all=0.99933 (E=0:0.99933) eflux_S1=0.47760 eflux_S2=0.76981  eflux_all/r^n=1.451
+   n=2: eflux_all=0.94944 (E=0:0.93966) eflux_S1=0.25402 eflux_S2=0.45260  eflux_all/r^n=2.002
+   n=4: eflux_all=0.47550 (E=0:0.34969) eflux_S1=0.11071 eflux_S2=0.17472  eflux_all/r^n=2.114
+   n=8: eflux_all=0.07187 (E=0:0.01664) eflux_S1=0.06041 eflux_S2=0.07123  eflux_all/r^n=1.420
+ m=10 lam_odd/lam_even=0.68922 deg_odd_top=1
+   n=1: eflux_all=0.99991 (E=0:0.99991) eflux_S1=0.47760 eflux_S2=0.76981  eflux_all/r^n=1.451
+   n=2: eflux_all=0.97939 (E=0:0.97421) eflux_S1=0.25397 eflux_S2=0.45254  eflux_all/r^n=2.062
+   n=4: eflux_all=0.56847 (E=0:0.42711) eflux_S1=0.11022 eflux_S2=0.17407  eflux_all/r^n=2.519
+   n=8: eflux_all=0.08789 (E=0:0.02079) eflux_S1=0.05970 eflux_S2=0.07021  eflux_all/r^n=1.726
+ m=12 lam_odd/lam_even=0.68935 deg_odd_top=1
+   n=1: eflux_all=0.99999 (E=0:0.99999) eflux_S1=0.47760 eflux_S2=0.76981  eflux_all/r^n=1.451
+   n=2: eflux_all=0.99168 (E=0:0.98909) eflux_S1=0.25396 eflux_S2=0.45254  eflux_all/r^n=2.087
+   n=4: eflux_all=0.64928 (E=0:0.49875) eflux_S1=0.11012 eflux_S2=0.17393  eflux_all/r^n=2.875
+   n=8: eflux_all=0.10477 (E=0:0.02495) eflux_S1=0.05950 eflux_S2=0.06993  eflux_all/r^n=2.054

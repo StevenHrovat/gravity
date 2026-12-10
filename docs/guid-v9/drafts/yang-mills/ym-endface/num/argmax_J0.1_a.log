@@ -1,0 +1,48 @@
+J=0.1 m=6 n=1: sup=0.9951 argmax=(x=+---++, y=+---++) ov=6 #ties=128 frozen(1,1)=0.9951
+    sup after excising B_k(|ov|>=m-2k): k0:0.964 k1:0.762 k2:0.000 k3:nan
+    M1: mean r=0.7856 median r=0.9640  P(r>.3)=0.873 P(r>.5)=0.873 P(r>.7)=0.873  P(|ov|<=2)=0.436
+    M2: mean r=0.6150 median r=0.7616  P(r>.3)=0.729 P(r>.5)=0.729 P(r>.7)=0.729  P(|ov|<=2)=0.712
+J=0.1 m=6 n=2: sup=0.9290 argmax=(x=------, y=++++++) ov=-6 #ties=4 frozen(1,1)=0.9290
+    sup after excising B_k(|ov|>=m-2k): k0:0.804 k1:0.583 k2:0.224 k3:nan
+    M1: mean r=0.4888 median r=0.5024  P(r>.3)=0.760 P(r>.5)=0.530 P(r>.7)=0.325  P(|ov|<=2)=0.634
+    M2: mean r=0.4436 median r=0.4879  P(r>.3)=0.715 P(r>.5)=0.479 P(r>.7)=0.256  P(|ov|<=2)=0.712
+J=0.1 m=6 n=4: sup=0.5762 argmax=(x=++++++, y=++++++) ov=6 #ties=4 frozen(1,1)=0.5762
+    sup after excising B_k(|ov|>=m-2k): k0:0.423 k1:0.310 k2:0.182 k3:nan
+    M1: mean r=0.1887 median r=0.1776  P(r>.3)=0.190 P(r>.5)=0.035 P(r>.7)=0.000  P(|ov|<=2)=0.705
+    M2: mean r=0.1866 median r=0.1711  P(r>.3)=0.185 P(r>.5)=0.033 P(r>.7)=0.000  P(|ov|<=2)=0.712
+J=0.1 m=6 n=8: sup=0.1361 argmax=(x=++++++, y=++++++) ov=6 #ties=4 frozen(1,1)=0.1361
+    sup after excising B_k(|ov|>=m-2k): k0:0.096 k1:0.069 k2:0.039 k3:nan
+    M1: mean r=0.0359 median r=0.0268  P(r>.3)=0.000 P(r>.5)=0.000 P(r>.7)=0.000  P(|ov|<=2)=0.712
+    M2: mean r=0.0359 median r=0.0268  P(r>.3)=0.000 P(r>.5)=0.000 P(r>.7)=0.000  P(|ov|<=2)=0.712
+J=0.1 m=8 n=1: sup=0.9993 argmax=(x=--++--++, y=--++--++) ov=8 #ties=512 frozen(1,1)=0.9993
+    sup after excising B_k(|ov|>=m-2k): k0:0.995 k1:0.964 k2:0.762 k3:0.000 k4:nan
+    M1: mean r=0.8499 median r=0.9640  P(r>.3)=0.914 P(r>.5)=0.914 P(r>.7)=0.914  P(|ov|<=2)=0.305
+    M2: mean r=0.6526 median r=0.7616  P(r>.3)=0.759 P(r>.5)=0.759 P(r>.7)=0.759  P(|ov|<=2)=0.649
+J=0.1 m=8 n=2: sup=0.9758 argmax=(x=--------, y=++++++++) ov=-8 #ties=4 frozen(1,1)=0.9758
+    sup after excising B_k(|ov|>=m-2k): k0:0.930 k1:0.839 k2:0.652 k3:0.329 k4:nan
+    M1: mean r=0.5505 median r=0.5398  P(r>.3)=0.793 P(r>.5)=0.574 P(r>.7)=0.411  P(|ov|<=2)=0.539
+    M2: mean r=0.4853 median r=0.4988  P(r>.3)=0.738 P(r>.5)=0.491 P(r>.7)=0.309  P(|ov|<=2)=0.649
+J=0.1 m=8 n=4: sup=0.7044 argmax=(x=--------, y=++++++++) ov=-8 #ties=4 frozen(1,1)=0.7044
+    sup after excising B_k(|ov|>=m-2k): k0:0.585 k1:0.493 k2:0.383 k3:0.271 k4:nan
+    M1: mean r=0.2128 median r=0.1881  P(r>.3)=0.250 P(r>.5)=0.048 P(r>.7)=0.008  P(|ov|<=2)=0.637
+    M2: mean r=0.2089 median r=0.1868  P(r>.3)=0.241 P(r>.5)=0.044 P(r>.7)=0.007  P(|ov|<=2)=0.649
+J=0.1 m=8 n=8: sup=0.1817 argmax=(x=--------, y=++++++++) ov=-8 #ties=4 frozen(1,1)=0.1817
+    sup after excising B_k(|ov|>=m-2k): k0:0.142 k1:0.114 k2:0.084 k3:0.061 k4:nan
+    M1: mean r=0.0388 median r=0.0306  P(r>.3)=0.000 P(r>.5)=0.000 P(r>.7)=0.000  P(|ov|<=2)=0.648
+    M2: mean r=0.0387 median r=0.0306  P(r>.3)=0.000 P(r>.5)=0.000 P(r>.7)=0.000  P(|ov|<=2)=0.649
+J=0.1 m=10 n=1: sup=0.9999 argmax=(x=-+-+-+-+-+, y=-+-+-+-+-+) ov=10 #ties=2048 frozen(1,1)=0.9999
+    sup after excising B_k(|ov|>=m-2k): k0:0.999 k1:0.995 k2:0.964 k3:0.762 k4:0.000
+    M1: mean r=0.8937 median r=0.9951  P(r>.3)=0.941 P(r>.5)=0.941 P(r>.7)=0.941  P(|ov|<=2)=0.215
+    M2: mean r=0.6818 median r=0.7616  P(r>.3)=0.782 P(r>.5)=0.782 P(r>.7)=0.782  P(|ov|<=2)=0.598
+J=0.1 m=10 n=2: sup=0.9919 argmax=(x=++++++++++, y=++++++++++) ov=10 #ties=4 frozen(1,1)=0.9919
+    sup after excising B_k(|ov|>=m-2k): k0:0.976 k1:0.943 k2:0.869 k3:0.712 k4:0.426
+    M1: mean r=0.6024 median r=0.6889  P(r>.3)=0.821 P(r>.5)=0.641 P(r>.7)=0.482  P(|ov|<=2)=0.464
+    M2: mean r=0.5193 median r=0.5059  P(r>.3)=0.756 P(r>.5)=0.536 P(r>.7)=0.353  P(|ov|<=2)=0.598
+J=0.1 m=10 n=4: sup=0.7987 argmax=(x=----------, y=++++++++++) ov=-10 #ties=4 frozen(1,1)=0.7987
+    sup after excising B_k(|ov|>=m-2k): k0:0.711 k1:0.640 k2:0.553 k3:0.459 k4:0.354
+    M1: mean r=0.2360 median r=0.2112  P(r>.3)=0.319 P(r>.5)=0.081 P(r>.7)=0.010  P(|ov|<=2)=0.583
+    M2: mean r=0.2300 median r=0.2053  P(r>.3)=0.305 P(r>.5)=0.073 P(r>.7)=0.008  P(|ov|<=2)=0.598
+J=0.1 m=10 n=8: sup=0.2259 argmax=(x=----------, y=++++++++++) ov=-10 #ties=4 frozen(1,1)=0.2259
+    sup after excising B_k(|ov|>=m-2k): k0:0.187 k1:0.159 k2:0.130 k3:0.105 k4:0.081
+    M1: mean r=0.0423 median r=0.0332  P(r>.3)=0.000 P(r>.5)=0.000 P(r>.7)=0.000  P(|ov|<=2)=0.598
+    M2: mean r=0.0423 median r=0.0332  P(r>.3)=0.000 P(r>.5)=0.000 P(r>.7)=0.000  P(|ov|<=2)=0.598

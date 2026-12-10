@@ -1,0 +1,7 @@
+'V9YM.EndFace.twistCertN_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.handoverSide_factor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.twistCertN_two_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.twistCertN_two_sqrt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.card_of_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.HandoverSideSU2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'V9YM.EndFace.faceAct' depends on axioms: [propext, Classical.choice, Quot.sound]

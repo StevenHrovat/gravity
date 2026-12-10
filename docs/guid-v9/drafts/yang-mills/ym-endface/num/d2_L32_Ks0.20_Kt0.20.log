@@ -1,0 +1,9 @@
+# D=2 L=32 Lt=32 Ks=0.2 Kt=0.2
+# patch_sites logc err  (cumulative; rows at completed s x s patches or every site for D=1)
+1 -0.01599 0.00747
+4 -0.04984 0.01311
+9 -0.08704 0.01717
+16 -0.10975 0.02236
+25 -0.16606 0.02964
+36 -0.21502 0.03632
+49 -0.22888 0.04250

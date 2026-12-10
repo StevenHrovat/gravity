@@ -1,0 +1,52 @@
+m=  16 n=2: M1 N=240 mean r=0.6921 med r=0.7971 P(r>.1)=0.946 P(r>.3)=0.863 <|D|>/sqrt(m)=0.6070 <D>/m=+0.1337 sd(D)/sqrt(m)=0.5060
+m=  16 n=2: M2 N=80 mean r=0.5892 med r=0.7156 P(r>.1)=0.887 P(r>.3)=0.762 <|D|>/sqrt(m)=0.4509 <D>/m=+0.0003 sd(D)/sqrt(m)=0.5615
+m=  16 n=2: frozen Delta=8.805 r_frozen=0.9997  Delta_frozen/m=0.5503
+m=  16 n=4: M1 N=240 mean r=0.2694 med r=0.2334 P(r>.1)=0.767 P(r>.3)=0.383 <|D|>/sqrt(m)=0.1463 <D>/m=+0.0124 sd(D)/sqrt(m)=0.1794
+m=  16 n=4: M2 N=80 mean r=0.2812 med r=0.2543 P(r>.1)=0.812 P(r>.3)=0.412 <|D|>/sqrt(m)=0.1521 <D>/m=-0.0005 sd(D)/sqrt(m)=0.1883
+m=  16 n=4: frozen Delta=3.504 r_frozen=0.9416  Delta_frozen/m=0.2190
+m=  16 n=6: M1 N=240 mean r=0.1187 med r=0.0980 P(r>.1)=0.479 P(r>.3)=0.054 <|D|>/sqrt(m)=0.0603 <D>/m=+0.0010 sd(D)/sqrt(m)=0.0758
+m=  16 n=6: M2 N=80 mean r=0.1175 med r=0.0976 P(r>.1)=0.475 P(r>.3)=0.013 <|D|>/sqrt(m)=0.0596 <D>/m=-0.0003 sd(D)/sqrt(m)=0.0745
+m=  16 n=6: frozen Delta=1.575 r_frozen=0.6570  Delta_frozen/m=0.0984
+m=  16 n=8: M1 N=240 mean r=0.0519 med r=0.0398 P(r>.1)=0.146 P(r>.3)=0.000 <|D|>/sqrt(m)=0.0260 <D>/m=+0.0002 sd(D)/sqrt(m)=0.0339
+m=  16 n=8: M2 N=80 mean r=0.0499 med r=0.0428 P(r>.1)=0.125 P(r>.3)=0.000 <|D|>/sqrt(m)=0.0250 <D>/m=-0.0001 sd(D)/sqrt(m)=0.0317
+m=  16 n=8: frozen Delta=0.736 r_frozen=0.3521  Delta_frozen/m=0.0460
+  (m=16 done in 50s)
+m=  32 n=2: M1 N=240 mean r=0.8698 med r=0.9778 P(r>.1)=0.979 P(r>.3)=0.958 <|D|>/sqrt(m)=0.8433 <D>/m=+0.1462 sd(D)/sqrt(m)=0.5164
+m=  32 n=2: M2 N=80 mean r=0.6631 med r=0.7627 P(r>.1)=0.938 P(r>.3)=0.812 <|D|>/sqrt(m)=0.4388 <D>/m=+0.0027 sd(D)/sqrt(m)=0.5694
+m=  32 n=2: frozen Delta=17.610 r_frozen=1.0000  Delta_frozen/m=0.5503
+m=  32 n=4: M1 N=240 mean r=0.4272 med r=0.4245 P(r>.1)=0.854 P(r>.3)=0.617 <|D|>/sqrt(m)=0.1839 <D>/m=+0.0201 sd(D)/sqrt(m)=0.1992
+m=  32 n=4: M2 N=80 mean r=0.3597 med r=0.3145 P(r>.1)=0.825 P(r>.3)=0.550 <|D|>/sqrt(m)=0.1516 <D>/m=+0.0011 sd(D)/sqrt(m)=0.2011
+m=  32 n=4: frozen Delta=7.008 r_frozen=0.9982  Delta_frozen/m=0.2190
+m=  32 n=6: M1 N=240 mean r=0.1720 med r=0.1490 P(r>.1)=0.646 P(r>.3)=0.175 <|D|>/sqrt(m)=0.0630 <D>/m=+0.0030 sd(D)/sqrt(m)=0.0791
+m=  32 n=6: M2 N=80 mean r=0.1645 med r=0.1280 P(r>.1)=0.613 P(r>.3)=0.138 <|D|>/sqrt(m)=0.0608 <D>/m=+0.0005 sd(D)/sqrt(m)=0.0828
+m=  32 n=6: frozen Delta=3.150 r_frozen=0.9178  Delta_frozen/m=0.0984
+m=  32 n=8: M1 N=240 mean r=0.0745 med r=0.0559 P(r>.1)=0.300 P(r>.3)=0.008 <|D|>/sqrt(m)=0.0265 <D>/m=+0.0002 sd(D)/sqrt(m)=0.0344
+m=  32 n=8: M2 N=80 mean r=0.0731 med r=0.0522 P(r>.1)=0.250 P(r>.3)=0.013 <|D|>/sqrt(m)=0.0261 <D>/m=+0.0002 sd(D)/sqrt(m)=0.0360
+m=  32 n=8: frozen Delta=1.471 r_frozen=0.6265  Delta_frozen/m=0.0460
+  (m=32 done in 71s)
+m=  64 n=2: M1 N=240 mean r=0.9519 med r=0.9997 P(r>.1)=0.996 P(r>.3)=0.988 <|D|>/sqrt(m)=1.0846 <D>/m=+0.1350 sd(D)/sqrt(m)=0.5361
+m=  64 n=2: M2 N=80 mean r=0.7273 med r=0.8313 P(r>.1)=0.975 P(r>.3)=0.887 <|D|>/sqrt(m)=0.3893 <D>/m=-0.0077 sd(D)/sqrt(m)=0.4998
+m=  64 n=2: frozen Delta=35.220 r_frozen=1.0000  Delta_frozen/m=0.5503
+m=  64 n=4: M1 N=240 mean r=0.5699 med r=0.5989 P(r>.1)=0.958 P(r>.3)=0.750 <|D|>/sqrt(m)=0.2033 <D>/m=+0.0179 sd(D)/sqrt(m)=0.2045
+m=  64 n=4: M2 N=80 mean r=0.4422 med r=0.3918 P(r>.1)=0.887 P(r>.3)=0.662 <|D|>/sqrt(m)=0.1408 <D>/m=-0.0041 sd(D)/sqrt(m)=0.1772
+m=  64 n=4: frozen Delta=14.015 r_frozen=1.0000  Delta_frozen/m=0.2190
+m=  64 n=6: M1 N=240 mean r=0.2395 med r=0.2327 P(r>.1)=0.771 P(r>.3)=0.346 <|D|>/sqrt(m)=0.0632 <D>/m=+0.0028 sd(D)/sqrt(m)=0.0739
+m=  64 n=6: M2 N=80 mean r=0.2243 med r=0.1779 P(r>.1)=0.713 P(r>.3)=0.312 <|D|>/sqrt(m)=0.0593 <D>/m=-0.0020 sd(D)/sqrt(m)=0.0737
+m=  64 n=6: frozen Delta=6.300 r_frozen=0.9963  Delta_frozen/m=0.0984
+m=  64 n=8: M1 N=240 mean r=0.1102 med r=0.0909 P(r>.1)=0.446 P(r>.3)=0.025 <|D|>/sqrt(m)=0.0279 <D>/m=+0.0006 sd(D)/sqrt(m)=0.0347
+m=  64 n=8: M2 N=80 mean r=0.1024 med r=0.0792 P(r>.1)=0.425 P(r>.3)=0.025 <|D|>/sqrt(m)=0.0259 <D>/m=-0.0009 sd(D)/sqrt(m)=0.0322
+m=  64 n=8: frozen Delta=2.942 r_frozen=0.8998  Delta_frozen/m=0.0460
+  (m=64 done in 82s)
+m= 128 n=2: M1 N=240 mean r=0.9934 med r=1.0000 P(r>.1)=1.000 P(r>.3)=0.996 <|D|>/sqrt(m)=1.6387 <D>/m=+0.1447 sd(D)/sqrt(m)=0.5314
+m= 128 n=2: M2 N=80 mean r=0.8298 med r=0.9801 P(r>.1)=0.975 P(r>.3)=0.900 <|D|>/sqrt(m)=0.4604 <D>/m=-0.0005 sd(D)/sqrt(m)=0.5696
+m= 128 n=2: frozen Delta=70.441 r_frozen=1.0000  Delta_frozen/m=0.5503
+m= 128 n=4: M1 N=240 mean r=0.7319 med r=0.8502 P(r>.1)=0.971 P(r>.3)=0.883 <|D|>/sqrt(m)=0.2340 <D>/m=+0.0180 sd(D)/sqrt(m)=0.1870
+m= 128 n=4: M2 N=80 mean r=0.6151 med r=0.7195 P(r>.1)=0.925 P(r>.3)=0.800 <|D|>/sqrt(m)=0.1680 <D>/m=-0.0012 sd(D)/sqrt(m)=0.2054
+m= 128 n=4: frozen Delta=28.030 r_frozen=1.0000  Delta_frozen/m=0.2190
+m= 128 n=6: M1 N=240 mean r=0.3381 med r=0.2987 P(r>.1)=0.812 P(r>.3)=0.500 <|D|>/sqrt(m)=0.0680 <D>/m=+0.0033 sd(D)/sqrt(m)=0.0781
+m= 128 n=6: M2 N=80 mean r=0.3519 med r=0.3415 P(r>.1)=0.812 P(r>.3)=0.588 <|D|>/sqrt(m)=0.0700 <D>/m=-0.0007 sd(D)/sqrt(m)=0.0853
+m= 128 n=6: frozen Delta=12.601 r_frozen=1.0000  Delta_frozen/m=0.0984
+m= 128 n=8: M1 N=240 mean r=0.1647 med r=0.1532 P(r>.1)=0.667 P(r>.3)=0.133 <|D|>/sqrt(m)=0.0299 <D>/m=+0.0007 sd(D)/sqrt(m)=0.0356
+m= 128 n=8: M2 N=80 mean r=0.1678 med r=0.1476 P(r>.1)=0.700 P(r>.3)=0.150 <|D|>/sqrt(m)=0.0304 <D>/m=-0.0003 sd(D)/sqrt(m)=0.0370
+m= 128 n=8: frozen Delta=5.885 r_frozen=0.9945  Delta_frozen/m=0.0460
+  (m=128 done in 34s)

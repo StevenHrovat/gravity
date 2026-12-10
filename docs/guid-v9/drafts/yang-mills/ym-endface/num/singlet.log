@@ -1,0 +1,16 @@
+gamma=0.25 J=0.05  (Kt=2g=0.5, Ks=2J=0.1)
+  m= 6: g_odd(flux)=0.5720  g_even(singlet)=1.2173  ratio g_even/g_odd=2.128 | corr decay: odd obs 0.6261 even obs 1.2373 | 2*g_odd=1.1440
+  m= 8: g_odd(flux)=0.5719  g_even(singlet)=1.1862  ratio g_even/g_odd=2.074 | corr decay: odd obs 0.6299 even obs 1.2524 | 2*g_odd=1.1439
+  m=10: g_odd(flux)=0.5719  g_even(singlet)=1.1713  ratio g_even/g_odd=2.048 | corr decay: odd obs 0.6304 even obs 1.2728 | 2*g_odd=1.1439
+gamma=0.25 J=0.1  (Kt=2g=0.5, Ks=2J=0.2)
+  m= 6: g_odd(flux)=0.3761  g_even(singlet)=0.9575  ratio g_even/g_odd=2.546 | corr decay: odd obs 0.3926 even obs 0.9578 | 2*g_odd=0.7523
+  m= 8: g_odd(flux)=0.3730  g_even(singlet)=0.8721  ratio g_even/g_odd=2.338 | corr decay: odd obs 0.4065 even obs 0.8756 | 2*g_odd=0.7459
+  m=10: g_odd(flux)=0.3722  g_even(singlet)=0.8287  ratio g_even/g_odd=2.226 | corr decay: odd obs 0.4167 even obs 0.8441 | 2*g_odd=0.7444
+gamma=0.25 J=0.15  (Kt=2g=0.5, Ks=2J=0.3)
+  m= 6: g_odd(flux)=0.2082  g_even(singlet)=0.8302  ratio g_even/g_odd=3.988 | corr decay: odd obs 0.2095 even obs 0.8302 | 2*g_odd=0.4163
+  m= 8: g_odd(flux)=0.1905  g_even(singlet)=0.6666  ratio g_even/g_odd=3.498 | corr decay: odd obs 0.1958 even obs 0.6667 | 2*g_odd=0.3811
+  m=10: g_odd(flux)=0.1820  g_even(singlet)=0.5731  ratio g_even/g_odd=3.148 | corr decay: odd obs 0.1938 even obs 0.5736 | 2*g_odd=0.3641
+gamma=0.15 J=0.1  (Kt=2g=0.3, Ks=2J=0.2)
+  m= 6: g_odd(flux)=0.8341  g_even(singlet)=1.8406  ratio g_even/g_odd=2.207 | corr decay: odd obs 0.8594 even obs 1.8412 | 2*g_odd=1.6681
+  m= 8: g_odd(flux)=0.8334  g_even(singlet)=1.7682  ratio g_even/g_odd=2.122 | corr decay: odd obs 0.8774 even obs 1.7751 | 2*g_odd=1.6669
+  m=10: g_odd(flux)=0.8334  g_even(singlet)=1.7328  ratio g_even/g_odd=2.079 | corr decay: odd obs 0.8848 even obs 1.7630 | 2*g_odd=1.6667
