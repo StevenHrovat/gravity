@@ -1,0 +1,6 @@
+'D6Claim09.factor_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6Claim09.sum_sq_le_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6Claim09.count_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6Claim09.transport_and_decay_compatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6Claim09.no_margin_under_decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'D6Claim09.decay_allows_margin_below_one' depends on axioms: [propext, Classical.choice, Quot.sound]
