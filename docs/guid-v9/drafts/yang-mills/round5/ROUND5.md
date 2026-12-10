@@ -15,18 +15,24 @@ of the consolidation paper (`docs/consolidation-2026-12/`, item L2). Tags: [Lean
 | **new** `handoverSide_of_noFixedPoint`, `fineOneBox_of_noFixedPoint`: the whole chain NoFixedPoint ⇒ HandoverSide 2 ⇒ FineOneBox | `V9YM/NoFixedPointFeed.lean` | [Lean], **compiled for the first time** (the wiring was an uncompiled `.txt` because the V9YM oleans were lost) |
 | **new** `FixedPointReduction` (below) | `V9YM/FixedPointReduction.lean` | [Lean] |
 
+Lean does not wire the bypass itself to `FineOneBox`: `NoFixedPointFeed.lean` wires the NoFixedPoint route
+(`fineOneBox_of_noFixedPoint`) and the crossing hypothesis `∀ i, π/8 < arctan (c i)` to `HandoverSide 2` (`handoverSide_of_crossing`);
+there is no compiled theorem from the bypass lemmas `cross_of_continuum` / `cross_of_confinement` to `FineOneBox`.
+
 Build: the V9YM project (`lakefile.toml`, Lean v4.34.0, Mathlib v4.34.0) was rebuilt in full on the box (9,086 jobs, success),
 then the three new modules. Axioms (`V9YM/AxiomsRound5.lean`, log `round5/axioms-round5.log`): every theorem listed there depends
 on `[propext, Classical.choice, Quot.sound]` only. No `sorry`, no `axiom`.
 
-**Still assumed (not derived from the Wilson action):** NoFixedPoint (or, after §2, the single-scale crossing), continuity of τ,
+**Still assumed (not derived from the Wilson action), NoFixedPoint route:** NoFixedPoint, continuity of τ,
 the artefact bound uniformly in the cutoff, the perturbative start, `CentreSym`, `FineStructureByPaths`, and implicitly the
-existence of a cutoff-independent step map (a continuum limit).
+existence of a cutoff-independent step map (a continuum limit). On the single-scale bypass route of §2, continuity of τ and the
+perturbative start are not used; its inputs are the continuum angle at one doubling `J` and the artefacts at `J`.
 
 ## 2. What NoFixedPoint really asks for [Lean, `V9YM/FixedPointReduction.lean`]
 
-- `noFixedPoint_iff_rises`: if the continuum angle is `f` of physical size and `τ (f x) = f (2x)`, then
-  NoFixedPoint ⟺ `f x < f (2x)` wherever `f x ∈ [a,b]`. `noFixedPoint_of_strictMono`: strict monotonicity suffices.
+- `noFixedPoint_iff_rises`: if the continuum angle is `f` of physical size, `τ (f x) = f (2x)`, and every angle of the stretch is
+  attained by `f` (`Icc a b ⊆ f '' S`, the hypothesis `hsurj`; needed for ⇐), then
+  NoFixedPoint ⟺ `f x < f (2x)` wherever `f x ∈ [a,b]`. `noFixedPoint_of_strictMono`: strict monotonicity suffices (same hypothesis).
 - `not_noFixedPoint_of_plateau`, `fixed_of_constant`: one doubling plateau (a scale-invariant point, as in critical 2D Ising) kills it.
 - **Bypass.** `cross_of_continuum`: if the continuum angle at one doubling `J` exceeds `π/8 + η` and the artefacts at `J` are `≤ η`,
   every cutoff crosses at `J`; no NoFixedPoint needed. `cross_of_confinement`: the same from a continuum limit `lim > π/8 + η`
@@ -50,10 +56,14 @@ cutoff independent (artefacts η = 0).
   `[0.3, 1.0]` (2,800 cells, lower bound 0.161); `c(0.3) = 0.00828`, `c(0.8) = 0.47316`.
 - **Every boundary at once (only at t = 0.8)**: `Z(U,−V)/Z(U,V) ≥ min K_t / max K_t ≥ 0.4731638 > √2 − 1` for all boundary holonomies
   `U, V` (4,000 interval cells in the class angle; no heat-kernel monotonicity assumed). (`round5/certify_pointwise.py`, `.log`)
+  The bound rests on the annulus-kernel identity stated in `certify_pointwise.py`: `Z(U,V) = ∫ dg K_t(U g V⁻¹ g⁻¹)` (character
+  orthogonality), twisted `Z(U,−V) = ∫ dg K_t(−U g V⁻¹ g⁻¹)`, with all sums over `n ≥ 1`; hence
+  `Z(U,−V)/Z(U,V) ≥ min_g K_t(g) / max_g K_t(g) = min_φ K_t(φ) / K_t(0)`. The identity is [classical], not Lean-checked.
 - So in 2D the crossing input of the bypass holds: crossing at one finite size, pointwise, η = 0. The pointwise crossing comes
   later than the averaged one (t ≈ 0.75 vs ≈ 0.27 [numerics], a factor ≈ 1.7 in box side) but it comes. Float scan: `round5/scan2d.py`.
 - The 2D annulus ratio is an analogue, not the 4D slab ratio that `chain` consumes. What 2D does **not** say: anything about 4D. 2D confinement is classical and has no transverse gluons; the 4D boundary is an
-  extensive field, not one holonomy. This instance only shows the chain is non-vacuous for a genuine gauge theory.
+  extensive field, not one holonomy. This instance only shows that the crossing input of the bypass/`HandoverSide 2` holds for a
+  genuine gauge theory, not the later identification `FineStructureByPaths` ⇒ `FineOneBox`.
 
 ## 4. The obstruction, stated precisely
 
@@ -67,7 +77,8 @@ point below π/8, `NOFIXEDPOINT.md` in `ym-endface/`; 4D U(1) has a rigorously n
 ## 5. Next step (both advisors agree on the target, differ on the framing)
 
 4D SU(2) at strong coupling: a boundary-uniform lower bound on the pointwise slab twist ratio by cluster expansion (Osterwalder–Seiler,
-Ann. Phys. 110 (1978) 440), giving the first 4D instance of every hypothesis of the bypass. It does not cross the weak-coupling wall.
+Ann. Phys. 110 (1978) 440), giving a fixed-cutoff 4D pointwise crossing at strong coupling, not every hypothesis of the bypass (its
+continuum angle and cutoff-uniform artefacts). It does not cross the weak-coupling wall.
 Disagreement: Opus thinks the pointwise infimum over rough boundaries is a definitional issue to fix in `chain` (regulate the boundary
 class); Neon thinks it is a genuine extensive-boundary wall that the strong-coupling theorem should test first.
 
