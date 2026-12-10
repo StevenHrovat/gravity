@@ -1,0 +1,12 @@
+-- Not compiled: the V9YM oleans (and Mathlib v4.34) are no longer on the box. Recorded so the one remaining
+-- wiring step is explicit. With V9YM built, this closes the chain NoFixedPoint ⇒ HandoverSide 2 (all [Lean]).
+import V9YM.Angle
+import NoFixedPoint   -- (its local copies would then be replaced by the originals)
+
+open ProofPhase.Unified in
+example {ι : Type*} {Xf : ι → Type*} [∀ i, Fintype (Xf i)] [∀ i, AddAction (ZMod 2) (Xf i)]
+    {Kh : ∀ i, Xf i → Xf i → ℝ} (hK : ∀ i x y, 0 ≤ Kh i x y) (c : ι → ℝ)
+    (hcross : ∀ i, Real.pi / 8 < Real.arctan (c i))
+    (hpt : ∀ i (k : ZMod 2) x y, c i * Kh i x y ≤ Kh i x (k +ᵥ y)) : HandoverSide 2 Kh :=
+  let h := V9YM.NoFixedPoint.handover_inputs_of_crossing hK c hcross hpt
+  V9YM.Angle.handoverSide_of_twistAngle hK h.1 h.2.1 h.2.2
